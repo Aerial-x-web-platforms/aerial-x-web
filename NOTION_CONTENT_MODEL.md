@@ -50,3 +50,10 @@ Private: credentials, signing keys, customer records, session tokens, release bi
 ## Presentation implementation
 
 The website uses semantic sections, native CSS scroll snapping, a vanilla JavaScript navigation layer, accessible progress controls, a reading-mode escape hatch and a searchable Centre gallery. If JavaScript fails, the document remains readable and all Centre content stays in the page. Reduced-motion preferences disable smooth scrolling. No animation library is used.
+
+
+## Connected Notion database references
+
+- AI Centres: https://app.notion.com/p/442c5d3bd8978114af91f3d8857537a0
+- Platform Reference (platform systems, authority, use cases, security, release, compatibility, chipset examples, host, CHASE and access steps): https://app.notion.com/p/442c5d3bd8978167afa4c7190ba3a403
+- Setup and update guide: https://app.notion.com/p/442c5d3bd89781dfb721feae2aa69bf6
