@@ -3,170 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0e">
-<meta name="description" content="AERIAL X connects specialist intelligence, structured workspaces and secure device experiences in one carefully designed platform.">
-<meta property="og:title" content="AERIAL X — Built to connect.">
-<meta property="og:description" content="Specialist intelligence. Connected work. Clear control.">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="AERIAL X connects specialist AI Centres, focused Workspaces, AERIAL X Core and the owner-controlled LINK phone companion.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AERIAL X">
+<meta property="og:title" content="AERIAL X — Intelligence, connected.">
+<meta property="og:description" content="Specialist AI capabilities, connected workspaces and an owner-controlled desktop and mobile companion experience.">
+<meta property="og:url" content="https://aerial-x-web-platforms.github.io/aerial-x-web/">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://aerial-x-web-platforms.github.io/aerial-x-web/">
-<title>AERIAL X — Built to connect.</title>
+<title>AERIAL X — Intelligence, connected.</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b0e;--surface:#121216;--surface2:#18181e;--ink:#f5f2ef;--muted:#aaa6a4;--line:#ffffff1c;--red:#e94760;--red2:#a91f3a;--warm:#d9c2a0;--green:#9ec6ad;--max:1200px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em}a{color:inherit}.shell{width:min(var(--max),calc(100% - 56px));margin:auto}
-.topline{height:3px;background:linear-gradient(90deg,var(--red),#e4b89b 48%,transparent)}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:.83rem;font-weight:850;letter-spacing:.2em}.brandmark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #ef526b;border-radius:50%;color:#fff;font-size:.95rem;font-weight:900}
-nav{display:flex;align-items:center;gap:28px}nav a{text-decoration:none;color:#bcb7b5;font-size:.78rem;transition:color .2s}nav a:hover{color:#fff}
-.header-cta,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 17px;border-radius:4px;text-decoration:none;font-size:.78rem;font-weight:750;letter-spacing:.015em;transition:transform .2s,background .2s,border-color .2s}
-.header-cta,.btn-primary{background:var(--red);color:#fff;border:1px solid var(--red)}.header-cta:hover,.btn-primary:hover{background:#fa5b72;transform:translateY(-2px)}
-.btn-secondary{border:1px solid #ffffff40;color:#f1eeeb}.btn-secondary:hover{border-color:#fff;transform:translateY(-2px)}
-.menu-button{display:none;background:none;border:1px solid var(--line);color:#fff;padding:10px 13px;border-radius:4px}
-.hero{padding:96px 0 88px;display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center;min-height:590px}
-.kicker{font-size:.67rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#ed8996}
-h1{font-size:clamp(3.6rem,7vw,6.8rem);line-height:.94;letter-spacing:-.085em;margin:20px 0 24px;font-weight:780;max-width:700px}
-h1 span{color:var(--red);font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.075em}
-.intro{font-size:1.08rem;line-height:1.85;color:#c3bfbd;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
-.hero-note{margin-top:28px;display:flex;align-items:center;gap:10px;color:#9d9998;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #9ec6ad80}
-.hero-art{position:relative;min-height:410px;border:1px solid #ffffff20;background:linear-gradient(145deg,#17171c,#101014 65%);overflow:hidden;padding:24px;isolation:isolate}
-.hero-art:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,#e947600c 48%,transparent 70%);z-index:-1}
-.art-label{display:flex;justify-content:space-between;color:#9d9998;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase}
-.system-map{position:absolute;inset:70px 24px 24px;width:calc(100% - 48px);height:calc(100% - 94px)}
-.map-line{stroke:#ffffff30;stroke-width:1;fill:none;stroke-dasharray:4 8;animation:travel 18s linear infinite}
-.map-ring{fill:none;stroke:#e9476040;stroke-width:1}.map-ring.outer{stroke:#ffffff25;stroke-dasharray:2 7}
-.map-node{fill:#17171c;stroke:#e94760;stroke-width:1.4}.map-node.secondary{stroke:#d9c2a0}
-.map-center{fill:#e94760;filter:drop-shadow(0 0 15px #e9476090)}
-.map-caption{font:10px Inter,Arial,sans-serif;fill:#d4cfcc;letter-spacing:1.2px}
-.map-coretext{font:700 20px Inter,Arial,sans-serif;fill:#fff}
-@keyframes travel{to{stroke-dashoffset:-120}}
-.section{padding:86px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:end;margin-bottom:34px}
-.section-index{font-size:.68rem;letter-spacing:.2em;color:#ef8998;font-weight:800;text-transform:uppercase}
-h2{font-size:clamp(2.3rem,4.8vw,4.2rem);line-height:1.02;letter-spacing:-.07em;margin:0;font-weight:740}
-.section-copy{color:var(--muted);max-width:560px;margin:14px 0 0;font-size:.94rem}
-.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.principle{padding:27px 25px 29px 0;min-height:190px}.principle+.principle{border-left:1px solid var(--line);padding-left:25px}
-.principle small{color:#e98694;letter-spacing:.16em;font-size:.65rem;font-weight:800}.principle h3{font-size:1.15rem;margin:19px 0 8px}.principle p{font-size:.86rem;color:#aaa6a4;margin:0;max-width:330px}
-.graph-section{background:#111115}
-.graph-shell{border:1px solid #ffffff20;background:#0c0c10;padding:25px 28px 20px;position:relative;overflow:hidden}
-.graph-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:20px}
-.graph-title{font-size:1.03rem;font-weight:700}.graph-sub{font-size:.73rem;color:#9c9897;margin-top:4px}
-.graph-key{display:flex;gap:16px;flex-wrap:wrap;color:#aaa6a4;font-size:.68rem}.key{display:flex;align-items:center;gap:7px}.swatch{width:16px;height:2px;background:var(--red)}.swatch.gold{background:var(--warm)}
-.chart{width:100%;height:auto;display:block;overflow:visible}
-.gridline{stroke:#ffffff13;stroke-width:1}.axis-label{fill:#827e7d;font-size:10px;font-family:Arial,sans-serif}
-.chart-area{fill:url(#areaFill);opacity:.55}.chart-line{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;filter:drop-shadow(0 0 5px #e9476040)}
-.chart-line.secondary{stroke:var(--warm);stroke-width:2;stroke-dasharray:1000;stroke-dashoffset:1000;filter:none}
-.chart-point{fill:#0c0c10;stroke:var(--red);stroke-width:2}.chart-point.gold{stroke:var(--warm)}
-.graph-shell.is-visible .chart-line{animation:draw 2.2s cubic-bezier(.2,.7,.2,1) forwards}.graph-shell.is-visible .chart-line.secondary{animation:draw 2.8s .25s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.graph-foot{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:14px;margin-top:5px;color:#898584;font-size:.68rem}
-.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
-.bar-card{border:1px solid var(--line);padding:17px 18px;background:#151519}
-.bar-card span{font-size:.67rem;color:#aaa6a4}.bar-track{height:4px;background:#ffffff16;margin-top:15px;overflow:hidden}.bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),#d9a99b);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}.graph-shell.is-visible~.bars .bar-fill{width:var(--fill)}
-.graph-caption{font-size:.68rem;color:#8f8b89;margin:14px 0 0}
-.architecture{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.arch-card{padding:30px;border:1px solid var(--line);background:var(--surface);min-height:235px;position:relative;overflow:hidden}
-.arch-card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #e9476028;border-radius:50%;right:-70px;bottom:-85px}
-.arch-tag{font-size:.66rem;color:#ed8996;font-weight:800;letter-spacing:.18em}.arch-card h3{font-size:1.5rem;letter-spacing:-.04em;margin:20px 0 9px}.arch-card p{color:#aaa6a4;max-width:480px;font-size:.88rem;margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.step{padding:24px 22px 25px 0}.step+.step{border-left:1px solid var(--line);padding-left:22px}.step-no{font-family:Georgia,serif;font-style:italic;color:var(--red);font-size:1.5rem}.step h3{font-size:1rem;margin:9px 0}.step p{color:#aaa6a4;font-size:.82rem;margin:0}
-.release{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px;background:#171217;border:1px solid #e947604a}
-.release h2{font-size:clamp(1.8rem,3vw,2.6rem)}.release p{color:#b4adab;max-width:600px;font-size:.86rem}
-footer{padding:30px 0 38px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#858180;font-size:.72rem}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:38px;padding:70px 0}.hero-art{min-height:360px}.section-head{grid-template-columns:1fr;gap:16px}.principles{grid-template-columns:1fr}.principle,.principle+.principle{padding:22px 0;border-left:0;border-bottom:1px solid var(--line);min-height:auto}.principle:last-child{border-bottom:0}.steps{grid-template-columns:1fr}.step,.step+.step{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}}
-@media(max-width:620px){.shell{width:calc(100% - 32px)}header{height:68px}.menu-button{display:block;min-height:42px}nav{display:none;position:absolute;z-index:20;top:68px;left:0;right:0;padding:16px;background:#111115;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:13px 16px}.header-cta{display:none}.hero{padding:58px 0 50px;min-height:auto}h1{font-size:clamp(3.3rem,15vw,5rem)}.intro{font-size:1rem}.hero-art{min-height:300px;padding:16px}.system-map{inset:65px 14px 14px;width:calc(100% - 28px);height:calc(100% - 79px)}.section{padding:58px 0}.graph-shell{padding:18px 14px}.graph-top{flex-direction:column}.bars{grid-template-columns:1fr 1fr}.graph-foot{font-size:.61rem}.release{align-items:flex-start;flex-direction:column;padding:24px}.release .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map-line,.chart-line,.reveal{animation:none!important;transition:none!important;opacity:1;transform:none;stroke-dashoffset:0}.bar-fill{width:var(--fill)}}
+:root{color-scheme:dark;--bg:#09090b;--surface:#111115;--surface2:#17171d;--ink:#f5f2ef;--muted:#aaa5a5;--line:#ffffff1b;--red:#ef405b;--red-soft:#ff7182;--sand:#d9c4a6;--green:#a8c9b2;--max:1220px;--nav:76px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 20px)}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.015em;overflow-x:hidden}a{color:inherit}.shell{width:min(var(--max),calc(100% - 56px));margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 78% 10%,#a51e3520,transparent 34%),linear-gradient(180deg,#ffffff03,transparent 30%);opacity:.9}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:#fff;color:#111;padding:10px 14px}.skip:focus{top:10px}
+header{height:var(--nav);position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:22px;background:#09090beF;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(var(--max),calc(100% - 56px));margin:auto}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:.8rem;font-weight:850;letter-spacing:.2em;white-space:nowrap}.mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid #f05a70;border-radius:11px;background:linear-gradient(145deg,#e84661,#75182c);box-shadow:0 8px 24px #b3203d35;font-size:1rem}
+nav{display:flex;align-items:center;gap:25px}nav a{font-size:.76rem;color:#bbb6b4;text-decoration:none;transition:color .2s;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}nav a:hover,nav a[aria-current="location"]{color:#fff;border-color:var(--red)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border-radius:5px;text-decoration:none;font-size:.78rem;font-weight:760;transition:transform .2s,background .2s,border-color .2s}.nav-cta,.primary{background:var(--red);color:#fff;border:1px solid var(--red)}.nav-cta:hover,.primary:hover{background:#fa5b73;transform:translateY(-2px)}.secondary{border:1px solid #ffffff40;color:#f3efed}.secondary:hover{border-color:#fff;transform:translateY(-2px)}
+.menu-toggle{display:none;min-width:46px;min-height:46px;border:1px solid var(--line);background:#151519;color:#fff;border-radius:5px;font:inherit}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800;color:#f18a98}.eyebrow:before{content:"";width:23px;height:1px;background:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.92fr);align-items:center;gap:54px;padding:92px 0 88px;min-height:660px}
+h1{font-size:clamp(3.4rem,7.8vw,7.1rem);line-height:.94;letter-spacing:-.085em;font-weight:760;margin:23px 0 25px;max-width:740px}h1 em{font-family:Georgia,serif;font-weight:400;color:var(--red-soft);letter-spacing:-.075em}
+.lead{max-width:600px;color:#c7c1bf;font-size:1.08rem;line-height:1.8;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-meta{display:flex;align-items:center;gap:11px;color:#8f8989;font-size:.69rem;letter-spacing:.08em;text-transform:uppercase;margin-top:27px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #a8c9b270}
+.hero-visual{position:relative;min-height:450px;border:1px solid #ffffff24;background:linear-gradient(145deg,#1a171b,#101014 64%);padding:22px;overflow:hidden;isolation:isolate;box-shadow:0 28px 90px #0008}.hero-visual:before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(circle at 50% 50%,#e43c5b28,transparent 44%),radial-gradient(circle at 80% 10%,#d5b28a15,transparent 30%)}
+.visual-top{display:flex;justify-content:space-between;gap:15px;color:#9c9595;font-size:.64rem;letter-spacing:.15em;text-transform:uppercase}.orbit{position:absolute;inset:64px 16px 18px;width:calc(100% - 32px);height:calc(100% - 82px)}.orbit ellipse,.orbit path{fill:none;stroke:#ffffff2b;stroke-width:1}.orbit .dashed{stroke:#ef405b88;stroke-dasharray:4 8;animation:dash 26s linear infinite}.orbit .node{fill:#17151a;stroke:#ed526a;stroke-width:1.5}.orbit .node2{stroke:var(--sand)}.orbit .core{fill:#ed405b;filter:drop-shadow(0 0 20px #e9476090)}.orbit text{font-family:Inter,Arial,sans-serif;fill:#e8e0dd;font-size:10px;letter-spacing:1.2px}.orbit .coretext{fill:#fff;font-size:20px;font-weight:800;letter-spacing:0}
+@keyframes dash{to{stroke-dashoffset:-160}}
+.visual-note{position:absolute;bottom:17px;left:22px;color:#8d8585;font-size:.63rem;letter-spacing:.08em;text-transform:uppercase}
+.section{padding:92px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:.65fr 1.35fr;gap:45px;align-items:end;margin-bottom:34px}.index{font-size:.67rem;color:#f18a98;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(2.35rem,5vw,4.45rem);line-height:1.02;letter-spacing:-.075em;margin:0;font-weight:740}.section-intro{color:var(--muted);font-size:.96rem;max-width:620px;margin:15px 0 0}
+.system-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.system-card{min-height:260px;padding:25px 22px;border:1px solid var(--line);background:linear-gradient(155deg,#17171d,#101014);position:relative;overflow:hidden;display:flex;flex-direction:column}.system-card:after{content:"";position:absolute;width:160px;height:160px;right:-92px;bottom:-100px;border:1px solid #ef405b44;border-radius:50%;box-shadow:0 0 0 18px #ef405b08,0 0 0 36px #ef405b05}.system-no{color:#ef8796;font-size:.66rem;letter-spacing:.16em;font-weight:800}.system-icon{width:42px;height:42px;border:1px solid #ffffff25;border-radius:10px;display:grid;place-items:center;margin:22px 0 16px;color:#f2a0a9;background:#ffffff05}.system-icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.system-card h3{font-size:1.17rem;margin:0 0 9px;letter-spacing:-.035em}.system-card p{font-size:.82rem;color:#aaa4a3;margin:0;max-width:290px}.system-card .footlabel{margin-top:auto;padding-top:18px;color:#7e7878;font-size:.62rem;letter-spacing:.13em;text-transform:uppercase}
+.map-panel{border:1px solid var(--line);background:#101014;padding:28px;display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;align-items:center}.map-copy h3{font-size:1.4rem;letter-spacing:-.04em;margin:10px 0}.map-copy p{font-size:.85rem;color:#aaa4a3;margin:0}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:center}.flow-node{border:1px solid #ffffff22;background:#17171d;padding:16px 11px;text-align:center;min-height:88px;display:flex;flex-direction:column;justify-content:center}.flow-node b{font-size:.78rem}.flow-node small{font-size:.62rem;color:#a39c9b;margin-top:4px}.flow-arrow{display:none}
+.security{display:grid;grid-template-columns:1fr 1fr;gap:14px}.security-card{border:1px solid var(--line);background:#121216;padding:28px;min-height:200px}.security-card .num{font:italic 1.5rem Georgia,serif;color:var(--red)}.security-card h3{font-size:1.08rem;margin:13px 0 7px}.security-card p{color:#aaa4a3;font-size:.85rem;margin:0;max-width:490px}
+.link-panel{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:34px;border:1px solid #ef405b66;background:linear-gradient(110deg,#21151a,#141116 62%,#101014)}.link-panel h2{font-size:clamp(2rem,4vw,3rem)}.link-panel p{color:#b9b0ae;max-width:680px;font-size:.9rem;margin:13px 0 0}.link-cta{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:26px 0 36px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#827c7b;font-size:.7rem}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+:focus-visible{outline:2px solid #ff8191;outline-offset:4px}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:38px;padding:72px 0}.hero-visual{min-height:390px}.system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{grid-template-columns:1fr;gap:16px}.map-panel{grid-template-columns:1fr}.link-panel{grid-template-columns:1fr auto}}
+@media(max-width:680px){:root{--nav:68px}.shell,.header-inner{width:calc(100% - 32px)}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.nav-cta{display:none}nav{display:none;position:absolute;top:var(--nav);left:0;right:0;padding:12px 16px 18px;background:#0e0e12;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:9px 12px;border-bottom:1px solid #ffffff10}.hero{padding:57px 0 58px;min-height:auto;gap:31px}h1{font-size:clamp(3.4rem,15vw,5.3rem)}.lead{font-size:1rem}.hero-visual{min-height:310px;padding:16px}.orbit{inset:60px 9px 16px;width:calc(100% - 18px);height:calc(100% - 76px)}.section{padding:63px 0}.section-head{margin-bottom:25px}.system-grid{grid-template-columns:1fr;gap:10px}.system-card{min-height:0;padding:22px}.system-icon{margin:14px 0 12px}.system-card .footlabel{padding-top:12px}.map-panel{padding:20px}.flow{grid-template-columns:1fr 1fr;gap:9px}.security{grid-template-columns:1fr}.security-card{min-height:0;padding:23px}.link-panel{grid-template-columns:1fr;padding:24px}.link-cta{width:100%}.hero-actions .btn{flex:1 1 180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="topline"></div>
-<div class="shell">
+<a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="brand" href="#" aria-label="AERIAL X home"><span class="brandmark">X</span><span>AERIAL X</span></a>
-<nav id="main-nav" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#signals">System view</a><a href="#architecture">Architecture</a><a href="#security">Security</a><a href="#release">Release centre</a></nav>
-<button class="menu-button" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
-<a class="header-cta" href="#release">Explore AERIAL X <span aria-hidden="true"> ↗</span></a>
+<div class="header-inner">
+<a class="brand" href="#" aria-label="AERIAL X home"><span class="mark">X</span><span>AERIAL X</span></a>
+<nav id="site-nav" aria-label="Main navigation">
+<a href="#systems">Systems</a><a href="#work">How it connects</a><a href="#security">Security</a><a href="#link">AERIAL X LINK</a>
+</nav>
+<button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">☰</button>
+<a class="nav-cta" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Release Centre ↗</a>
+</div>
 </header>
-<main>
+<div class="shell">
+<main id="main">
 <section class="hero">
 <div class="reveal">
-<div class="kicker">A connected intelligence platform</div>
-<h1>Built to<br><span>connect.</span></h1>
-<p class="intro">AERIAL X brings specialist intelligence, structured workspaces and secure device experiences into one considered platform. Different systems. Clear responsibilities. One connected experience.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="#platform">Explore the platform <span aria-hidden="true"> ↗</span></a><a class="btn btn-secondary" href="#architecture">How it fits together</a></div>
-<div class="hero-note"><i class="live-dot"></i> Public platform overview · No live service claims</div>
+<div class="eyebrow">A connected intelligence platform</div>
+<h1>Intelligence,<br><em>connected.</em></h1>
+<p class="lead">AERIAL X brings specialist AI Centres, focused Workspaces, AERIAL X Core and connected desktop and mobile experiences into one platform—with clear roles and owner-controlled device access.</p>
+<div class="hero-actions"><a class="btn primary" href="#systems">Explore the platform <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#work">See how it connects</a></div>
+<div class="hero-meta"><span class="pulse"></span> Public product overview · Private services stay separate</div>
 </div>
-<div class="hero-art reveal" role="img" aria-label="A diagram showing connected intelligence, workspace, companion and security systems">
-<div class="art-label"><span>Platform map / 01</span><span>Independent systems · Shared boundaries</span></div>
-<svg class="system-map" viewBox="0 0 560 330" aria-hidden="true">
-<ellipse class="map-ring outer" cx="280" cy="158" rx="235" ry="115"/>
-<ellipse class="map-ring" cx="280" cy="158" rx="165" ry="82" transform="rotate(-18 280 158)"/>
-<path class="map-line" d="M74 92 Q175 20 280 158 T486 230 M75 236 Q190 300 280 158 T486 82 M74 92 L486 230 M75 236 L486 82"/>
-<circle class="map-center" cx="280" cy="158" r="34"/><text class="map-coretext" x="280" y="165" text-anchor="middle">X</text>
-<circle class="map-node" cx="74" cy="92" r="8"/><circle class="map-node secondary" cx="486" cy="82" r="8"/><circle class="map-node" cx="75" cy="236" r="8"/><circle class="map-node secondary" cx="486" cy="230" r="8"/>
-<text class="map-caption" x="48" y="68">INTELLIGENCE</text><text class="map-caption" x="420" y="56">WORKSPACES</text><text class="map-caption" x="47" y="263">COMPANION</text><text class="map-caption" x="438" y="257">SECURITY</text>
+<div class="hero-visual reveal" role="img" aria-label="Original system map illustration showing AERIAL X Core connected to AI Centres, Workspaces, LINK and security">
+<div class="visual-top"><span>System map / 01</span><span>Connected roles · Clear boundaries</span></div>
+<svg class="orbit" viewBox="0 0 560 340" aria-hidden="true">
+<ellipse cx="280" cy="166" rx="242" ry="119"/><ellipse cx="280" cy="166" rx="170" ry="84" transform="rotate(-18 280 166)"/>
+<path class="dashed" d="M72 91Q180 22 280 166T490 235M72 235Q180 302 280 166T490 91M72 91L490 235M72 235L490 91"/>
+<circle class="core" cx="280" cy="166" r="36"/><text class="coretext" x="280" y="173" text-anchor="middle">X</text>
+<circle class="node" cx="72" cy="91" r="8"/><circle class="node node2" cx="490" cy="91" r="8"/><circle class="node" cx="72" cy="235" r="8"/><circle class="node node2" cx="490" cy="235" r="8"/>
+<text x="38" y="66">AI CENTRES</text><text x="434" y="66">WORKSPACES</text><text x="39" y="263">AERIAL X LINK</text><text x="447" y="263">SECURITY</text>
 </svg>
+<div class="visual-note">Conceptual platform map · Not live telemetry</div>
 </div>
 </section>
-<section class="section" id="platform">
-<div class="section-head reveal"><div class="section-index">01 / Platform</div><div><h2>Designed around clear roles.</h2><p class="section-copy">A platform is easier to trust when every part has a defined job. AERIAL X is organized into distinct systems that work together through explicit interfaces.</p></div></div>
-<div class="principles reveal">
-<article class="principle"><small>01 — INTELLIGENCE</small><h3>Specialist capabilities</h3><p>Dedicated AI capabilities are organized around specific responsibilities rather than hidden behind one undifferentiated assistant.</p></article>
-<article class="principle"><small>02 — WORK</small><h3>Structured workspaces</h3><p>Research, creation and operational workflows have their own working environments and clear hand-offs.</p></article>
-<article class="principle"><small>03 — DEVICES</small><h3>Connected experiences</h3><p>Desktop and mobile experiences connect through owner-approved identity and pairing flows.</p></article>
+<section class="section" id="systems">
+<div class="section-head reveal"><div class="index">01 / Platform systems</div><div><h2>Four clear parts.<br>One connected experience.</h2><p class="section-intro">Each part has a defined purpose. Together they support specialist capabilities, focused work and connected devices without hiding how the pieces relate.</p></div></div>
+<div class="system-grid">
+<article class="system-card reveal"><div class="system-no">01 — COORDINATION</div><div class="system-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="12" cy="20" r="1.5"/><circle cx="4" cy="12" r="1.5"/><path d="M12 5.5v3.5m6.5 3h-3.5m-3 6.5v-3.5m-6.5-3H9"/></svg></div><h3>AERIAL X Core</h3><p>The coordination layer for platform intelligence. It connects specialist capabilities and supports the wider AERIAL X experience.</p><div class="footlabel">Intelligence & orchestration</div></article>
+<article class="system-card reveal"><div class="system-no">02 — SPECIALISTS</div><div class="system-icon"><svg viewBox="0 0 24 24"><path d="M12 3 14 8l5 2-5 2-2 5-2-5-5-2 5-2 2-5Z"/><path d="m19 15 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/></svg></div><h3>AI Centres</h3><p>Specialist AI capabilities are grouped by responsibility, so different kinds of work have a clear place in the platform.</p><div class="footlabel">Focused capabilities</div></article>
+<article class="system-card reveal"><div class="system-no">03 — WORKFLOWS</div><div class="system-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M16.5 13v7m-3.5-3.5h7"/></svg></div><h3>Workspaces</h3><p>Dedicated environments organise research, creation, operations and everyday tasks around the work being done.</p><div class="footlabel">Research · Creation · Operations</div></article>
+<article class="system-card reveal"><div class="system-no">04 — DEVICES</div><div class="system-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="10" rx="1"/><path d="M8 19h3m-1.5-4v4"/><rect x="17" y="8" width="4" height="9" rx="1"/></svg></div><h3>AERIAL X LINK</h3><p>The Android companion pairs a supported phone with the desktop Companion Workspace for owner-approved connection and controlled file transfer.</p><div class="footlabel">Desktop + Android companion</div></article>
 </div>
 </section>
-<section class="section graph-section" id="signals">
-<div class="section-head reveal"><div class="section-index">02 / System view</div><div><h2>See how the pieces relate.</h2><p class="section-copy">An illustrative view of coordinated activity across platform layers. These curves are design visuals, not live customer, uptime or performance measurements.</p></div></div>
-<div class="graph-shell reveal" id="motion-graph">
-<div class="graph-top"><div><div class="graph-title">Platform activity / illustrative signal</div><div class="graph-sub">Conceptual flow across connected system layers</div></div><div class="graph-key"><span class="key"><i class="swatch"></i> Core orchestration</span><span class="key"><i class="swatch gold"></i> Specialist activity</span></div></div>
-<svg class="chart" viewBox="0 0 900 285" role="img" aria-label="Animated illustrative line graph showing conceptual core orchestration and specialist activity over a sequence of stages">
-<defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e94760" stop-opacity=".32"/><stop offset="1" stop-color="#e94760" stop-opacity="0"/></linearGradient></defs>
-<g><path class="gridline" d="M48 35H880 M48 85H880 M48 135H880 M48 185H880 M48 235H880"/><text class="axis-label" x="8" y="39">HIGH</text><text class="axis-label" x="8" y="239">LOW</text><text class="axis-label" x="48" y="265">REQUEST</text><text class="axis-label" x="320" y="265">ROUTING</text><text class="axis-label" x="575" y="265">SPECIALIST WORK</text><text class="axis-label" x="825" y="265">RESPONSE</text></g>
-<path class="chart-area" d="M48 194 C100 182 118 110 175 126 S270 196 330 145 S420 70 485 104 S585 174 650 111 S765 64 880 82 L880 235 L48 235Z"/>
-<path class="chart-line" d="M48 194 C100 182 118 110 175 126 S270 196 330 145 S420 70 485 104 S585 174 650 111 S765 64 880 82"/>
-<path class="chart-line secondary" d="M48 211 C120 207 125 174 175 180 S270 140 330 173 S420 121 485 145 S585 125 650 158 S765 119 880 138"/>
-<circle class="chart-point" cx="880" cy="82" r="5"/><circle class="chart-point gold" cx="880" cy="138" r="4"/>
-</svg>
-<div class="graph-foot"><span>Illustrative sequence · Not telemetry</span><span>Animation respects reduced-motion settings</span></div>
-</div>
-<div class="bars reveal">
-<div class="bar-card"><span>Identity layer</span><div class="bar-track"><div class="bar-fill" style="--fill:78%"></div></div></div>
-<div class="bar-card"><span>Routing layer</span><div class="bar-track"><div class="bar-fill" style="--fill:62%"></div></div></div>
-<div class="bar-card"><span>Specialist layer</span><div class="bar-track"><div class="bar-fill" style="--fill:88%"></div></div></div>
-<div class="bar-card"><span>Response layer</span><div class="bar-track"><div class="bar-fill" style="--fill:70%"></div></div></div>
-</div>
-<p class="graph-caption">The bar lengths are decorative proportions for this diagram, not measured service levels.</p>
-</section>
-<section class="section" id="architecture">
-<div class="section-head reveal"><div class="section-index">03 / Architecture</div><div><h2>Independent by design.<br>Connected by purpose.</h2><p class="section-copy">AERIAL X separates platform orchestration from the device companion and from protected account services.</p></div></div>
-<div class="architecture reveal">
-<article class="arch-card"><div class="arch-tag">AERIAL X CORE</div><h3>Intelligence and orchestration</h3><p>Coordinates specialist capabilities, system feedback and workspace experiences through defined interfaces.</p></article>
-<article class="arch-card"><div class="arch-tag">AERIAL X LINK</div><h3>Desktop and mobile companion</h3><p>Connects supported phones to the desktop Companion Workspace with separate pairing and file-transfer permissions.</p></article>
-</div>
+<section class="section" id="work">
+<div class="section-head reveal"><div class="index">02 / How it connects</div><div><h2>Built to work as a system.</h2><p class="section-intro">Core coordinates the platform. AI Centres provide specialist capabilities. Workspaces give tasks a place to happen. LINK connects a supported Android phone to the desktop Companion Workspace after owner approval.</p></div></div>
+<div class="map-panel reveal"><div class="map-copy"><div class="index">Platform relationship</div><h3>Clear responsibilities.<br>Defined connections.</h3><p>This is a conceptual map of product roles, not a claim that every service is currently live or connected in production.</p></div><div class="flow" aria-label="Conceptual system relationship"><div class="flow-node"><b>AERIAL X Core</b><small>Coordinates</small></div><div class="flow-node"><b>AI Centres</b><small>Specialise</small></div><div class="flow-node"><b>Workspaces</b><small>Organise work</small></div><div class="flow-node"><b>LINK</b><small>Connects devices</small></div></div></div>
 </section>
 <section class="section" id="security">
-<div class="section-head reveal"><div class="section-index">04 / Security</div><div><h2>Control is part of the design.</h2><p class="section-copy">Public information stays separate from account credentials, customer records, private files and device operations.</p></div></div>
-<div class="steps reveal">
-<article class="step"><div class="step-no">01</div><h3>One identity authority</h3><p>Account identity and roles remain with the designated authentication service.</p></article>
-<article class="step"><div class="step-no">02</div><h3>Explicit device approval</h3><p>Pairing grants are time-limited and separate from installation and transfer grants.</p></article>
-<article class="step"><div class="step-no">03</div><h3>Private data stays private</h3><p>This public website does not store passwords, session tokens, signing keys or private release files.</p></article>
+<div class="section-head reveal"><div class="index">03 / Security & control</div><div><h2>Connection should stay under your control.</h2><p class="section-intro">Device access is not automatic. AERIAL X LINK is designed around owner approval, separate permissions and protected communication.</p></div></div>
+<div class="security">
+<article class="security-card reveal"><div class="num">01</div><h3>Owner-approved pairing</h3><p>A phone is connected through an explicit pairing flow. Device access should not be granted just because a device can reach the network.</p></article>
+<article class="security-card reveal"><div class="num">02</div><h3>Separate permissions</h3><p>Pairing and file transfer are distinct actions. A connection does not automatically grant every operation.</p></article>
+<article class="security-card reveal"><div class="num">03</div><h3>Protected transport</h3><p>LINK uses HTTPS transport for protected communication, with integrity checks included in the file-transfer design.</p></article>
+<article class="security-card reveal"><div class="num">04</div><h3>Account authority stays central</h3><p>Account identity and access decisions belong to the designated account service. Public pages do not expose credentials, signing keys or private release files.</p></article>
 </div>
 </section>
-<section class="section" id="release">
-<div class="release reveal"><div><div class="section-index">05 / AERIAL X LINK</div><h2>Ready to explore the companion?</h2><p>Visit the official release centre for current compatibility information. Protected installation downloads remain unavailable until the private release service is deployed and verified.</p></div><a class="btn btn-primary" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Visit release centre ↗</a></div>
+<section class="section" id="link">
+<div class="link-panel reveal"><div><div class="index">04 / Official companion</div><h2>Meet AERIAL X LINK.</h2><p>See the Android companion’s release information, device requirements, packaged architectures, desktop host guidance and current customer-access status. Protected downloads are not available until the private release service is active and verified.</p></div><a class="btn primary link-cta" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Open Release Centre ↗</a></div>
 </section>
 </main>
-<footer><span>© 2026 AERIAL X · Platform information</span><span>Public website · Private services remain separate</span></footer>
+<footer><span>© 2026 AERIAL X · Platform information</span><span>Public product information · Private services remain separate</span></footer>
 </div>
 <script>
 (function(){
-const nav=document.getElementById('main-nav'),toggle=document.getElementById('menu-toggle');
-toggle.addEventListener('click',function(){const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
-const items=document.querySelectorAll('.reveal,.graph-shell');
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in','is-visible');observer.unobserve(entry.target);}}),{threshold:.14});
- items.forEach(el=>observer.observe(el));
-}else{items.forEach(el=>el.classList.add('in','is-visible'));}
+const nav=document.getElementById('site-nav'),toggle=document.getElementById('menu-toggle');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');}));
+const sections=[...document.querySelectorAll('main section[id]')],links=[...nav.querySelectorAll('a')];
+if('IntersectionObserver' in window){const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');reveal.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>reveal.observe(el));
+const active=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}}),{rootMargin:'-25% 0px -65% 0px'});sections.forEach(s=>active.observe(s));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
 })();
 </script>
 </body>
