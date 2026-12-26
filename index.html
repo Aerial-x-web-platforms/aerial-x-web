@@ -45,6 +45,60 @@ footer{border-top:1px solid var(--line);padding:26px 0 36px;display:flex;justify
 @media(max-width:980px){.hero{grid-template-columns:1fr;gap:38px;padding:72px 0}.hero-visual{min-height:390px}.system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{grid-template-columns:1fr;gap:16px}.map-panel{grid-template-columns:1fr}.link-panel{grid-template-columns:1fr auto}}
 @media(max-width:680px){:root{--nav:68px}.shell,.header-inner{width:calc(100% - 32px)}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.nav-cta{display:none}nav{display:none;position:absolute;top:var(--nav);left:0;right:0;padding:12px 16px 18px;background:#0e0e12;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:9px 12px;border-bottom:1px solid #ffffff10}.hero{padding:57px 0 58px;min-height:auto;gap:31px}h1{font-size:clamp(3.4rem,15vw,5.3rem)}.lead{font-size:1rem}.hero-visual{min-height:310px;padding:16px}.orbit{inset:60px 9px 16px;width:calc(100% - 18px);height:calc(100% - 76px)}.section{padding:63px 0}.section-head{margin-bottom:25px}.system-grid{grid-template-columns:1fr;gap:10px}.system-card{min-height:0;padding:22px}.system-icon{margin:14px 0 12px}.system-card .footlabel{padding-top:12px}.map-panel{padding:20px}.flow{grid-template-columns:1fr 1fr;gap:9px}.security{grid-template-columns:1fr}.security-card{min-height:0;padding:23px}.link-panel{grid-template-columns:1fr;padding:24px}.link-cta{width:100%}.hero-actions .btn{flex:1 1 180px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Dribbble-inspired AERIAL X editorial system — original implementation */
+:root{--bg:#080708;--surface:#120e0f;--surface2:#1b1415;--ink:#f7f2ee;--muted:#c0aaa5;--line:#ffffff20;--red:#b72c27;--red-soft:#e46a5d;--sand:#cda69b;--green:#b9c9b3;--max:1240px}
+body{background:radial-gradient(ellipse at 78% 7%,#9c211f35,transparent 34%),radial-gradient(ellipse at 3% 45%,#55291b22,transparent 32%),#080708;letter-spacing:-.018em}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+header{background:#080708eF;border-bottom-color:#ffffff18}.mark{background:linear-gradient(145deg,#a72b1d,#55291b);border-color:#d66a59;box-shadow:0 9px 30px #a72b1d55;border-radius:9px}
+nav a{color:#cdbdb8}nav a:hover,nav a[aria-current=location]{border-color:#d34a40;color:#fff}
+.nav-cta,.primary{background:linear-gradient(135deg,#b72c27,#8e211e);border-color:#d04a40;box-shadow:0 10px 28px #8e211e35}.nav-cta:hover,.primary:hover{background:#c83c34}
+.eyebrow{color:#d9a69a}.eyebrow:before{background:#c94a3c}
+.hero{grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);gap:48px;padding:82px 0 96px;min-height:680px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(4rem,7.7vw,7.35rem);font-weight:500;letter-spacing:-.075em;line-height:.91}
+h1 em{color:#d96d60;font-style:italic;font-weight:400}
+.lead{font-size:1.06rem;color:#d2c4c0;max-width:570px;line-height:1.82}
+.hero-meta{color:#b89e97}.pulse{background:#cda69b;box-shadow:0 0 13px #cda69b90}
+.btn{border-radius:4px;min-height:50px}.secondary{border-color:#ffffff4a;background:#ffffff05}
+.hero-visual{min-height:500px;padding:0;border:1px solid #a95a4d55;background:linear-gradient(145deg,#271415,#120d0e 70%);box-shadow:0 32px 100px #0009,0 0 70px #8f211d18;display:flex;flex-direction:column}
+.hero-visual:before{inset:0;background:radial-gradient(circle at 68% 38%,#a72b1d36,transparent 52%),linear-gradient(130deg,#ffffff09,transparent 40%)}
+.console-head,.console-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;color:#cda69b;font-size:.59rem;letter-spacing:.14em}
+.console-head{border-bottom:1px solid #ffffff17}.console-brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#f7f2ee}
+.console-mark{display:grid;place-items:center;width:26px;height:26px;background:#a72b1d;border-radius:6px;color:#fff;font-size:.82rem}
+.console-state{color:#cda69b;display:flex;align-items:center;gap:7px}.console-state i,.console-foot i{width:6px;height:6px;border-radius:50%;background:#cda69b;box-shadow:0 0 9px #cda69b;display:inline-block}
+.console-body{display:grid;grid-template-columns:42px 1fr;flex:1;min-height:0;position:relative;z-index:1}
+.console-rail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 6px;border-right:1px solid #ffffff13;color:#8d716e;font-size:1rem}
+.console-rail span{width:27px;height:27px;display:grid;place-items:center;border-radius:5px}.console-rail .rail-active{background:#a72b1d;color:#fff}
+.console-main{padding:20px 18px 14px;min-width:0}.console-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.console-title small{display:block;color:#c58a80;font-size:.57rem;letter-spacing:.16em;margin-bottom:6px}.console-title b{display:block;color:#f7f2ee;font:500 1.18rem Georgia,serif;letter-spacing:-.03em}.console-index{font-size:.57rem;color:#9e8580;letter-spacing:.1em}
+.console-map{position:relative;min-height:285px;margin-top:15px;border:1px solid #ffffff12;background:linear-gradient(180deg,#ffffff04,#00000013);overflow:hidden}
+.console-map:before,.console-map:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;width:250px;height:170px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-22deg)}
+.console-map:after{width:180px;height:110px;transform:translate(-50%,-50%) rotate(28deg);border-color:#b72c2745}
+.map-core{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:76px;height:76px;border:1px solid #e16b5b;background:radial-gradient(circle,#b72c27,#501918);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 36px #a72b1d66;z-index:2;color:#fff}
+.map-core span{font-size:.47rem;letter-spacing:.16em}.map-core b{font:500 1.55rem Georgia,serif;line-height:1.15}.map-core small{font-size:.42rem;letter-spacing:.1em;color:#f0c5bb}
+.map-branch{position:absolute;z-index:3;display:flex;align-items:center;gap:7px;background:#1b1314ed;border:1px solid #ffffff25;padding:8px 10px;min-width:145px;box-shadow:0 10px 26px #0005}
+.map-branch i{width:6px;height:6px;background:#d96d60;border-radius:50%;flex:none}.map-branch b{display:block;font-size:.54rem;letter-spacing:.08em;color:#f7f2ee}.map-branch small{display:block;font-size:.49rem;color:#bda6a0;white-space:nowrap}
+.branch-a{top:15px;left:14px}.branch-b{top:15px;right:14px}.branch-c{bottom:16px;left:50%;transform:translateX(-50%)}
+.console-foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#9d827d;font-size:.51rem;letter-spacing:.1em}
+.console-foot span:first-child{display:flex;align-items:center;gap:6px}
+.console-bottom{border-top:1px solid #ffffff17;color:#9d827d;font-size:.52rem}
+.section{border-top-color:#ffffff18;padding:100px 0}.index{color:#d98a7e}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.06em}
+.section-intro{color:#c0aaa5;line-height:1.8}
+.system-card{background:linear-gradient(150deg,#1a1415,#100c0d);border-color:#ffffff1c;min-height:275px;transition:transform .25s,border-color .25s,background .25s}
+.system-card:hover{transform:translateY(-5px);border-color:#b94b405e;background:linear-gradient(150deg,#251718,#120d0e)}
+.system-icon{background:#a72b1d14;border-color:#a72b1d66;color:#e28b7e}
+.system-no{color:#d58a7d}.system-card p{color:#c0aaa5}.system-card .footlabel{color:#9d8580}
+.map-panel{background:linear-gradient(120deg,#1e1415,#100d0e);border-color:#ffffff20}.flow-node{background:#1b1415;border-color:#ffffff25}.flow-node b{color:#f7f2ee}.flow-node small{color:#c0aaa5}
+.security-card{background:linear-gradient(145deg,#1b1415,#100d0e);border-color:#ffffff1b}.security-card .num{color:#d96d60}.security-card p{color:#c0aaa5}
+.link-panel{background:radial-gradient(ellipse at 85% 20%,#a72b1d42,transparent 40%),linear-gradient(110deg,#241516,#120d0e 72%);border-color:#a72b1d88}
+footer{border-color:#ffffff1a;color:#a68f89}
+:focus-visible{outline:2px solid #f1b5aa;outline-offset:4px;box-shadow:0 0 0 5px #b72c2730}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:34px;padding:70px 0}.hero-visual{min-height:470px}}
+@media(max-width:680px){.hero{padding:55px 0 60px}.hero-visual{min-height:405px}.console-head,.console-bottom{padding:13px 12px;font-size:.48rem}.console-main{padding:15px 10px 12px}.console-map{min-height:260px}.map-branch{min-width:0;padding:7px 8px}.map-branch b{font-size:.48rem}.map-branch small{font-size:.43rem}.branch-a{left:7px}.branch-b{right:7px}.branch-c{bottom:12px}.section{padding:68px 0}}
+@media(max-width:390px){.hero-visual{min-height:380px}.console-state{font-size:.47rem}.console-rail{width:34px}.console-body{grid-template-columns:34px 1fr}.map-branch small{white-space:normal;max-width:112px}.console-index{display:none}}
+@media(prefers-reduced-motion:reduce){.system-card:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -69,16 +123,22 @@ footer{border-top:1px solid var(--line);padding:26px 0 36px;display:flex;justify
 <div class="hero-actions"><a class="btn primary" href="#systems">Explore the platform <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#work">See how it connects</a></div>
 <div class="hero-meta"><span class="pulse"></span> Public product overview · Private services stay separate</div>
 </div>
-<div class="hero-visual reveal" role="img" aria-label="Original system map illustration showing AERIAL X Core connected to AI Centres, Workspaces, LINK and security">
-<div class="visual-top"><span>System map / 01</span><span>Connected roles · Clear boundaries</span></div>
-<svg class="orbit" viewBox="0 0 560 340" aria-hidden="true">
-<ellipse cx="280" cy="166" rx="242" ry="119"/><ellipse cx="280" cy="166" rx="170" ry="84" transform="rotate(-18 280 166)"/>
-<path class="dashed" d="M72 91Q180 22 280 166T490 235M72 235Q180 302 280 166T490 91M72 91L490 235M72 235L490 91"/>
-<circle class="core" cx="280" cy="166" r="36"/><text class="coretext" x="280" y="173" text-anchor="middle">X</text>
-<circle class="node" cx="72" cy="91" r="8"/><circle class="node node2" cx="490" cy="91" r="8"/><circle class="node" cx="72" cy="235" r="8"/><circle class="node node2" cx="490" cy="235" r="8"/>
-<text x="38" y="66">AI CENTRES</text><text x="434" y="66">WORKSPACES</text><text x="39" y="263">AERIAL X LINK</text><text x="447" y="263">SECURITY</text>
-</svg>
-<div class="visual-note">Conceptual platform map · Not live telemetry</div>
+<div class="hero-visual reveal" role="img" aria-label="Illustrative AERIAL X interface map showing Core, AI Centres, Workspaces and LINK as distinct connected systems">
+  <div class="console-head"><div class="console-brand"><span class="console-mark">X</span><span>AERIAL X / PLATFORM VIEW</span></div><span class="console-state"><i></i> SYSTEM OVERVIEW</span></div>
+  <div class="console-body">
+    <div class="console-rail"><span class="rail-active">◈</span><span>⌘</span><span>▦</span><span>⌁</span></div>
+    <div class="console-main">
+      <div class="console-title"><div><small>CONNECTED INTELLIGENCE</small><b>One platform. Clear roles.</b></div><span class="console-index">01 — 04</span></div>
+      <div class="console-map">
+        <div class="map-core"><span>CORE</span><b>X</b><small>COORDINATES</small></div>
+        <div class="map-branch branch-a"><i></i><span><b>AI CENTRES</b><small>Specialist capabilities</small></span></div>
+        <div class="map-branch branch-b"><i></i><span><b>WORKSPACES</b><small>Research · Creation · Operations</small></span></div>
+        <div class="map-branch branch-c"><i></i><span><b>LINK</b><small>Owner-approved devices</small></span></div>
+      </div>
+      <div class="console-foot"><span><i></i> CONCEPTUAL SYSTEM MAP</span><span>NOT LIVE TELEMETRY</span></div>
+    </div>
+  </div>
+  <div class="console-bottom"><span>DEFINED RESPONSIBILITIES</span><span>CONTROLLED CONNECTIONS</span><span>01 / 04</span></div>
 </div>
 </section>
 <section class="section" id="systems">
