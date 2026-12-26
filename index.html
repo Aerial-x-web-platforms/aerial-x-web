@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="AERIAL X — a connected platform for intelligent workspaces, secure device experiences and coordinated AI systems.">
+<meta property="og:title" content="AERIAL X — Intelligence, connected.">
+<meta property="og:description" content="One connected platform. Clear control. Coordinated intelligence.">
+<title>AERIAL X — Intelligence, connected.</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#12131a;--panel2:#181923;--ink:#f6f3f4;--muted:#a6a4b0;--line:#ffffff18;--red:#ef405b;--red2:#9c203c;--gold:#e8c58a;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 12%,#4a132533,transparent 34%),var(--bg);color:var(--ink);font:15px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+a{color:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.19em;font-size:.9rem}
+.mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#f04b66,#68162e);box-shadow:0 9px 30px #ed405a30;font-size:1.1rem}
+nav{display:flex;gap:25px;color:#c6c2cb;font-size:.82rem}nav a{text-decoration:none}nav a:hover{color:white}
+.nav-cta,.primary{background:linear-gradient(120deg,var(--red),#bd2948);border:1px solid #ff7185;color:white;border-radius:8px;padding:10px 15px;text-decoration:none;font-weight:750;font-size:.82rem;box-shadow:0 8px 28px #e83c5b20}
+.hero{padding:104px 0 84px;display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#f38a9c;font-weight:850}
+h1{font-size:clamp(3.5rem,8vw,7.2rem);line-height:.91;letter-spacing:-.08em;margin:19px 0 25px;font-weight:900}
+h1 em{font-style:normal;color:var(--red)}
+.lead{max-width:680px;color:#c2bfca;font-size:1.12rem;line-height:1.8;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.secondary{border:1px solid #ffffff35;border-radius:8px;padding:10px 15px;text-decoration:none;font-weight:700;font-size:.82rem;color:#e8e4e9}
+.visual{position:relative;min-height:370px;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#1a1b25,#101017);overflow:hidden;padding:26px;box-shadow:0 30px 90px #0008}
+.visual:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#e73d5a25;filter:blur(40px);right:-55px;top:-65px}
+.orbit{position:absolute;inset:46px 35px;border:1px solid #ffffff25;border-radius:50%;transform:rotate(-23deg)}
+.orbit.two{inset:82px 5px;transform:rotate(33deg);border-color:#f15a7144}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#f04b66,#76182f);font-size:3.2rem;font-weight:950;box-shadow:0 0 75px #e83d5b55}
+.node{position:absolute;border:1px solid #ffffff25;background:#171923eF;border-radius:12px;padding:10px 13px;font-size:.73rem;color:#ddd9e1;box-shadow:0 10px 30px #0007}.node b{display:block;color:white;font-size:.8rem}.n1{top:34px;left:25px}.n2{right:19px;top:95px}.n3{bottom:46px;left:24px}.n4{bottom:30px;right:22px}
+.status{display:inline-flex;align-items:center;gap:8px;color:#e6d4b5;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-top:22px}.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #e8c58a77}
+.section{padding:68px 0}.section-head{max-width:680px;margin-bottom:27px}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.055em;line-height:1.05;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(150deg,#171821,#111219);border:1px solid var(--line);border-radius:15px;padding:24px;min-height:195px}.num{font-size:.68rem;letter-spacing:.17em;color:#f1879a;font-weight:850}.card h3{margin:14px 0 8px;font-size:1.05rem}.card p{margin:0;color:#aaa8b4;font-size:.88rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature{border:1px solid var(--line);border-radius:17px;padding:28px;background:#12131a}.feature h3{font-size:1.2rem;margin:8px 0}.feature p{color:#aaa8b4;margin:0}.feature .tag{color:#f1879a;font-size:.68rem;letter-spacing:.16em;font-weight:850}
+.release{border:1px solid #ef405b55;background:linear-gradient(110deg,#26121a,#12131a);border-radius:18px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px}.release p{color:#bbb5c1;margin:6px 0 0}.release h3{margin:0;font-size:1.4rem}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:25px 0 35px;color:#898693;font-size:.78rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:70px 0 55px}.visual{min-height:320px}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}header{height:68px}nav{display:none}.nav-cta{font-size:.72rem;padding:8px 10px}.hero{padding:56px 0 45px}h1{font-size:clamp(3.2rem,16vw,5rem)}.visual{min-height:280px;padding:16px}.core{width:100px;height:100px}.node{font-size:.66rem;padding:8px}.grid{grid-template-columns:1fr}.release{align-items:flex-start;flex-direction:column}.section{padding:48px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#" aria-label="AERIAL X home"><span class="mark">X</span><span>AERIAL X</span></a><nav aria-label="Main navigation"><a href="#platform">Platform</a><a href="#systems">Systems</a><a href="#security">Security</a><a href="#release">Release centre</a></nav><a class="nav-cta" href="#release">Explore AERIAL X</a></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">A connected intelligence platform</div><h1>Intelligence,<br><em>connected.</em></h1><p class="lead">AERIAL X brings coordinated AI capabilities, connected workspaces and secure device experiences into one platform — designed around clarity, control and responsible operation.</p><div class="actions"><a class="primary" href="#platform">Explore the platform</a><a class="secondary" href="#systems">Discover the systems</a></div><div class="status"><i class="dot"></i> Public platform information</div></div>
+<div class="visual" role="img" aria-label="Abstract illustration of connected AERIAL X platform systems"><div class="orbit"></div><div class="orbit two"></div><div class="core">X</div><div class="node n1"><b>AI CENTRES</b>Coordinated capabilities</div><div class="node n2"><b>WORKSPACES</b>Connected workflows</div><div class="node n3"><b>LINK</b>Device companion</div><div class="node n4"><b>SECURITY</b>Owner-controlled access</div></div>
+</section>
+<section class="section" id="platform"><div class="section-head"><div class="eyebrow">01 / Platform overview</div><h2>One platform. Distinct systems.</h2><p>Each system has a clear responsibility, while shared identity and carefully controlled interfaces keep the experience connected.</p></div><div class="grid">
+<article class="card"><div class="num">01 · INTELLIGENCE</div><h3>Coordinated AI capabilities</h3><p>Specialist capabilities are organized into distinct centres with clear roles and controlled collaboration.</p></article>
+<article class="card"><div class="num">02 · WORK</div><h3>Connected workspaces</h3><p>Bring research, creation, operations and everyday tasks into structured work environments.</p></article>
+<article class="card"><div class="num">03 · DEVICES</div><h3>Desktop and mobile</h3><p>A companion experience connects supported devices to the desktop environment through deliberate pairing.</p></article>
+</div></section>
+<section class="section" id="systems"><div class="section-head"><div class="eyebrow">02 / Connected systems</div><h2>Built to work as one.</h2><p>Independent systems communicate through explicit boundaries rather than sharing uncontrolled access.</p></div><div class="split">
+<article class="feature"><div class="tag">AERIAL X CORE</div><h3>Intelligence and orchestration</h3><p>Core services coordinate specialist capabilities, feedback, system health and the user experience. Production availability depends on verified service deployment.</p></article>
+<article class="feature"><div class="tag">AERIAL X LINK</div><h3>Your connected device companion</h3><p>Pair a supported phone with the desktop Companion Workspace and exchange files through separate, owner-approved transfer permissions.</p></article>
+</div></section>
+<section class="section" id="security"><div class="section-head"><div class="eyebrow">03 / Security by design</div><h2>Clear boundaries. Explicit control.</h2><p>Public information is separated from account services, private files and device operations.</p></div><div class="grid">
+<article class="card"><div class="num">IDENTITY</div><h3>Canonical account authority</h3><p>Account identity and roles remain controlled by the designated authentication service.</p></article>
+<article class="card"><div class="num">DEVICE ACCESS</div><h3>Owner-approved pairing</h3><p>Pairing grants are short-lived and separate from file-transfer grants and installation access.</p></article>
+<article class="card"><div class="num">DATA PROTECTION</div><h3>Private data stays private</h3><p>Public pages do not store customer records, session credentials, signing keys or private release files.</p></article>
+</div></section>
+<section class="section" id="release"><div class="release"><div><div class="eyebrow">04 / AERIAL X LINK</div><h3>Official release centre</h3><p>Compatibility information and release status are published separately from protected installation files. Downloads remain disabled until the private release service is live and verified.</p></div><a class="primary" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Open release centre</a></div></section>
+</main>
+<footer><span>© 2026 AERIAL X · Public platform information</span><span>Private account services are not exposed on this static website.</span></footer>
+</div>
+</body>
+</html>
