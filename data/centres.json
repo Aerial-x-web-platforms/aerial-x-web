@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "Notion database AERIAL X — AI Centres",
+  "sourceUrl": "https://app.notion.com/p/442c5d3bd8978114af91f3d8857537a0",
+  "syncMode": "static-repository-snapshot",
+  "liveSync": false,
+  "notice": "Catalogue identity is not proof every model or integration is already deployed. Only public-safe fields are exported.",
+  "centres": [
+    {
+      "number": 1,
+      "name": "Aerial",
+      "specialist": "TIMMY",
+      "domain": "Orchestration",
+      "promise": "Coordinate the intelligence behind the work.",
+      "capabilities": [
+        "AI registry",
+        "Research workflows",
+        "Model lifecycle",
+        "Tool governance"
+      ],
+      "collaborates": "All registered Centres through governed platform workflows.",
+      "outcome": "Specialists can be organised as one coordinated platform, without turning every domain into one general assistant.",
+      "status": "Planning identity",
+      "visual": "Orbit",
+      "public": true
+    },
+    {
+      "number": 6,
+      "name": "Business Operations",
+      "specialist": "MILO",
+      "domain": "Business Operations",
+      "promise": "Turn business activity into organised action.",
+      "capabilities": [
+        "Operations",
+        "Campaign planning",
+        "Business promotion",
+        "Coordination"
+      ],
+      "collaborates": "Content Creation Media, Finance and other relevant Centres.",
+      "outcome": "Business tasks can be structured into a coherent plan and connected to the right specialist work.",
+      "status": "Planning identity",
+      "visual": "Operations bars",
+      "public": true
+    },
+    {
+      "number": 9,
+      "name": "Coding",
+      "specialist": "FORGE",
+      "domain": "Coding",
+      "promise": "Build software with engineering context.",
+      "capabilities": [
+        "Architecture",
+        "Implementation",
+        "Debugging & tests",
+        "Code review",
+        "Documentation"
+      ],
+      "collaborates": "Internet Web, Knowledge Library and Innovation Ideas.",
+      "outcome": "Software work is approached as a project with context, implementation and checks—not just a code snippet.",
+      "status": "Planning identity",
+      "visual": "Code",
+      "public": true
+    },
+    {
+      "number": 10,
+      "name": "Content Media",
+      "specialist": "RYAN AI",
+      "domain": "Content Media",
+      "promise": "Shape an idea into a complete media project.",
+      "capabilities": [
+        "Creative briefs",
+        "3D assets & scenes",
+        "Animation",
+        "Editing & review",
+        "Delivery archives"
+      ],
+      "collaborates": "Business Operations, Coding, Game and Music Audio where appropriate.",
+      "outcome": "Creative work can move through planned stages while preserving editable project context.",
+      "status": "Planning identity",
+      "visual": "Media frame",
+      "public": true
+    },
+    {
+      "number": 11,
+      "name": "Cybersecurity",
+      "specialist": "IGRIS",
+      "domain": "Cybersecurity",
+      "promise": "Understand security posture with defensive discipline.",
+      "capabilities": [
+        "Asset awareness",
+        "Defensive review",
+        "Evidence handling",
+        "Risk context",
+        "Access boundaries"
+      ],
+      "collaborates": "Cloud Infrastructure, Coding and AERIAL X Core.",
+      "outcome": "Security work is framed around authorised scope, evidence and clear limitations.",
+      "status": "Planning identity",
+      "visual": "Shield",
+      "public": true
+    },
+    {
+      "number": 21,
+      "name": "Innovation Ideas",
+      "specialist": "SWIFT",
+      "domain": "Innovation",
+      "promise": "Bring specialist thinking into one reviewed direction.",
+      "capabilities": [
+        "Idea exploration",
+        "Collaboration",
+        "Evidence review",
+        "Cross-centre hand-offs"
+      ],
+      "collaborates": "Internet Web, Knowledge Library and Coding Center.",
+      "outcome": "Ideas can be explored, compared and reviewed before moving into execution.",
+      "status": "Planning identity",
+      "visual": "Idea network",
+      "public": true
+    },
+    {
+      "number": 22,
+      "name": "Internet Web",
+      "specialist": null,
+      "domain": "Internet Research",
+      "promise": "Explore the web with evidence in view.",
+      "capabilities": [
+        "Search",
+        "Browsing",
+        "Source comparison",
+        "Evidence checking",
+        "Research briefs"
+      ],
+      "collaborates": "Innovation Ideas, Knowledge Library and Coding Center.",
+      "outcome": "Research findings can be traced back to sources and uncertainty made visible.",
+      "status": "Documented",
+      "visual": "Web lens",
+      "public": true
+    },
+    {
+      "number": 24,
+      "name": "Knowledge Library",
+      "specialist": null,
+      "domain": "Knowledge",
+      "promise": "Make useful context easier to find again.",
+      "capabilities": [
+        "Knowledge organisation",
+        "Reference context",
+        "Retrieval",
+        "Continuity"
+      ],
+      "collaborates": "Coding Center, Internet Web and Innovation Ideas.",
+      "outcome": "Useful references can support later work without losing their source and access boundaries.",
+      "status": "Documented",
+      "visual": "Library stack",
+      "public": true
+    }
+  ]
+}
