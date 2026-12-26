@@ -200,6 +200,10 @@ try{
   inView('.compare',(el)=>{animate(el.querySelectorAll('.compare-card'),{opacity:[.8,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.12)});});
   inView('.security',(el)=>{animate(el.querySelectorAll('.security-card'),{opacity:[.82,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.07)});});
   const core=document.querySelector('.map-core');if(core)animate(core,{scale:[1,1.035,1]},{duration:2.8,repeat:Infinity,ease:'easeInOut'});
+  inView('.console-map',(el)=>animate(el.querySelectorAll('.map-branch'),{opacity:[.72,1],y:[9,0]},{duration:.5,ease:'easeOut',delay:stagger(.12)}));
+  inView('.role-map',(el)=>animate(el.querySelectorAll('.role'),{opacity:[.8,1],y:[10,0]},{duration:.5,ease:'easeOut',delay:stagger(.08)}));
+  inView('.boundary',(el)=>animate(el,{opacity:[.8,1],y:[8,0]},{duration:.5,ease:'easeOut'}));
+  const nav=document.getElementById('site-nav'),toggle=document.getElementById('menu-toggle');if(nav&&toggle)toggle.addEventListener('click',()=>{if(toggle.getAttribute('aria-expanded')==='true'){animate(nav,{opacity:[0,1],y:[-8,0]},{duration:.28,ease:'easeOut'});animate(nav.querySelectorAll('a'),{opacity:[0,1],x:[-8,0]},{duration:.28,ease:'easeOut',delay:stagger(.035)});}});
  }
 }catch(error){/* Motion is progressive enhancement; all content stays visible. */}
 </script>
