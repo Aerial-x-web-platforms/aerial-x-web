@@ -60,6 +60,24 @@
       </article>
     </section>
 
+    <details class="glass panel register-panel" id="register-details">
+      <summary><span><strong>New to AERIAL X?</strong><small>Create an account through the same canonical account authority.</small></span><span aria-hidden="true">＋</span></summary>
+      <form id="register-form" class="register-form">
+        <div class="register-grid">
+          <label>First name<input name="first_name" autocomplete="given-name" maxlength="80" required disabled></label>
+          <label>Surname<input name="surname" autocomplete="family-name" maxlength="80" required disabled></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required disabled></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required disabled></label>
+          <label>Country<input name="country" autocomplete="country-name" maxlength="80" placeholder="Country" required disabled></label>
+          <label>Country code<input name="country_code" maxlength="8" placeholder="+260" required disabled></label>
+          <label class="wide">Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required disabled></label>
+        </div>
+        <label class="terms"><input type="checkbox" name="terms_accepted" required disabled><span>I accept the AERIAL X terms.</span></label>
+        <button class="primary" type="submit" disabled>Create account and verify</button>
+        <p class="small">Registration is sent to the existing desktop identity authority. No separate web password store is created.</p>
+      </form>
+    </details>
+
     <section class="glass panel account-panel" id="account-panel" hidden aria-live="polite">
       <div class="panel-title"><span class="step">03</span><div><div class="eyebrow">VERIFIED ACCOUNT BINDING</div><h2>Connected account</h2></div></div>
       <div class="account-state" id="account-state">Verifying the canonical identity…</div>
