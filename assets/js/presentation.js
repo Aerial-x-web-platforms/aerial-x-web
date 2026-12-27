@@ -1,1 +1,153 @@
-(()=>{'use strict';const main=document.querySelector('main');if(!main)return;const slides=[...main.querySelectorAll(':scope>section')];if(!slides.length)return;const info=slides.map((s,i)=>{if(!s.id)s.id='story-'+(i+1);return {id:s.id,label:(s.querySelector('h1,h2')?.textContent||'AERIAL X').replace(/\s+/g,' ').trim().slice(0,30)}});const bar=document.createElement('div');bar.className='ax-slide-controls';bar.innerHTML='<button type="button" data-prev aria-label="Previous section">←</button><span class="ax-slide-label" aria-live="polite"></span><div class="ax-slide-progress"></div><span class="ax-slide-count" aria-live="polite"></span><button type="button" data-next aria-label="Next section">→</button>';document.body.append(bar);const progress=bar.querySelector('.ax-slide-progress'),label=bar.querySelector('.ax-slide-label'),count=bar.querySelector('.ax-slide-count'),prev=bar.querySelector('[data-prev]'),next=bar.querySelector('[data-next]');let active=0,wheelAt=0;const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});set(i,true)};const set=(i,hash)=>{active=i;label.textContent=info[i].label;count.textContent=(i+1).toString().padStart(2,'0')+' / '+slides.length.toString().padStart(2,'0');prev.disabled=i===0;next.disabled=i===slides.length-1;[...progress.children].forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));if(hash&&location.hash!=='#'+info[i].id)history.replaceState(null,'','#'+info[i].id)};info.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.title=n.label;b.setAttribute('aria-label','Go to '+n.label);b.addEventListener('click',()=>go(i));progress.append(b)});prev.onclick=()=>go(active-1);next.onclick=()=>go(active+1);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5)set(slides.indexOf(e.target),false)}),{threshold:[.5,.7]}).observe;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.48)set(slides.indexOf(e.target),false)}),{threshold:[.48,.65]});slides.forEach(s=>io.observe(s));document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,dialog,[contenteditable=true]'))return;if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(active+1)}else if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(active-1)}});const read=document.createElement('button');read.className='ax-reading-toggle';read.textContent='Exit presentation';read.setAttribute('aria-pressed','false');read.onclick=()=>{const on=document.body.classList.toggle('ax-reading');read.textContent=on?'Return to presentation':'Exit presentation';read.setAttribute('aria-pressed',String(on))};document.body.append(read);const idx=info.findIndex(n=>n.id===decodeURIComponent(location.hash.slice(1)));set(Math.max(0,idx),false);window.addEventListener('hashchange',()=>{const i=info.findIndex(n=>n.id===decodeURIComponent(location.hash.slice(1)));if(i>=0)go(i)});const grid=document.getElementById('centre-rail');if(grid){const cards=[...grid.querySelectorAll('.centre-card')],tools=document.createElement('div');tools.className='ax-gallery-tools';tools.innerHTML='<input type="search" aria-label="Search AI Centres" placeholder="Search Centre, specialist or capability…"><div class="ax-filter"></div><span class="ax-centre-count" aria-live="polite"></span><button class="ax-view-toggle" type="button" aria-pressed="false">Table view</button>';grid.before(tools);const search=tools.querySelector('input'),filters=tools.querySelector('.ax-filter'),result=tools.querySelector('.ax-centre-count'),view=tools.querySelector('.ax-view-toggle');let domain='All',table=false;const domains=['All','Business','Coding','Media','Security','Innovation','Web','Knowledge'];domains.forEach(d=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('aria-pressed',String(d==='All'));b.onclick=()=>{domain=d;[...filters.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()};filters.append(b)});function filter(){let n=0;cards.forEach(c=>{const q=search.value.toLowerCase(),txt=c.textContent.toLowerCase(),cl=c.className.toLowerCase(),key={Business:'business',Coding:'code',Media:'media',Security:'security',Innovation:'ideas',Web:'web',Knowledge:'library'}[domain];const show=txt.includes(q)&&(!key||cl.includes(key));c.hidden=!show;if(show)n++});result.textContent=n+' of '+cards.length+' Centres'}search.oninput=filter;view.onclick=()=>{table=!table;view.textContent=table?'Gallery view':'Table view';view.setAttribute('aria-pressed',String(table));grid.classList.toggle('ax-table-view',table)};filter();let dlg=document.createElement('dialog');dlg.className='ax-profile-dialog';dlg.innerHTML='<div class="ax-profile-head"><b>Centre profile</b><button class="ax-close" aria-label="Close profile">×</button></div><div class="ax-profile-body"></div>';document.body.append(dlg);dlg.querySelector('.ax-close').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});function open(i){const c=cards[i],body=dlg.querySelector('.ax-profile-body'),text=s=>c.querySelector(s)?.textContent||'',caps=[...c.querySelectorAll('.capability-tags span')].map(x=>x.textContent);body.innerHTML='<div class="tag">'+text('.tag')+'</div><h2>'+text('h3')+'</h2><p>'+text('.promise')+'</p><div class="ax-profile-props"><div><small>Capabilities</small><b>'+caps.join(' · ')+'</b></div><div><small>Collaborates with</small><b>'+text('.centre-meta span')+'</b></div></div><h3>Specialist work</h3><p>'+text('.centre-more p')+'</p><h3>Customer outcome</h3><p>'+text('.centre-outcome span')+'</p><p>Catalogue identity is not proof every model or integration is deployed.</p><div class="ax-profile-actions"><button data-prev>← Previous</button><button data-next>Next →</button></div>';body.querySelector('[data-prev]').onclick=()=>open((i+cards.length-1)%cards.length);body.querySelector('[data-next]').onclick=()=>open((i+1)%cards.length);if(!dlg.open)dlg.showModal()}cards.forEach((c,i)=>{c.tabIndex=0;c.setAttribute('role','group');c.setAttribute('aria-label','Open '+(c.querySelector('.tag')?.textContent||'Centre')+' profile');c.onclick=e=>{if(!e.target.closest('summary'))open(i)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}}})}})();
+(() => {
+  "use strict";
+  const grid = document.getElementById("centre-rail");
+  if (!grid) return;
+  const cards = Array.from(grid.querySelectorAll(".centre-card"));
+  if (!cards.length) return;
+
+  const tools = document.createElement("div");
+  tools.className = "ax-gallery-tools";
+  tools.setAttribute("aria-label", "Search and filter AI Centres");
+  const search = document.createElement("input");
+  search.type = "search";
+  search.placeholder = "Search Centre, specialist or capability…";
+  search.setAttribute("aria-label", "Search AI Centres");
+  const filters = document.createElement("div");
+  filters.className = "ax-filter";
+  filters.setAttribute("role", "group");
+  filters.setAttribute("aria-label", "Filter AI Centres by domain");
+  const result = document.createElement("span");
+  result.className = "ax-centre-count";
+  result.setAttribute("aria-live", "polite");
+  const view = document.createElement("button");
+  view.className = "ax-view-toggle";
+  view.type = "button";
+  view.textContent = "Compact list";
+  view.setAttribute("aria-pressed", "false");
+  tools.append(search, filters, result, view);
+  grid.before(tools);
+
+  const domains = [
+    ["All", ""], ["Core", "centre-core"], ["Business", "centre-business"],
+    ["Coding", "centre-code"], ["Media", "centre-media"], ["Security", "centre-security"],
+    ["Innovation", "centre-ideas"], ["Web", "centre-web"], ["Knowledge", "centre-library"]
+  ];
+  let selected = "All";
+  let compact = false;
+
+  function applyFilters() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+      const domainClass = domains.find(item => item[0] === selected)?.[1] || "";
+      const matchesDomain = !domainClass || card.classList.contains(domainClass);
+      card.hidden = !(matchesQuery && matchesDomain);
+      if (!card.hidden) visible += 1;
+    });
+    result.textContent = visible + " of " + cards.length + " Centres";
+  }
+
+  domains.forEach(([label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.setAttribute("aria-pressed", String(label === selected));
+    button.addEventListener("click", () => {
+      selected = label;
+      filters.querySelectorAll("button").forEach(item =>
+        item.setAttribute("aria-pressed", String(item === button))
+      );
+      applyFilters();
+    });
+    filters.append(button);
+  });
+  search.addEventListener("input", applyFilters);
+  view.addEventListener("click", () => {
+    compact = !compact;
+    grid.classList.toggle("ax-table-view", compact);
+    view.textContent = compact ? "Gallery view" : "Compact list";
+    view.setAttribute("aria-pressed", String(compact));
+  });
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "ax-profile-dialog";
+  const head = document.createElement("div");
+  head.className = "ax-profile-head";
+  const headTitle = document.createElement("b");
+  headTitle.textContent = "Centre profile";
+  const close = document.createElement("button");
+  close.className = "ax-close";
+  close.type = "button";
+  close.textContent = "×";
+  close.setAttribute("aria-label", "Close Centre profile");
+  head.append(headTitle, close);
+  const body = document.createElement("div");
+  body.className = "ax-profile-body";
+  dialog.append(head, body);
+  document.body.append(dialog);
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  function addText(tag, value, className) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value;
+    return element;
+  }
+  function addProperty(container, label, value) {
+    const item = document.createElement("div");
+    item.append(addText("small", label), addText("b", value || "Not specified"));
+    container.append(item);
+  }
+  function openProfile(index) {
+    const card = cards[index];
+    body.replaceChildren();
+    body.append(addText("div", card.querySelector(".tag")?.textContent || "AI CENTRE", "tag"));
+    body.append(addText("h2", card.querySelector("h3")?.textContent || "Centre profile"));
+    body.append(addText("p", card.querySelector(".promise")?.textContent || ""));
+    const properties = document.createElement("div");
+    properties.className = "ax-profile-props";
+    const capabilities = Array.from(card.querySelectorAll(".capability-tags span"))
+      .map(item => item.textContent.trim()).filter(Boolean).join(" · ");
+    addProperty(properties, "Capabilities", capabilities);
+    addProperty(properties, "Collaborates with", card.querySelector(".centre-meta span")?.textContent || "");
+    body.append(properties);
+    body.append(addText("h3", "Specialist work"));
+    body.append(addText("p", card.querySelector(".centre-more p")?.textContent || "The public catalogue does not claim every integration is deployed."));
+    body.append(addText("h3", "Customer outcome"));
+    body.append(addText("p", card.querySelector(".centre-outcome span")?.textContent || ""));
+    body.append(addText("p", "Catalogue identity is not proof that every model or integration is deployed."));
+    const actions = document.createElement("div");
+    actions.className = "ax-profile-actions";
+    const previous = addText("button", "← Previous");
+    previous.type = "button";
+    const next = addText("button", "Next →");
+    next.type = "button";
+    previous.addEventListener("click", () => openProfile((index + cards.length - 1) % cards.length));
+    next.addEventListener("click", () => openProfile((index + 1) % cards.length));
+    actions.append(previous, next);
+    body.append(actions);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  cards.forEach((card, index) => {
+    card.tabIndex = 0;
+    card.setAttribute("role", "group");
+    card.setAttribute("aria-label", "Open " + (card.querySelector(".tag")?.textContent || "Centre") + " profile");
+    card.addEventListener("click", event => {
+      if (event.target.closest("summary")) return;
+      openProfile(index);
+    });
+    card.addEventListener("keydown", event => {
+      if (event.target.closest("summary")) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProfile(index);
+      }
+    });
+  });
+  applyFilters();
+})();

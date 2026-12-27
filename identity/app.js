@@ -14,6 +14,7 @@
   const notice = document.getElementById("notice");
   const verifyPanel = document.getElementById("verify-panel");
   const accountPanel = document.getElementById("account-panel");
+  const servicePreview = document.getElementById("service-preview");
   const accountState = document.getElementById("account-state");
   const details = document.getElementById("account-details");
   const loginForm = document.getElementById("login-form");
@@ -48,6 +49,7 @@
     if(notificationPollHandle!==null){window.clearInterval(notificationPollHandle);notificationPollHandle=null;}
     webToken=null;
     accountPanel.hidden=true;
+    servicePreview.hidden=true;
     updatesPanel.hidden=true;
     publicUpdatesNote.hidden=false;
     notificationShortcut.hidden=true;
@@ -194,7 +196,7 @@
     webToken=token;
     const [session,link]=await Promise.all([api("/v1/web/session"),api("/v1/web/account-link")]);
     if(!link.linked||link.email_only_matching!==false||link.canonical_account_id!==session.account_id)throw new Error("CANONICAL_ACCOUNT_LINK_NOT_CONFIRMED");
-    accountPanel.hidden=false;verifyPanel.hidden=true;loginForm.hidden=true;details.replaceChildren();
+    accountPanel.hidden=false;servicePreview.hidden=false;verifyPanel.hidden=true;loginForm.hidden=true;details.replaceChildren();
     updatesPanel.hidden=false;
     publicUpdatesNote.hidden=true;
     notificationShortcut.hidden=false;

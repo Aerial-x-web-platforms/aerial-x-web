@@ -85,3 +85,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
   .notification-tools{margin-top:12px}
   .notification-shortcut{width:40px;height:40px}
 }
+
+
+/* Authenticated service preview — hidden until canonical session and account binding pass. */
+html,body{max-width:100%;overflow-x:clip}
+#service-preview[hidden]{display:none!important}
+.service-preview{margin:22px 0;padding:clamp(20px,4vw,34px);border:1px solid #ffffff22;border-radius:20px;background:linear-gradient(145deg,rgba(38,23,28,.9),rgba(12,15,22,.9));box-shadow:0 22px 55px #0005}
+.preview-heading{max-width:760px;margin-bottom:22px}
+.preview-heading h2{font-size:clamp(1.9rem,4vw,3.1rem);margin:10px 0}
+.preview-heading p,.preview-note{color:#b7c0cc;line-height:1.75}
+.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.preview-card{min-width:0;padding:20px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#1b202b,#10151d)}
+.preview-card>span{font-size:.62rem;font-weight:850;letter-spacing:.14em;color:#f08a9b}
+.preview-card h3{margin:12px 0 7px;font-size:1.18rem}
+.preview-card p{margin:0;color:#b7c0cc;font-size:.83rem;line-height:1.7}
+.preview-card a{display:inline-block;margin-top:14px;color:#ffc0cb;text-underline-offset:3px}
+.preview-note{margin:18px 0 0;font-size:.72rem}
+@media(max-width:680px){.preview-grid{grid-template-columns:1fr}}
