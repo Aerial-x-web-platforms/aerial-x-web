@@ -19,6 +19,16 @@
   const loginForm = document.getElementById("login-form");
   const registerForm = document.getElementById("register-form");
   const verifyForm = document.getElementById("verify-form");
+  const updatesPanel = document.getElementById("updates-panel");
+  const publicUpdatesNote = document.getElementById("public-updates-note");
+  const notificationShortcut = document.getElementById("notification-shortcut");
+  const notificationBadge = document.getElementById("notification-badge");
+  const notificationsUnread = document.getElementById("notifications-unread");
+  const notificationsStatus = document.getElementById("notifications-status");
+  const notificationList = document.getElementById("notification-list");
+  const notificationsRefreshButton = document.getElementById("notifications-refresh");
+  const notificationPreferencesForm = document.getElementById("notification-preferences-form");
+  let notificationPollHandle = null;
   const setNotice = (message,kind="info") => { notice.textContent=message; notice.dataset.kind=kind; };
   async function api(path,options={}) {
     if(!apiReady) throw new Error("ACCOUNT_API_NOT_CONFIGURED");
@@ -34,9 +44,148 @@
     if(!response.ok){if(response.status===401)clearSession();const d=payload.detail;if(typeof d==="string"&&/^[A-Z0-9_]{3,80}$/.test(d))throw new Error(d);if(d&&typeof d.code==="string"&&/^[A-Z0-9_]{3,80}$/.test(d.code))throw new Error(d.code);throw new Error("REQUEST_FAILED_HTTP_"+response.status);}
     return payload;
   }
-  function clearSession(){webToken=null;accountPanel.hidden=true;details.replaceChildren();accountState.textContent="No active web session.";}
+  function clearSession(){
+    if(notificationPollHandle!==null){window.clearInterval(notificationPollHandle);notificationPollHandle=null;}
+    webToken=null;
+    accountPanel.hidden=true;
+    updatesPanel.hidden=true;
+    publicUpdatesNote.hidden=false;
+    notificationShortcut.hidden=true;
+    notificationBadge.hidden=true;
+    notificationList.replaceChildren();
+    details.replaceChildren();
+    accountState.textContent="No active web session.";
+  }
   function showChallenge(result){const challenge=result?.challenge;if(!challenge||typeof challenge.challenge_id!=="string")throw new Error("VERIFICATION_CHALLENGE_MISSING");challengeId=challenge.challenge_id;verifyPanel.hidden=false;verifyForm.querySelector("input[name=code]").focus();}
   function addDetail(label,value){const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=String(value??"");box.append(dt,dd);details.append(box);}
+  function updateNotificationBadge(count){
+    const unread=Math.max(0,Number(count)||0);
+    notificationsUnread.textContent=unread+" unread";
+    notificationBadge.textContent=unread>99?"99+":String(unread);
+    notificationBadge.hidden=unread===0;
+  }
+  function makeNotificationNode(item){
+    const article=document.createElement("article");
+    article.className="notification-item"+(item.is_read?"":" unread");
+    article.setAttribute("role","article");
+    const heading=document.createElement("div");
+    heading.className="notification-item-heading";
+    const title=document.createElement("h3");
+    title.textContent=String(item.title||"AERIAL X update");
+    heading.append(title);
+    if(!item.is_read){
+      const badge=document.createElement("span");
+      badge.className="notification-new";
+      badge.textContent="NEW";
+      heading.append(badge);
+    }
+    const body=document.createElement("p");
+    body.textContent=String(item.body||"An account update is available.");
+    const meta=document.createElement("div");
+    meta.className="notification-meta";
+    const time=document.createElement("time");
+    const stamp=Number(item.created_at);
+    if(Number.isFinite(stamp)&&stamp>0){
+      const date=new Date(stamp*1000);
+      time.dateTime=date.toISOString();
+      time.textContent=date.toLocaleString();
+    }else{
+      time.textContent="Recent update";
+    }
+    const category=document.createElement("span");
+    category.textContent=String(item.category||"update").replaceAll("_"," ");
+    meta.append(category,time);
+    const actions=document.createElement("div");
+    actions.className="notification-actions";
+    if(item.category==="release_updates"){
+      const configured=window.AERIAL_X_WEB_CONFIG?.releaseCentreUrl||"";
+      try{
+        const releaseUrl=new URL(configured);
+        if(releaseUrl.protocol==="https:"&&!releaseUrl.username&&!releaseUrl.password){
+          const anchor=document.createElement("a");
+          anchor.href=releaseUrl.toString();
+          anchor.target="_blank";
+          anchor.rel="noopener noreferrer";
+          anchor.className="notification-link";
+          anchor.textContent="Open Official Release Centre";
+          actions.append(anchor);
+        }
+      }catch(_error){}
+    }
+    if(!item.is_read&&typeof item.id==="string"&&/^[a-f0-9]{32}$/.test(item.id)){
+      const readButton=document.createElement("button");
+      readButton.type="button";
+      readButton.className="secondary";
+      readButton.textContent="Mark as read";
+      readButton.addEventListener("click",async()=>{
+        readButton.disabled=true;
+        try{
+          await api("/v1/web/notifications/"+item.id+"/read",{method:"POST",body:{}});
+          await refreshNotifications(true);
+        }catch(error){
+          readButton.disabled=false;
+          notificationsStatus.textContent="Could not update this notice. Try refreshing.";
+        }
+      });
+      actions.append(readButton);
+    }
+    article.append(heading,body,meta,actions);
+    return article;
+  }
+  async function refreshNotifications(silent=false){
+    if(!webToken)return;
+    notificationsStatus.textContent="Refreshing account updates…";
+    notificationList.setAttribute("aria-busy","true");
+    try{
+      const data=await api("/v1/web/notifications");
+      const items=Array.isArray(data.notifications)?data.notifications:[];
+      updateNotificationBadge(data.unread_count);
+      notificationList.replaceChildren();
+      if(items.length===0){
+        const empty=document.createElement("p");
+        empty.className="small";
+        empty.textContent="No updates are available for this account yet.";
+        notificationList.append(empty);
+      }else{
+        for(const item of items)notificationList.append(makeNotificationNode(item));
+      }
+      notificationsStatus.textContent="Updated just now · in-page account inbox";
+    }catch(error){
+      notificationsStatus.textContent="Account updates are temporarily unavailable.";
+      if(!silent)setNotice(error.message||"NOTIFICATION_FEED_UNAVAILABLE","error");
+    }finally{
+      notificationList.setAttribute("aria-busy","false");
+    }
+  }
+  async function loadNotificationPreferences(){
+    const data=await api("/v1/web/notification-preferences");
+    for(const key of ["release_updates","security_alerts","maintenance_updates"]){
+      const input=notificationPreferencesForm.querySelector('input[name="'+key+'"]');
+      if(input)input.checked=Boolean(data[key]);
+    }
+  }
+  function startNotificationPolling(){
+    if(notificationPollHandle!==null)window.clearInterval(notificationPollHandle);
+    notificationPollHandle=window.setInterval(()=>refreshNotifications(true),60000);
+  }
+  notificationPreferencesForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=notificationPreferencesForm.querySelector('button[type="submit"]');
+    button.disabled=true;
+    try{
+      const preferences={
+        release_updates:notificationPreferencesForm.querySelector('input[name="release_updates"]').checked,
+        security_alerts:notificationPreferencesForm.querySelector('input[name="security_alerts"]').checked,
+        maintenance_updates:notificationPreferencesForm.querySelector('input[name="maintenance_updates"]').checked
+      };
+      await api("/v1/web/notification-preferences",{method:"PUT",body:preferences});
+      setNotice("Notification preferences saved for this AERIAL X account.","success");
+      await refreshNotifications(true);
+    }catch(error){
+      setNotice(error.message||"NOTIFICATION_PREFERENCES_FAILED","error");
+    }finally{button.disabled=false;}
+  });
+  notificationsRefreshButton.addEventListener("click",()=>refreshNotifications(false));
   async function completeSession(result){
     const token=result?.web_session?.access_token;
     if(typeof token!=="string"||token.length<24)throw new Error("CANONICAL_WEB_SESSION_NOT_ISSUED");
@@ -44,6 +193,9 @@
     const [session,link]=await Promise.all([api("/v1/web/session"),api("/v1/web/account-link")]);
     if(!link.linked||link.email_only_matching!==false||link.canonical_account_id!==session.account_id)throw new Error("CANONICAL_ACCOUNT_LINK_NOT_CONFIRMED");
     accountPanel.hidden=false;verifyPanel.hidden=true;loginForm.hidden=true;details.replaceChildren();
+    updatesPanel.hidden=false;
+    publicUpdatesNote.hidden=true;
+    notificationShortcut.hidden=false;
     accountState.textContent="Verified. This web session is bound to your existing canonical AERIAL X account.";
     addDetail("Canonical account ID",session.account_id);
     addDetail("Account role",session.role);
@@ -51,6 +203,9 @@
     addDetail("Account binding",link.link_method);
     addDetail("Session expiry (UTC)",session.expires_at);
     setNotice("Account verified and linked. Your browser token remains in memory only.","success");
+    try{await loadNotificationPreferences();}catch(_error){notificationsStatus.textContent="Notification preferences are unavailable until the update service is deployed.";}
+    await refreshNotifications(true);
+    startNotificationPolling();
   }
   registerForm.addEventListener("submit",async event=>{
     event.preventDefault();
