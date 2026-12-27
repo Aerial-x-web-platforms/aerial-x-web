@@ -52,6 +52,8 @@
     publicUpdatesNote.hidden=false;
     notificationShortcut.hidden=true;
     notificationBadge.hidden=true;
+    verifyPanel.hidden=true;
+    loginForm.hidden=false;
     notificationList.replaceChildren();
     details.replaceChildren();
     accountState.textContent="No active web session.";
