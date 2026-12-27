@@ -25,8 +25,8 @@
     <section class="hero">
       <div class="eyebrow">ONE VERIFIED IDENTITY</div>
       <h1>Welcome back.<br><em>Stay connected.</em></h1>
-      <p>Use the same AERIAL X account you use on your desktop. The existing AERIAL X identity authority verifies the account and its role before the website creates a separate web session.</p>
-      <div class="chips"><span>Canonical account ID</span><span>Email/SMS verification</span><span>Founder/User roles</span></div>
+      <p>Use your AERIAL X User Account to sign in, create an account or recover access. The existing AERIAL X identity authority verifies account ownership before a protected web session is created.</p>
+      <div class="chips"><span>User Account</span><span>Email/SMS verification</span><span>Secure sessions</span></div>
     </section>
 
     <div class="notice" id="notice" role="status" aria-live="polite">
@@ -44,7 +44,7 @@
             <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required disabled>
           </label>
           <button class="primary" id="login-submit" type="submit" disabled>Continue securely <span aria-hidden="true">→</span></button>
-          <p class="small">Your password is sent only to the verified AERIAL X account authority over HTTPS. This public page does not store a second password database.</p>
+          <p class="small">Your password is sent only to the canonical AERIAL X account authority over HTTPS. This public page does not store a second password database.</p><div class="auth-switches"><button class="secondary" id="show-register" type="button">Create Account</button><button class="secondary" id="show-recovery" type="button">Forgot password / Recover</button></div>
         </form>
       </article>
 
@@ -54,14 +54,14 @@
           <label>Six-digit verification code
             <input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
           </label>
-          <button class="primary" type="submit">Verify and link account</button>
+          <div class="actions"><button class="primary" type="submit">Verify account</button><button class="secondary" id="resend-code" type="button">Resend code</button></div>
         </form>
         <p class="small">The code is sent using the existing account verification channel. A matching email address by itself never grants access.</p>
       </article>
     </section>
 
     <details class="glass panel register-panel" id="register-details">
-      <summary><span><strong>New to AERIAL X?</strong><small>Create an account through the same canonical account authority.</small></span><span aria-hidden="true">＋</span></summary>
+      <summary><span><strong>Create a User Account</strong><small>First time here? Register and verify your account.</small></span><span aria-hidden="true">＋</span></summary>
       <form id="register-form" class="register-form">
         <div class="register-grid">
           <label>First name<input name="first_name" autocomplete="given-name" maxlength="80" required disabled></label>
@@ -77,6 +77,34 @@
         <p class="small">Registration is sent to the existing desktop identity authority. No separate web password store is created.</p>
       </form>
     </details>
+
+    <section class="glass panel recovery-panel" id="recovery-panel" hidden aria-labelledby="recovery-heading">
+  <div class="panel-title"><span class="step">02</span><div><div class="eyebrow">ACCOUNT RECOVERY</div><h2 id="recovery-heading">Recover access</h2></div></div>
+  <form id="recovery-start-form">
+    <label>Email address or phone number
+      <input name="destination" type="text" autocomplete="username" maxlength="254" required disabled>
+    </label>
+    <button class="primary" type="submit" disabled>Send recovery instructions</button>
+    <p class="small">For privacy, the response will not reveal whether an account exists.</p>
+  </form>
+  <form id="recovery-verify-form" hidden>
+    <label>Six-digit recovery code
+      <input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+    </label>
+    <button class="primary" type="submit">Verify recovery code</button>
+  </form>
+  <form id="recovery-set-form" hidden>
+    <label>New password
+      <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+    </label>
+    <label>Confirm new password
+      <input name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+    </label>
+    <button class="primary" type="submit">Set new password</button>
+    <p class="small">After a successful reset, existing sessions are revoked by the canonical account authority.</p>
+  </form>
+  <button class="secondary" id="back-to-login" type="button">Back to sign in</button>
+</section>
 
     <section class="glass panel account-panel" id="account-panel" hidden aria-live="polite">
       <div class="panel-title"><span class="step">03</span><div><div class="eyebrow">VERIFIED ACCOUNT BINDING</div><h2>Connected account</h2></div></div>
@@ -141,7 +169,7 @@
 
     <section class="security-note">
       <strong>How account linking works</strong>
-      <p>The website verifies your existing desktop account through the canonical AERIAL X authority. It binds the immutable account ID and canonical Founder/User role to a separate short-lived web session. Email text is not used as proof of ownership, and signing in does not grant every device permission.</p>
+      <p>The website verifies your account through the canonical AERIAL X authority and binds its immutable account ID to a separate short-lived web session. Email text alone is not proof of ownership, and signing in does not grant every device permission.</p>
     </section>
   </main>
   <footer class="footer"><a href="../">AERIAL X · Intelligence, connected.</a><a href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Official Release Centre</a></footer>
