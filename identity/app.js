@@ -17,6 +17,7 @@
   const accountState = document.getElementById("account-state");
   const details = document.getElementById("account-details");
   const loginForm = document.getElementById("login-form");
+  const registerForm = document.getElementById("register-form");
   const verifyForm = document.getElementById("verify-form");
   const setNotice = (message,kind="info") => { notice.textContent=message; notice.dataset.kind=kind; };
   async function api(path,options={}) {
@@ -51,6 +52,24 @@
     addDetail("Session expiry (UTC)",session.expires_at);
     setNotice("Account verified and linked. Your browser token remains in memory only.","success");
   }
+  registerForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=registerForm.querySelector("button[type=submit]");button.disabled=true;
+    setNotice("Creating your AERIAL X account through the canonical desktop authority…");
+    try{
+      const data=Object.fromEntries(new FormData(registerForm).entries());
+      const result=await api("/v1/web/register",{method:"POST",body:{
+        first_name:data.first_name,surname:data.surname,email:data.email,phone:data.phone,
+        password:data.password,country:data.country,country_code:data.country_code,
+        terms_accepted:data.terms_accepted==="on"
+      }});
+      showChallenge(result);
+      setNotice("Registration request accepted by the canonical authority. Complete the email/SMS verification step.","success");
+      registerForm.reset();
+      document.getElementById("register-details").open=false;
+    }catch(error){setNotice(error.message||"REGISTRATION_FAILED","error");}
+    finally{button.disabled=!apiReady;}
+  });
   loginForm.addEventListener("submit",async event=>{
     event.preventDefault();
     const button=loginForm.querySelector("button[type=submit]");button.disabled=true;
@@ -90,6 +109,7 @@
   });
   if(!apiReady){
     loginForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+    registerForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
     setNotice("Account access is not connected yet. The protected HTTPS API and outbound desktop connector must pass live checks before this page can accept credentials.","warning");
   }else{
     setNotice("Protected HTTPS account service configured. Sign in with your existing desktop account.");
