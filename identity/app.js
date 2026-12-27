@@ -29,6 +29,13 @@
   const notificationList = document.getElementById("notification-list");
   const notificationsRefreshButton = document.getElementById("notifications-refresh");
   const notificationPreferencesForm = document.getElementById("notification-preferences-form");
+  const recoveryPanel = document.getElementById("recovery-panel");
+  const recoveryStartForm = document.getElementById("recovery-start-form");
+  const recoveryVerifyForm = document.getElementById("recovery-verify-form");
+  const recoverySetForm = document.getElementById("recovery-set-form");
+  const resendCodeButton = document.getElementById("resend-code");
+  let recoveryChallengeId = null;
+  const installIntent = new URLSearchParams(window.location.search).get("install") === "link";
   let notificationPollHandle = null;
   const setNotice = (message,kind="info") => { notice.textContent=message; notice.dataset.kind=kind; };
   async function api(path,options={}) {
@@ -202,11 +209,30 @@
     notificationShortcut.hidden=false;
     accountState.textContent="Verified. This web session is bound to your existing canonical AERIAL X account.";
     addDetail("Canonical account ID",session.account_id);
-    addDetail("Account role",session.role);
-    addDetail("Destination",session.dashboard_destination);
     addDetail("Account binding",link.link_method);
     addDetail("Session expiry (UTC)",session.expires_at);
     setNotice("Account verified and linked. Your browser token remains in memory only.","success");
+    if (window.parent !== window) {
+      if (installIntent) {
+        try {
+          setNotice("Account verified. Requesting a secure AERIAL X LINK installation handoff…");
+          const handoff = await api("/v1/web/link-install/grant",{method:"POST",body:{}});
+          const target = new URL(String(handoff.redirect_url || ""));
+          const allowed = target.protocol === "https:" &&
+            target.hostname === "aerial-x-web-platforms.github.io" &&
+            target.pathname === "/aerial-x-link-download/" &&
+            !target.username && !target.password && !target.search &&
+            /^#grant=[A-Za-z0-9_-]{32,256}$/.test(target.hash);
+          if (!allowed) throw new Error("INSTALL_REDIRECT_REJECTED");
+          setNotice("Account verified. Redirecting to the Official Release Centre for processing.","success");
+          window.parent.postMessage({type:"AERIAL_X_LINK_INSTALL_REDIRECT",url:target.href},window.location.origin);
+        } catch (error) {
+          setNotice(error.message || "LINK_INSTALL_AUTHORIZATION_UNAVAILABLE","error");
+        }
+      } else {
+        window.parent.postMessage({type:"AERIAL_X_AUTHENTICATED"},window.location.origin);
+      }
+    }
     try{await loadNotificationPreferences();}catch(_error){notificationsStatus.textContent="Notification preferences are unavailable until the update service is deployed.";}
     await refreshNotifications(true);
     startNotificationPolling();
@@ -242,6 +268,89 @@
     }catch(error){setNotice(error.message||"SIGN_IN_FAILED","error");}
     finally{button.disabled=!apiReady;}
   });
+  document.getElementById("show-register").addEventListener("click",()=>{
+    recoveryPanel.hidden=true;
+    document.getElementById("register-details").open=true;
+    document.getElementById("register-details").scrollIntoView({behavior:"smooth",block:"start"});
+    document.getElementById("register-details").querySelector("input")?.focus();
+  });
+  document.getElementById("show-recovery").addEventListener("click",()=>{
+    loginForm.hidden=true;
+    document.getElementById("register-details").open=false;
+    recoveryPanel.hidden=false;
+    recoveryVerifyForm.hidden=true;
+    recoverySetForm.hidden=true;
+    recoveryStartForm.hidden=false;
+    recoveryStartForm.querySelector("input")?.focus();
+  });
+  document.getElementById("back-to-login").addEventListener("click",()=>{
+    recoveryPanel.hidden=true;
+    loginForm.hidden=false;
+    loginForm.querySelector('input[name="identifier"]')?.focus();
+  });
+  recoveryStartForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=recoveryStartForm.querySelector('button[type="submit"]');
+    button.disabled=true;
+    try{
+      const data=Object.fromEntries(new FormData(recoveryStartForm).entries());
+      const result=await api("/v1/web/password-recovery/start",{method:"POST",body:{destination:data.destination}});
+      const challenge=result?.challenge?.challenge_id;
+      if(typeof challenge==="string"&&challenge.length>=8){
+        recoveryChallengeId=challenge;
+        recoveryVerifyForm.hidden=false;
+        recoveryVerifyForm.querySelector('input[name="code"]')?.focus();
+      }
+      setNotice("If the account details match an eligible account, recovery instructions will be sent to its registered channel.","success");
+    }catch(error){setNotice(error.message||"RECOVERY_REQUEST_UNAVAILABLE","error");}
+    finally{button.disabled=!apiReady;}
+  });
+  recoveryVerifyForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=recoveryVerifyForm.querySelector('button[type="submit"]');
+    button.disabled=true;
+    try{
+      if(!recoveryChallengeId)throw new Error("RECOVERY_CHALLENGE_MISSING");
+      const data=Object.fromEntries(new FormData(recoveryVerifyForm).entries());
+      const result=await api("/v1/web/password-recovery/verify",{method:"POST",body:{challenge_id:recoveryChallengeId,code:data.code}});
+      if(result?.success!==true&&result?.state!=="password_change_required")throw new Error(result?.code||"RECOVERY_VERIFICATION_FAILED");
+      recoverySetForm.hidden=false;
+      recoveryVerifyForm.hidden=true;
+      recoverySetForm.querySelector('input[name="password"]')?.focus();
+      setNotice("Recovery verified. Set a new password to finish restoring access.","success");
+    }catch(error){setNotice(error.message||"RECOVERY_VERIFICATION_FAILED","error");}
+    finally{button.disabled=false;}
+  });
+  recoverySetForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=recoverySetForm.querySelector('button[type="submit"]');
+    button.disabled=true;
+    try{
+      if(!recoveryChallengeId)throw new Error("RECOVERY_CHALLENGE_MISSING");
+      const data=Object.fromEntries(new FormData(recoverySetForm).entries());
+      if(data.password!==data.password_confirm)throw new Error("PASSWORD_CONFIRMATION_MISMATCH");
+      const result=await api("/v1/web/password-recovery/set",{method:"POST",body:{challenge_id:recoveryChallengeId,password:data.password}});
+      if(result?.success!==true)throw new Error(result?.code||"PASSWORD_RESET_FAILED");
+      recoveryChallengeId=null;
+      recoverySetForm.reset();
+      recoveryStartForm.reset();
+      recoveryPanel.hidden=true;
+      loginForm.hidden=false;
+      setNotice("Your password was changed and existing sessions were revoked. You can now sign in.","success");
+      loginForm.querySelector('input[name="identifier"]')?.focus();
+    }catch(error){setNotice(error.message||"PASSWORD_RESET_FAILED","error");}
+    finally{button.disabled=false;}
+  });
+  resendCodeButton?.addEventListener("click",async()=>{
+    if(!challengeId){setNotice("There is no active verification request to resend.","warning");return;}
+    resendCodeButton.disabled=true;
+    try{
+      const result=await api("/v1/web/resend",{method:"POST",body:{challenge_id:challengeId}});
+      if(result?.success===false)throw new Error(result?.code||"RESEND_NOT_AVAILABLE");
+      setNotice("A new verification code has been requested through the registered channel.","success");
+    }catch(error){setNotice(error.message||"RESEND_FAILED","error");}
+    finally{resendCodeButton.disabled=false;}
+  });
   verifyForm.addEventListener("submit",async event=>{
     event.preventDefault();
     const button=verifyForm.querySelector("button[type=submit]");button.disabled=true;
@@ -269,6 +378,7 @@
   if(!apiReady){
     loginForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
     registerForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+    recoveryPanel.querySelectorAll("input,button").forEach(el=>el.disabled=true);
     setNotice("Account access is not connected yet. The protected HTTPS API and outbound desktop connector must pass live checks before this page can accept credentials.","warning");
   }else{
     setNotice("Protected HTTPS account service configured. Sign in with your existing desktop account.");
