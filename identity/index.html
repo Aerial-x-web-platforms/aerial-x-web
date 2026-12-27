@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080708">
+  <meta name="description" content="Sign in to AERIAL X using the same verified account as the desktop workspace.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AERIAL X Account Access">
+  <meta property="og:description" content="One verified AERIAL X identity across desktop and web.">
+  <meta name="color-scheme" content="dark">
+  <title>AERIAL X — Account access</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a72b1d'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='44' font-family='Arial' font-weight='700' fill='white'%3EX%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="../config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#access">Skip to account access</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="AERIAL X homepage"><span class="mark">X</span><span>AERIAL X <small>ACCOUNT</small></span></a>
+    <a class="back" href="../">Back to AERIAL X</a>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">ONE VERIFIED IDENTITY</div>
+      <h1>Welcome back.<br><em>Stay connected.</em></h1>
+      <p>Use the same AERIAL X account you use on your desktop. The existing AERIAL X identity authority verifies the account and its role before the website creates a separate web session.</p>
+      <div class="chips"><span>Canonical account ID</span><span>Email/SMS verification</span><span>Founder/User roles</span></div>
+    </section>
+
+    <div class="notice" id="notice" role="status" aria-live="polite">
+      Checking the protected account service…
+    </div>
+
+    <section id="access" class="layout">
+      <article class="glass panel">
+        <div class="panel-title"><span class="step">01</span><div><div class="eyebrow">EXISTING AERIAL X ACCOUNT</div><h2>Sign in</h2></div></div>
+        <form id="login-form">
+          <label>Email or account ID
+            <input name="identifier" type="text" autocomplete="username" maxlength="254" required disabled>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required disabled>
+          </label>
+          <button class="primary" id="login-submit" type="submit" disabled>Continue securely <span aria-hidden="true">→</span></button>
+          <p class="small">Your password is sent only to the verified AERIAL X account authority over HTTPS. This public page does not store a second password database.</p>
+        </form>
+      </article>
+
+      <article class="glass panel" id="verify-panel" hidden>
+        <div class="panel-title"><span class="step">02</span><div><div class="eyebrow">PROVE ACCOUNT OWNERSHIP</div><h2>Verify sign-in</h2></div></div>
+        <form id="verify-form">
+          <label>Six-digit verification code
+            <input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+          </label>
+          <button class="primary" type="submit">Verify and link account</button>
+        </form>
+        <p class="small">The code is sent using the existing account verification channel. A matching email address by itself never grants access.</p>
+      </article>
+    </section>
+
+    <section class="glass panel account-panel" id="account-panel" hidden aria-live="polite">
+      <div class="panel-title"><span class="step">03</span><div><div class="eyebrow">VERIFIED ACCOUNT BINDING</div><h2>Connected account</h2></div></div>
+      <div class="account-state" id="account-state">Verifying the canonical identity…</div>
+      <dl class="account-details" id="account-details"></dl>
+      <div class="actions">
+        <button class="secondary" id="inspect-link" type="button">Check account link</button>
+        <button class="danger" id="logout" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <section class="glass updates">
+      <div class="eyebrow">AERIAL X UPDATES</div>
+      <h2>Important changes, in one place.</h2>
+      <p>Release notices and account notifications will appear here when the protected notification service is connected. Browser push and personal notification delivery are not active yet.</p>
+      <span class="status-pill">Notification service not connected</span>
+    </section>
+
+    <section class="security-note">
+      <strong>How account linking works</strong>
+      <p>The website verifies your existing desktop account through the canonical AERIAL X authority. It binds the immutable account ID and canonical Founder/User role to a separate short-lived web session. Email text is not used as proof of ownership, and signing in does not grant every device permission.</p>
+    </section>
+  </main>
+  <footer class="footer"><a href="../">AERIAL X · Intelligence, connected.</a><a href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Official Release Centre</a></footer>
+</body>
+</html>
