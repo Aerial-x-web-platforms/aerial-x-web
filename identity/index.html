@@ -19,7 +19,7 @@
   <a class="skip" href="#access">Skip to account access</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="AERIAL X homepage"><span class="mark">X</span><span>AERIAL X <small>ACCOUNT</small></span></a>
-    <a class="back" href="../">Back to AERIAL X</a>
+    <div class="top-actions"><a class="notification-shortcut" id="notification-shortcut" href="#updates-panel" hidden aria-label="Open account notifications">♧<span id="notification-badge" hidden>0</span></a><a class="back" href="../">Back to AERIAL X</a></div>
   </header>
   <main class="shell">
     <section class="hero">
@@ -88,11 +88,39 @@
       </div>
     </section>
 
-    <section class="glass updates">
+    <section class="glass updates" id="public-updates-note">
       <div class="eyebrow">AERIAL X UPDATES</div>
-      <h2>Important changes, in one place.</h2>
-      <p>Release notices and account notifications will appear here when the protected notification service is connected. Browser push and personal notification delivery are not active yet.</p>
-      <span class="status-pill">Notification service not connected</span>
+      <h2>Stay informed.</h2>
+      <p>Sign in with your verified AERIAL X account to see release announcements and account-scoped update history. In-page notifications are shown only after the protected account service is connected.</p>
+      <span class="status-pill">Account sign-in required · Browser push and email delivery are not enabled</span>
+    </section>
+
+    <section class="glass updates" id="updates-panel" hidden aria-labelledby="updates-heading">
+      <div class="notification-heading">
+        <div>
+          <div class="eyebrow">ACCOUNT UPDATE CENTRE</div>
+          <h2 id="updates-heading">Your AERIAL X updates</h2>
+          <p class="small">Release announcements are shown for this verified account. Reading an announcement does not grant release or device permissions.</p>
+        </div>
+        <div class="notification-tools">
+          <span class="status-pill" id="notifications-unread" aria-live="polite">0 unread</span>
+          <button id="notifications-refresh" class="secondary" type="button">Refresh</button>
+        </div>
+      </div>
+      <p class="small" id="notifications-status" role="status" aria-live="polite">Checking account updates…</p>
+      <div id="notification-list" class="notification-list" role="feed" aria-live="polite" aria-busy="false">
+        <p class="small">No update has been loaded yet.</p>
+      </div>
+      <details class="notification-preferences">
+        <summary>Notification preferences</summary>
+        <form id="notification-preferences-form">
+          <label class="preference-row"><input type="checkbox" name="release_updates" checked><span>Release announcements</span></label>
+          <label class="preference-row"><input type="checkbox" name="security_alerts" checked><span>Account security notices</span></label>
+          <label class="preference-row"><input type="checkbox" name="maintenance_updates"><span>Service maintenance notices</span></label>
+          <button class="secondary" type="submit">Save preferences</button>
+        </form>
+      </details>
+      <p class="small">Delivery: in-page inbox while signed in. Browser push and email delivery require separate approved delivery services and are currently disabled.</p>
     </section>
 
     <section class="security-note">
