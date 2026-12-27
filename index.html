@@ -88,6 +88,26 @@ body{
 
 .nav-login{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid #e46a5d88;border-radius:5px;background:linear-gradient(135deg,rgba(183,44,39,.28),rgba(85,41,27,.22));color:#fff;text-decoration:none;font-weight:800}
 .nav-login:hover{border-color:#ff9b87;background:rgba(183,44,39,.34)}
+
+/* Short slide + cross-fade motion: no content is hidden while waiting. */
+@keyframes ax-slide-fade-in{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes ax-page-fade-out{to{opacity:0;transform:translate3d(-6px,0,0)}}
+@keyframes ax-page-slide-in{from{opacity:0;transform:translate3d(8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:ax-page-fade-out .16s ease both}
+::view-transition-new(root){animation:ax-page-slide-in .24s ease both}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy{animation:ax-slide-fade-in .5s cubic-bezier(.2,.7,.2,1) both}
+  .hero-visual{animation:ax-slide-fade-in .58s cubic-bezier(.2,.7,.2,1) .06s both}
+  .system-card,.centre-card,.use-card,.role,.security-card,.link-panel{animation:ax-slide-fade-in .52s cubic-bezier(.2,.7,.2,1) both}
+  .system-card:nth-child(2),.centre-card:nth-child(2),.use-card:nth-child(2){animation-delay:.06s}
+  .system-card:nth-child(3),.centre-card:nth-child(3),.use-card:nth-child(3){animation-delay:.12s}
+  .system-card,.centre-card,.use-card,.security-card,.link-panel{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease}
+  .system-card:hover,.centre-card:hover,.use-card:hover,.security-card:hover,.link-panel:hover{transform:translateY(-4px);border-color:rgba(228,106,93,.55);box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 26px rgba(183,44,39,.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
 </style>
 </head>
 <body>
