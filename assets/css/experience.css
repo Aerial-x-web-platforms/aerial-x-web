@@ -58,3 +58,5 @@ main>section#centres .centre-card{min-height:0!important}
 @media(max-width:1000px){.centre-grid.horizontal-rail,main>section#centres .centre-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.media-card-large{grid-row:auto;grid-column:span 2}.media-card-large img{height:340px}}
 @media(max-width:700px){main>section.hero{grid-template-columns:1fr;min-height:0!important}.centre-grid.horizontal-rail,main>section#centres .centre-grid{grid-template-columns:1fr!important}.media-shell{width:min(100% - 28px,1240px)}.media-grid{grid-template-columns:1fr}.media-card-large{grid-column:auto}.media-card img,.media-card-large img{height:250px;min-height:250px}.media-video-panel{grid-template-columns:1fr}.ax-profile-props{grid-template-columns:1fr}.ax-gallery-tools{align-items:stretch}.ax-gallery-tools input{min-width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.centre-grid.horizontal-rail.ax-table-view{grid-template-columns:1fr!important}
