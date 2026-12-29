@@ -85,7 +85,7 @@ const legal=legalData[document.body.dataset.page];
 if(legal){pages[document.body.dataset.page]={tag:"LEGAL INFORMATION",title:legal[0],desc:legal[1],body:()=>`<article class="glass-panel legal-draft" data-content-rotate data-images="${trio.security.join("|")}"><span class="fact-todo">${legal[1]}</span><p>${legal[2]}</p><h2>Information to complete</h2><ul>${legal[3].split(". ").map(x=>"<li>"+x+"</li>").join("")}</ul><p>Last updated: TODO — set after legal approval. Do not publish this draft as final legal terms.</p></article>`};}
 const page=document.body.dataset.page||"about",data=pages[page]||{tag:"AERIAL X",title:"Explore AERIAL X.",desc:"Browse the AERIAL X website.",body:()=>`<div class="content-card-grid">${card("Home","Return to the AERIAL X homepage.","index.html",trio.earth)}</div>`};
 const rootNode=document.getElementById("content-root");
-if(rootNode){rootNode.innerHTML=`<div class="section-heading"><div class="eyebrow">${data.tag}</div><h1>${data.title}</h1><p>${data.desc}</p></div><div class="content-main">${data.body()}</div>`;}
+if(rootNode && !rootNode.hasAttribute("data-static-content")){rootNode.innerHTML=`<div class="section-heading"><div class="eyebrow">${data.tag}</div><h1>${data.title}</h1><p>${data.desc}</p><div class="content-main">${data.body()}</div>`;}
 const anchorMap={
  about:{overview:".section-heading"},
  platform:{controls:".content-card-grid > .content-card:nth-child(1)",access:".content-card-grid > .content-card:nth-child(2)",performance:".content-card-grid > .content-card:nth-child(3)"},
