@@ -1,0 +1,22 @@
+{
+  "language": "en",
+  "direction": "ltr",
+  "strings": {
+    "home": "Home",
+    "platform": "Platform",
+    "solutions": "Solutions",
+    "centres": "Centres",
+    "products": "Products",
+    "resources": "Resources",
+    "about": "About",
+    "signIn": "Sign In",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "_notes": {
+    "futureLanguages": "Add only professionally reviewed translations.",
+    "legalTranslation": "Do not machine-translate legal text; obtain qualified legal review."
+  }
+}
