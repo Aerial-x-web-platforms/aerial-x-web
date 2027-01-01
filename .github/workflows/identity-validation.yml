@@ -48,6 +48,10 @@ jobs:
           }
           assert.equal((html.match(/data-otp-digit/g) || []).length, 12,
             "sign-in and recovery must each have six OTP inputs");
+          assert.equal((html.match(/data-password-toggle/g) || []).length, 4,
+            "sign-in, registration and recovery password fields need visibility controls");
+          assert.ok(app.includes("function bindPasswordVisibility()") && app.includes("toggle.setAttribute(\"aria-pressed\""),
+            "password visibility controls must be keyboard-accessible and stateful");
           for (const endpoint of [
             "/v1/web/verify", "/v1/web/resend",
             "/v1/web/password-recovery/start",
