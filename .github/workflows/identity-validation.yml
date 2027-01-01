@@ -60,9 +60,9 @@ jobs:
             "Forgot Password must mount the real recovery panel");
           assert.ok(!/password recovery is not connected/i.test(compact),
             "disconnected recovery placeholder remains");
-          assert.ok(!/localStorage|sessionStorage|document\\.cookie/i.test(app),
+          assert.ok(!app.includes("localStorage") && !app.includes("sessionStorage") && !app.includes("document.cookie"),
             "browser token persistence is not permitted");
-          assert.match(config, /apiBase:\\s*""/,
+          assert.ok(config.includes('apiBase: ""'),
             "public API origin must remain disabled until HTTPS deployment is verified");
           console.log("Identity UI static contract passed.");
           NODE
