@@ -24,8 +24,8 @@
   ]);
 
   const offsets = {
-    "/": 0, "/identity/": 60, "/404.html": 90, "/about.html": 96,
-    "/acceptable-use.html": 101, "/admin.html": 105, "/blog.html": 108,
+    "/": 0, "/identity/": 60, "/404.html": 90, "/about.html": 97,
+    "/acceptable-use.html": 103, "/admin.html": 108, "/blog.html": 112,
     "/centres.html": 1300, "/cookies.html": 1600, "/dashboard.html": 1900,
     "/desktop.html": 2200, "/docs.html": 2500, "/forgot-password.html": 2800,
     "/help.html": 3100, "/integrations.html": 3400, "/maintenance.html": 3700,
