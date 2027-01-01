@@ -149,10 +149,22 @@
       shade.className = "ax-card-background-shade";
       shade.setAttribute("aria-hidden", "true");
       const layers = [];
+      const availableFiles = new Set(assets
+        .filter((asset) => asset && asset.file)
+        .map((asset) => String(asset.file).split("/").pop()));
+      const declaredFiles = (card.getAttribute("data-images") || "")
+        .split("|")
+        .map((file) => String(file).trim().split("/").pop())
+        .filter(Boolean);
+      const useDeclaredFiles = declaredFiles.length === 3 &&
+        new Set(declaredFiles).size === 3 &&
+        declaredFiles.every((file) => availableFiles.has(file));
 
       for (let slot = 0; slot < 3; slot++) {
         const globalSlot = globalCard * 3 + slot;
-        const asset = globalSlot < assets.length ? assets[globalSlot] : null;
+        const asset = useDeclaredFiles
+          ? {file: declaredFiles[slot]}
+          : (globalSlot < assets.length ? assets[globalSlot] : null);
         const filename = asset && asset.file ? String(asset.file).split("/").pop() : "";
         const src = filename ? new URL("images/" + filename, manifestUrl).href : svgData(card.innerText || card.textContent || card.getAttribute("aria-label") || "", globalSlot);
         const layer = document.createElement("span");
@@ -169,6 +181,7 @@
       card.prepend(stack);
       card.classList.add("ax-card-background-host");
       card.dataset.axCardBackgrounds = layers.map((layer) => layer.dataset.axBackgroundKey).join("|");
+      card.dataset.axCardImageSource = useDeclaredFiles ? "declared-topic-assets" : "manifest-sequence";
       card.dataset.axCardBackgroundsReady = "1";
       ripple(card);
 
