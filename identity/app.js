@@ -11,6 +11,9 @@
   })();
   let webToken = null;
   let challengeId = null;
+  let challengePurpose = "login";
+  let recoveryChallengeId = null;
+  const resendTimers = new WeakMap();
   const notice = document.getElementById("notice");
   const verifyPanel = document.getElementById("verify-panel");
   const accountPanel = document.getElementById("account-panel");
@@ -20,6 +23,12 @@
   const loginForm = document.getElementById("login-form");
   const registerForm = document.getElementById("register-form");
   const verifyForm = document.getElementById("verify-form");
+  const resendButton = document.getElementById("resend-code");
+  const recoveryPanel = document.getElementById("recovery-panel");
+  const recoveryStartForm = document.getElementById("recovery-start-form");
+  const recoveryVerifyForm = document.getElementById("recovery-verify-form");
+  const recoverySetForm = document.getElementById("recovery-set-form");
+  const recoveryResendButton = document.getElementById("recovery-resend");
   const updatesPanel = document.getElementById("updates-panel");
   const publicUpdatesNote = document.getElementById("public-updates-note");
   const notificationShortcut = document.getElementById("notification-shortcut");
@@ -31,6 +40,83 @@
   const notificationPreferencesForm = document.getElementById("notification-preferences-form");
   let notificationPollHandle = null;
   const setNotice = (message,kind="info") => { notice.textContent=message; notice.dataset.kind=kind; };
+  function bindOtpGroups() {
+    document.querySelectorAll(".otp-inputs[data-otp-group]").forEach(group => {
+      const hidden = document.getElementById(group.dataset.otpGroup);
+      const slots = Array.from(group.querySelectorAll("[data-otp-digit]"));
+      if (!hidden || slots.length !== 6) return;
+      const sync = () => {
+        const values = slots.map(slot => slot.value);
+        hidden.value = values.join("");
+        const filled = values.filter(value => value.length === 1).length;
+        group.classList.toggle("is-complete", filled === 6);
+        group.setAttribute("aria-valuetext", filled + " of 6 digits entered");
+      };
+      const fillFrom = (start, raw) => {
+        const digits = String(raw || "").replace(/[^0-9]/g, "").slice(0, 6 - start);
+        for (let i = start; i < 6; i += 1) slots[i].value = digits[i - start] || "";
+        sync();
+        slots[Math.min(start + Math.max(digits.length, 1), 5)].focus();
+      };
+      group.addEventListener("input", event => {
+        const slot = event.target.closest("[data-otp-digit]");
+        if (!slot) return;
+        const index = slots.indexOf(slot);
+        const raw = slot.value.replace(/[^0-9]/g, "");
+        if (raw.length > 1) { fillFrom(index, raw); return; }
+        slot.value = raw.slice(0, 1);
+        sync();
+        if (slot.value && slots[index + 1]) slots[index + 1].focus();
+      });
+      group.addEventListener("keydown", event => {
+        const slot = event.target.closest("[data-otp-digit]");
+        if (!slot) return;
+        const index = slots.indexOf(slot);
+        if (event.key === "Backspace" && !slot.value && slots[index - 1]) slots[index - 1].focus();
+        else if (event.key === "ArrowLeft" && slots[index - 1]) { event.preventDefault(); slots[index - 1].focus(); }
+        else if (event.key === "ArrowRight" && slots[index + 1]) { event.preventDefault(); slots[index + 1].focus(); }
+      });
+      group.addEventListener("paste", event => {
+        const slot = event.target.closest("[data-otp-digit]");
+        if (!slot) return;
+        const value = event.clipboardData?.getData("text") || "";
+        const digits = value.replace(/[^0-9]/g, "");
+        if (!digits) return;
+        event.preventDefault();
+        fillFrom(slots.indexOf(slot), digits);
+      });
+      const form = group.closest("form");
+      form?.addEventListener("reset", () => window.requestAnimationFrame(sync));
+      sync();
+    });
+  }
+  bindOtpGroups();
+
+  function startResendCooldown(button, seconds = 7, label = "Resend code") {
+    if (!button) return;
+    const existing = resendTimers.get(button);
+    if (existing !== undefined) window.clearInterval(existing);
+    let remaining = Math.max(0, Math.ceil(Number(seconds) || 0));
+    if (remaining <= 0) { button.disabled = false; button.textContent = label; return; }
+    button.disabled = true;
+    button.textContent = "Resend in " + remaining + "s";
+    const timer = window.setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        window.clearInterval(timer);
+        resendTimers.delete(button);
+        button.disabled = !apiReady;
+        button.textContent = label;
+      } else button.textContent = "Resend in " + remaining + "s";
+    }, 1000);
+    resendTimers.set(button, timer);
+  }
+
+  function challengeIdFrom(result, fallback = null) {
+    const id = result?.challenge?.challenge_id || result?.challenge_id;
+    return typeof id === "string" && id.length >= 8 ? id : fallback;
+  }
+
   async function api(path,options={}) {
     if(!apiReady) throw new Error("ACCOUNT_API_NOT_CONFIGURED");
     if(!/^\/v1\/web\/[a-z0-9_/-]+$/i.test(path)) throw new Error("API_ROUTE_NOT_ALLOWED");
@@ -56,11 +142,29 @@
     notificationBadge.hidden=true;
     verifyPanel.hidden=true;
     loginForm.hidden=false;
+    challengeId=null;
+    challengePurpose="login";
+    recoveryChallengeId=null;
+    recoveryStartForm.reset();
+    recoveryVerifyForm.reset();
+    recoverySetForm.reset();
+    recoveryVerifyForm.hidden=true;
+    recoverySetForm.hidden=true;
+    recoveryStartForm.hidden=false;
     notificationList.replaceChildren();
     details.replaceChildren();
     accountState.textContent="No active web session.";
   }
-  function showChallenge(result){const challenge=result?.challenge;if(!challenge||typeof challenge.challenge_id!=="string")throw new Error("VERIFICATION_CHALLENGE_MISSING");challengeId=challenge.challenge_id;verifyPanel.hidden=false;verifyForm.querySelector("input[name=code]").focus();}
+  function showChallenge(result, purpose) {
+    const id = challengeIdFrom(result);
+    if (!id) throw new Error("VERIFICATION_CHALLENGE_MISSING");
+    challengeId = id;
+    challengePurpose = purpose || "login";
+    verifyPanel.hidden = false;
+    verifyForm.reset();
+    verifyForm.querySelector('[data-otp-digit]')?.focus();
+    startResendCooldown(resendButton, Number(result.challenge?.resend_in ?? 7), "Resend code");
+  }
   function addDetail(label,value){const box=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=String(value??"");box.append(dt,dd);details.append(box);}
   function updateNotificationBadge(count){
     const unread=Math.max(0,Number(count)||0);
@@ -222,7 +326,7 @@
         password:data.password,country:data.country,country_code:data.country_code,
         terms_accepted:data.terms_accepted==="on"
       }});
-      showChallenge(result);
+      showChallenge(result, "registration");
       setNotice("Registration request accepted by the canonical authority. Complete the email/SMS verification step.","success");
       registerForm.reset();
       document.getElementById("register-details").open=false;
@@ -236,7 +340,7 @@
     try{
       const data=Object.fromEntries(new FormData(loginForm).entries());
       const result=await api("/v1/web/login",{method:"POST",body:{identifier:data.identifier,password:data.password}});
-      showChallenge(result);
+      showChallenge(result, "login");
       setNotice("Credentials accepted by the canonical authority. Complete the email/SMS verification step.","success");
       loginForm.reset();
     }catch(error){setNotice(error.message||"SIGN_IN_FAILED","error");}
@@ -248,10 +352,119 @@
     setNotice("Verifying account ownership…");
     try{
       const data=Object.fromEntries(new FormData(verifyForm).entries());
-      const result=await api("/v1/web/verify",{method:"POST",body:{challenge_id:challengeId,code:data.code}});
+      if(!/^[0-9]{6}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
+      const result=await api("/v1/web/verify",{method:"POST",body:{challenge_id:challengeId,code:data.code,purpose:challengePurpose}});
       await completeSession(result);
       verifyForm.reset();
     }catch(error){setNotice(error.message||"ACCOUNT_VERIFICATION_FAILED","error");}
+    finally{button.disabled=false;}
+  });
+
+  resendButton.addEventListener("click",async()=>{
+    if(!challengeId)return;
+    resendButton.disabled=true;
+    try{
+      const result=await api("/v1/web/resend",{method:"POST",body:{challenge_id:challengeId,purpose:challengePurpose}});
+      challengeId=challengeIdFrom(result,challengeId);
+      setNotice("A new verification code was requested through your registered channel.","success");
+      startResendCooldown(resendButton,Number(result.challenge?.resend_in??7),"Resend code");
+      verifyForm.reset();
+      verifyForm.querySelector('[data-otp-digit]')?.focus();
+    }catch(error){
+      setNotice(error.message||"VERIFICATION_RESEND_FAILED","error");
+      startResendCooldown(resendButton,Number(error.retry_after_seconds??7),"Resend code");
+    }
+  });
+
+  recoveryStartForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=recoveryStartForm.querySelector("button[type=submit]");
+    button.disabled=true;
+    setNotice("Checking recovery eligibility through the canonical AERIAL X authority…");
+    try{
+      const data=Object.fromEntries(new FormData(recoveryStartForm).entries());
+      const result=await api("/v1/web/password-recovery/start",{method:"POST",body:{destination:data.destination}});
+      const id=challengeIdFrom(result);
+      if(!id){
+        setNotice("If the account is eligible, recovery instructions have been sent to its registered channel. Check that channel before requesting another code.","success");
+        return;
+      }
+      recoveryChallengeId=id;
+      document.getElementById("recovery-challenge").value=id;
+      document.getElementById("recovery-set-challenge").value=id;
+      recoveryStartForm.hidden=true;
+      recoveryVerifyForm.hidden=false;
+      recoveryVerifyForm.reset();
+      document.getElementById("recovery-challenge").value=id;
+      startResendCooldown(recoveryResendButton,Number(result.challenge?.resend_in??7),"Resend recovery code");
+      recoveryVerifyForm.querySelector('[data-otp-digit]')?.focus();
+      setNotice("If the account is eligible, a recovery code has been sent to its registered channel.","success");
+    }catch(error){setNotice(error.message||"PASSWORD_RECOVERY_START_FAILED","error");}
+    finally{button.disabled=false;}
+  });
+
+  recoveryVerifyForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=recoveryVerifyForm.querySelector("button[type=submit]");
+    button.disabled=true;
+    setNotice("Verifying the recovery code…");
+    try{
+      const data=Object.fromEntries(new FormData(recoveryVerifyForm).entries());
+      if(!/^[0-9]{6}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
+      const result=await api("/v1/web/password-recovery/verify",{method:"POST",body:{challenge_id:recoveryChallengeId,code:data.code}});
+      if(result.success===false||!(result.state==="password_recovery_verified"||result.state==="verified"||result.code==="verified")){
+        throw new Error(result.code||result.state||"PASSWORD_RECOVERY_VERIFICATION_FAILED");
+      }
+      recoveryChallengeId=challengeIdFrom(result,recoveryChallengeId);
+      document.getElementById("recovery-set-challenge").value=recoveryChallengeId;
+      recoveryVerifyForm.hidden=true;
+      recoverySetForm.hidden=false;
+      recoverySetForm.querySelector('input[name="password"]')?.focus();
+      setNotice("Recovery code verified. Choose a new password.","success");
+    }catch(error){setNotice(error.message||"PASSWORD_RECOVERY_VERIFICATION_FAILED","error");}
+    finally{button.disabled=false;}
+  });
+
+  recoveryResendButton.addEventListener("click",async()=>{
+    if(!recoveryChallengeId)return;
+    recoveryResendButton.disabled=true;
+    try{
+      const result=await api("/v1/web/resend",{method:"POST",body:{challenge_id:recoveryChallengeId,purpose:"password_recovery"}});
+      recoveryChallengeId=challengeIdFrom(result,recoveryChallengeId);
+      document.getElementById("recovery-challenge").value=recoveryChallengeId;
+      document.getElementById("recovery-set-challenge").value=recoveryChallengeId;
+      recoveryVerifyForm.reset();
+      document.getElementById("recovery-challenge").value=recoveryChallengeId;
+      startResendCooldown(recoveryResendButton,Number(result.challenge?.resend_in??7),"Resend recovery code");
+      recoveryVerifyForm.querySelector('[data-otp-digit]')?.focus();
+      setNotice("A new recovery code was requested through the registered channel.","success");
+    }catch(error){
+      setNotice(error.message||"PASSWORD_RECOVERY_RESEND_FAILED","error");
+      startResendCooldown(recoveryResendButton,Number(error.retry_after_seconds??7),"Resend recovery code");
+    }
+  });
+
+  recoverySetForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const button=recoverySetForm.querySelector("button[type=submit]");
+    button.disabled=true;
+    setNotice("Updating your password through the canonical AERIAL X authority…");
+    try{
+      const data=Object.fromEntries(new FormData(recoverySetForm).entries());
+      if(String(data.password||"").length<8||String(data.password).length>256)throw new Error("PASSWORD_POLICY_INVALID");
+      if(data.password!==data.confirm_password)throw new Error("PASSWORD_CONFIRMATION_MISMATCH");
+      const result=await api("/v1/web/password-recovery/set",{method:"POST",body:{challenge_id:recoveryChallengeId,password:data.password}});
+      if(result.success===false)throw new Error(result.code||result.state||"PASSWORD_RECOVERY_SET_FAILED");
+      recoveryChallengeId=null;
+      recoveryStartForm.reset();
+      recoveryVerifyForm.reset();
+      recoverySetForm.reset();
+      recoveryStartForm.hidden=false;
+      recoveryVerifyForm.hidden=true;
+      recoverySetForm.hidden=true;
+      setNotice("Your password was updated by the canonical account authority. Sign in with the new password.","success");
+      window.dispatchEvent(new CustomEvent("aerialx:recovery-complete"));
+    }catch(error){setNotice(error.message||"PASSWORD_RECOVERY_SET_FAILED","error");}
     finally{button.disabled=false;}
   });
   document.getElementById("inspect-link").addEventListener("click",async()=>{
@@ -266,11 +479,11 @@
     catch(error){setNotice(error.message||"SIGN_OUT_FAILED","error");}
     finally{clearSession();loginForm.hidden=false;}
   });
+  const accountForms = [loginForm,registerForm,verifyForm,recoveryStartForm,recoveryVerifyForm,recoverySetForm];
+  accountForms.forEach(form => form.querySelectorAll("input,button").forEach(el => { el.disabled = !apiReady; }));
   if(!apiReady){
-    loginForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
-    registerForm.querySelectorAll("input,button").forEach(el=>el.disabled=true);
     setNotice("Account access is not connected yet. The protected HTTPS API and outbound desktop connector must pass live checks before this page can accept credentials.","warning");
   }else{
-    setNotice("Protected HTTPS account service configured. Sign in with your existing desktop account.");
+    setNotice("Protected HTTPS account service configured. Sign in or recover your existing AERIAL X account.");
   }
 })();
