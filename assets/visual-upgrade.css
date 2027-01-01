@@ -39,3 +39,10 @@
 @media(max-width:760px){.hero{min-height:570px;padding:38px 23px;display:flex}.hero:before{background:linear-gradient(90deg,rgba(2,9,25,.95),rgba(2,9,25,.74)),linear-gradient(0deg,rgba(2,9,25,.56),transparent 58%)}.hero-copy{max-width:100%}.hero-art .rotation-dots{right:20px;bottom:18px}.compatibility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compat-card,.compat-card .card-copy{min-height:210px}.promo-grid{grid-template-columns:1fr;width:calc(100% - 20px)}.promo,.promo:last-child{grid-column:auto;min-height:180px}}
 @media(max-width:460px){.hero{min-height:560px;padding:30px 18px}.compatibility-grid{grid-template-columns:1fr}.compat-card,.compat-card .card-copy{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.hero-art .rotation-layer,.compat-card,.compat-card .rotation-layer,.compat-card:before{transition:none!important;animation:none!important}}
+
+/* Pointer-following hero glow and click ripple */
+.hero:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .22s ease;background:radial-gradient(340px circle at var(--ax-pointer-x,50%) var(--ax-pointer-y,50%),rgba(83,220,255,.17),transparent 74%)}
+.hero:hover:after{opacity:1}
+.hero:active:after,.compat-card:active:before{opacity:1;animation:ax-card-ripple .58s ease-out}
+@keyframes ax-card-ripple{0%{transform:scale(.2);opacity:.82}100%{transform:scale(2.35);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero:after,.compat-card:before{animation:none!important;transition:none!important}}
