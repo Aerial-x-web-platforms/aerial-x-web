@@ -384,9 +384,13 @@
     try{
       const data=Object.fromEntries(new FormData(recoveryStartForm).entries());
       const result=await api("/v1/web/password-recovery/start",{method:"POST",body:{destination:data.destination}});
+      if(result.success !== true){
+        setNotice("Recovery could not be completed. Check your connection and try again later. For security, AERIAL X does not confirm whether an account exists.","error");
+        return;
+      }
       const id=challengeIdFrom(result);
       if(!id){
-        setNotice("If the account is eligible, recovery instructions have been sent to its registered channel. Check that channel before requesting another code.","success");
+        setNotice("The recovery service did not return a valid verification challenge. No password change was made. Please retry later.","error");
         return;
       }
       recoveryChallengeId=id;
@@ -458,7 +462,7 @@
     setNotice("Updating your password through the canonical AERIAL X authority…");
     try{
       const data=Object.fromEntries(new FormData(recoverySetForm).entries());
-      if(String(data.password||"").length<8||String(data.password).length>256)throw new Error("PASSWORD_POLICY_INVALID");
+      if(String(data.password||"").length<8||String(data.password).length>128)throw new Error("PASSWORD_POLICY_INVALID");
       if(data.password!==data.confirm_password)throw new Error("PASSWORD_CONFIRMATION_MISMATCH");
       const result=await api("/v1/web/password-recovery/set",{method:"POST",body:{challenge_id:recoveryChallengeId,password:data.password}});
       if(result.success===false)throw new Error(result.code||result.state||"PASSWORD_RECOVERY_SET_FAILED");
