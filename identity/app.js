@@ -412,7 +412,14 @@
       const data=Object.fromEntries(new FormData(recoveryVerifyForm).entries());
       if(!/^[0-9]{6}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
       const result=await api("/v1/web/password-recovery/verify",{method:"POST",body:{challenge_id:recoveryChallengeId,code:data.code}});
-      if(result.success===false||!(result.state==="password_recovery_verified"||result.state==="verified"||result.code==="verified")){
+      const recoveryVerified =
+        result.success === true &&
+        (result.state === "password_change_required" ||
+         result.code === "password_change_required" ||
+         result.state === "password_recovery_verified" ||
+         result.state === "verified" ||
+         result.code === "verified");
+      if(!recoveryVerified){
         throw new Error(result.code||result.state||"PASSWORD_RECOVERY_VERIFICATION_FAILED");
       }
       recoveryChallengeId=challengeIdFrom(result,recoveryChallengeId);
