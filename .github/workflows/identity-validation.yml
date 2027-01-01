@@ -1,0 +1,68 @@
+name: AERIAL X identity UI validation
+
+on:
+  push:
+    branches:
+      - fix/account-recovery-otp-20270101
+    paths:
+      - "identity/**"
+      - ".github/workflows/identity-validation.yml"
+  pull_request:
+    paths:
+      - "identity/**"
+      - ".github/workflows/identity-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  identity-ui:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Parse identity scripts
+        run: |
+          node --check identity/app.js
+          node --check identity/compact-account.js
+      - name: Check recovery UI contract
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("identity/index.html", "utf8");
+          const app = fs.readFileSync("identity/app.js", "utf8");
+          const compact = fs.readFileSync("identity/compact-account.js", "utf8");
+          const config = fs.readFileSync("config.js", "utf8");
+
+          for (const id of [
+            "verify-code", "recovery-panel", "recovery-start-form",
+            "recovery-verify-form", "recovery-set-form", "recovery-resend",
+            "recovery-challenge", "recovery-set-challenge"
+          ]) {
+            assert.match(html, new RegExp('id="' + id + '"'), "missing " + id);
+          }
+          assert.equal((html.match(/data-otp-digit/g) || []).length, 12,
+            "sign-in and recovery must each have six OTP inputs");
+          for (const endpoint of [
+            "/v1/web/verify", "/v1/web/resend",
+            "/v1/web/password-recovery/start",
+            "/v1/web/password-recovery/verify",
+            "/v1/web/password-recovery/set"
+          ]) {
+            assert.ok(app.includes(endpoint), "missing endpoint " + endpoint);
+          }
+          assert.ok(compact.includes('forgotPane.appendChild(recoveryPanel)'),
+            "Forgot Password must mount the real recovery panel");
+          assert.ok(!/password recovery is not connected/i.test(compact),
+            "disconnected recovery placeholder remains");
+          assert.ok(!/localStorage|sessionStorage|document\\.cookie/i.test(app),
+            "browser token persistence is not permitted");
+          assert.match(config, /apiBase:\\s*""/,
+            "public API origin must remain disabled until HTTPS deployment is verified");
+          console.log("Identity UI static contract passed.");
+          NODE
