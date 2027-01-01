@@ -68,5 +68,11 @@ jobs:
             "canonical PasswordRecoveryService success state is not accepted");
           assert.ok(app.includes("result.success === true") && app.includes("if(!recoveryVerified)"),
             "recovery verification must require a successful canonical response");
+          assert.ok(app.includes("if(result.success !== true)"),
+            "recovery-start failure must not be reported as a successful send");
+          assert.ok(app.includes("length>128"),
+            "new-password client validation must match the canonical 128-character limit");
+          assert.match(html, /id="recovery-set-form"[\s\S]*?maxlength="128"/,
+            "recovery password input must enforce the canonical password length limit");
           console.log("Identity UI static contract passed.");
           NODE
