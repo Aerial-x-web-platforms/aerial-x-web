@@ -145,3 +145,5 @@
   .auth-pane .otp-inputs { gap: 4px; }
   .auth-pane .otp-inputs input[data-otp-digit] { min-height: 44px; padding: 4px 1px; }
 }
+
+/* Recovery form inputs use the same canonical six-digit identity styling. */
