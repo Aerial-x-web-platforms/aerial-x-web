@@ -12,14 +12,17 @@
   <title>AERIAL X — Account access</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a72b1d'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='44' font-family='Arial' font-weight='700' fill='white'%3EX%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css"> <link rel="stylesheet" href="glass-override.css">
-  <script src="../config.js"></script>
-  <script src="app.js" defer></script> <script src="glass-view.js" defer></script>
+  <link rel="stylesheet" href="compact-account.css">
+  <script src="https://aerial-x-web-platforms.github.io/aerial-x-web/config.js" defer></script>
+  <script src="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/app.js" defer></script> <script src="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/glass-view.js" defer></script>
+  <script src="compact-account.js" defer></script>
+  <script src="../assets/card-backgrounds.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#access">Skip to account access</a>
   <header class="topbar">
     <a class="brand" href="../" aria-label="AERIAL X homepage"><span class="mark">X</span><span>AERIAL X <small>ACCOUNT</small></span></a>
-    <nav class="identity-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../#platform">Platform</a><a href="../#ecosystem">Solutions</a><a href="../centres.html">Centres</a><a href="../pricing.html">Products</a><a href="../docs.html">Resources</a><a href="../about.html">About</a></nav><div class="top-actions"><a class="notification-shortcut" id="notification-shortcut" href="#updates-panel" hidden aria-label="Open account notifications">♧<span id="notification-badge" hidden>0</span></a><a class="back" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/?install=link" target="_blank" rel="noopener noreferrer">Open Release Page</a><a class="back" href="../">Back to AERIAL X</a></div>
+    <nav class="identity-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../#platform">Platform</a><a href="../#ecosystem">Solutions</a><a href="../centres.html">Centres</a><a href="../pricing.html">Products</a><a href="../docs.html">Resources</a><a href="../about.html">About</a></nav><div class="top-actions"><a class="notification-shortcut" id="notification-shortcut" href="#updates-panel" hidden aria-label="Open account notifications">♧<span id="notification-badge" hidden>0</span></a><a class="back" href="../">Back to AERIAL X</a></div>
   </header>
   <main class="shell">
     <section class="hero">
@@ -98,10 +101,28 @@
       <div class="preview-grid">
         <article class="preview-card"><span>01 · INTELLIGENCE</span><h3>AI Centres</h3><p>Explore the specialist Centre catalogue and the documented ways Centres can collaborate on a task.</p></article>
         <article class="preview-card"><span>02 · WORK</span><h3>Workspaces</h3><p>See how research, projects and focused work can keep their own context and outputs organised.</p></article>
-        <article class="preview-card"><span>03 · CONNECTIVITY</span><h3>AERIAL X LINK</h3><p>Review owner-approved phone pairing, device boundaries and the protected release process.</p><a href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/?install=link" target="_blank" rel="noopener noreferrer">Open Release Page ↗</a></article>
+        <article class="preview-card"><span>03 · CONNECTIVITY</span><h3>AERIAL X LINK</h3><p>Review owner-approved phone pairing, device boundaries and the protected release process.</p><a class="button release-center-cta" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/?install=link" target="_blank" rel="noopener noreferrer">Open Release Centre</a></article>
         <article class="preview-card"><span>04 · ACCOUNT</span><h3>Identity & security</h3><p>Review the verified account binding, session status and account-scoped updates available to this session.</p></article>
       </div>
-      <p class="small preview-note">This is an informational preview. Live services remain subject to their own server-side authorization and acceptance checks.</p>
+      
+      <section class="desktop-download-card" aria-labelledby="desktop-download-heading">
+        <div class="desktop-download-copy">
+          <p class="eyebrow">AFTER SIGN-IN · DESKTOP COMPANION</p>
+          <h2 id="desktop-download-heading">Download AERIAL X V1 Desktop App</h2>
+          <p>Desktop installation will be enabled when the signed installer, integrity hash and account entitlement checks are verified.</p>
+        </div>
+        <ul class="desktop-compatibility-list">
+          <li><strong>AERIAL X LINK for Android:</strong> Android 10+ (API 29 minimum).</li>
+          <li><strong>Android memory guidance:</strong> 4 GB RAM recommended.</li>
+          <li><strong>Desktop host:</strong> Windows compatibility; exact OS, CPU, memory and storage requirements remain pending signed-build verification.</li>
+          <li><strong>Installer status:</strong> Protected until the signed artifact and SHA-256 are verified.</li>
+        </ul>
+        <div class="desktop-download-actions">
+          <button class="button" type="button" disabled aria-disabled="true">Desktop installer pending verification</button>
+          <a class="button button-secondary" href="../desktop.html">View Desktop compatibility</a>
+        </div>
+      </section>
+<p class="small preview-note">This is an informational preview. Live services remain subject to their own server-side authorization and acceptance checks.</p>
     </section>
 
     <section class="glass updates" id="public-updates-note">
@@ -144,6 +165,6 @@
       <p>The website verifies your existing desktop account through the canonical AERIAL X authority. It binds the immutable account ID and approved account role to a separate short-lived web session. Email text is not used as proof of ownership, and signing in does not grant every device permission.</p>
     </section>
   </main>
-  <footer class="footer"><a href="../">AERIAL X · Intelligence, connected.</a><a href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/">Official Release Centre</a></footer>
+  <footer class="footer"><a href="../">AERIAL X · Intelligence, connected.</a></footer>
 </body>
 </html>
