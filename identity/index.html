@@ -44,7 +44,7 @@
             <input name="identifier" type="text" autocomplete="username" maxlength="254" required disabled>
           </label>
           <label>Password
-            <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required disabled>
+            <span class="identity-password-control"><input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required disabled><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show sign-in password" aria-pressed="false">Show</button></span>
           </label>
           <button class="primary" id="login-submit" type="submit" disabled>Continue securely <span aria-hidden="true">→</span></button>
           <p class="small">Your password is sent only to the verified AERIAL X account authority over HTTPS. This public page does not store a second password database.</p>
@@ -82,7 +82,7 @@
           <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required disabled></label>
           <label>Country<input name="country" autocomplete="country-name" maxlength="80" placeholder="Country" required disabled></label>
           <label>Country code<input name="country_code" maxlength="8" placeholder="+260" required disabled></label>
-          <label class="wide">Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required disabled></label>
+          <label class="wide">Password<span class="identity-password-control"><input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required disabled><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show registration password" aria-pressed="false">Show</button></span></label>
         </div>
         <label class="terms"><input type="checkbox" name="terms_accepted" required disabled><span>I accept the AERIAL X terms.</span></label>
         <button class="primary" type="submit" disabled>Create account and verify</button>
@@ -117,8 +117,8 @@
       </form>
       <form id="recovery-set-form" hidden>
         <input type="hidden" name="challenge_id" id="recovery-set-challenge">
-        <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
-        <label>Confirm new password<input type="password" name="confirm_password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+        <label>New password<span class="identity-password-control"><input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show new password" aria-pressed="false">Show</button></span></label>
+        <label>Confirm new password<span class="identity-password-control"><input type="password" name="confirm_password" autocomplete="new-password" minlength="8" maxlength="128" required><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show password confirmation" aria-pressed="false">Show</button></span></label>
         <button class="primary" type="submit">Set new password</button>
       </form>
     </article>
