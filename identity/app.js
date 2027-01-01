@@ -92,6 +92,30 @@
   }
   bindOtpGroups();
 
+  function bindPasswordVisibility() {
+    document.querySelectorAll("[data-password-toggle]").forEach(toggle => {
+      const wrapper = toggle.parentElement;
+      const field = wrapper?.querySelector("input");
+      if (!field) return;
+      const label = (toggle.getAttribute("aria-label") || "Show password").replace(/^Show /, "");
+      toggle.addEventListener("click", () => {
+        const reveal = field.type === "password";
+        field.type = reveal ? "text" : "password";
+        toggle.textContent = reveal ? "Hide" : "Show";
+        toggle.setAttribute("aria-pressed", String(reveal));
+        toggle.setAttribute("aria-label", (reveal ? "Hide " : "Show ") + label);
+      });
+      const form = toggle.closest("form");
+      form?.addEventListener("reset", () => window.requestAnimationFrame(() => {
+        field.type = "password";
+        toggle.textContent = "Show";
+        toggle.setAttribute("aria-pressed", "false");
+        toggle.setAttribute("aria-label", "Show " + label);
+      }));
+    });
+  }
+  bindPasswordVisibility();
+
   function startResendCooldown(button, seconds = 7, label = "Resend code") {
     if (!button) return;
     const existing = resendTimers.get(button);
