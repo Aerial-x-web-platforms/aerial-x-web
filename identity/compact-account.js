@@ -4,8 +4,9 @@
   const loginForm = document.getElementById("login-form");
   const verifyPanel = document.getElementById("verify-panel");
   const registerDetails = document.getElementById("register-details");
+  const recoveryPanel = document.getElementById("recovery-panel");
   const servicePreview = document.getElementById("service-preview");
-  if (!access || !loginForm || !verifyPanel || !registerDetails || !servicePreview) return;
+  if (!access || !loginForm || !verifyPanel || !registerDetails || !recoveryPanel || !servicePreview) return;
 
   const loginPanel = loginForm.closest(".panel");
   if (!loginPanel) return;
@@ -39,15 +40,7 @@
   verifyPane.appendChild(verifyPanel);
 
   const forgotPane = makePane("forgot", "Forgot Password");
-  const forgotTitle = document.createElement("h2");
-  forgotTitle.textContent = "Forgot Password";
-  const forgotText = document.createElement("p");
-  forgotText.textContent = "Secure password recovery is not connected to the live account service yet. This page will not collect your password or recovery code until the canonical recovery endpoint is ready.";
-  const helpLink = document.createElement("a");
-  helpLink.className = "button button-secondary";
-  helpLink.href = "../help.html";
-  helpLink.textContent = "Open AERIAL X Help";
-  forgotPane.append(forgotTitle, forgotText, helpLink);
+  forgotPane.appendChild(recoveryPanel);
 
   stage.append(loginPane, registerPane, verifyPane, forgotPane);
   card.appendChild(stage);
@@ -100,6 +93,7 @@
   }
 
   setMode("login");
+  window.addEventListener("aerialx:recovery-complete", () => setMode("login"));
 
   const updateSessionView = () => {
     const signedIn = !servicePreview.hidden;

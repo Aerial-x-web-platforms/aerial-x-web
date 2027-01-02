@@ -119,3 +119,39 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-switches button { transition: none; }
 }
+
+/* Canonical ten-digit verification and recovery fields. */
+.auth-pane .otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin: 9px 0 13px;
+}
+.auth-pane .otp-inputs input[data-otp-digit] {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 2px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.auth-pane .recovery-panel form[hidden] { display: none !important; }
+.auth-pane #recovery-panel form + form { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(103,203,255,.22); }
+.auth-pane #recovery-panel .small { margin-top: 9px; }
+@media (max-width: 390px) {
+  .auth-pane .otp-inputs { gap: 4px; }
+  .auth-pane .otp-inputs input[data-otp-digit] { min-height: 44px; padding: 4px 1px; }
+}
+
+/* Recovery form inputs use the same canonical ten-digit identity styling. */
+
+
+/* Accessible password reveal controls shared by sign-in, registration and recovery. */
+.identity-password-control{display:flex;align-items:stretch;gap:8px;width:100%;min-width:0}
+.identity-password-control input{flex:1 1 auto;min-width:0}
+.identity-password-toggle{flex:0 0 auto;min-width:56px;min-height:48px;padding:7px 12px;border:1px solid rgba(115,200,255,.42);border-radius:12px;background:rgba(7,22,43,.82);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.identity-password-toggle:focus-visible{outline:3px solid #ff9aaa;outline-offset:3px}
+@media(max-width:380px){.identity-password-control{gap:5px}.identity-password-toggle{min-width:50px;padding:5px 8px}}
