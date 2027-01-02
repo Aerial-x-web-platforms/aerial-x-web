@@ -2,7 +2,7 @@
 "use strict";
 const script=document.currentScript;
 const imageRoot=new URL("images/generated/images/",script.src).href;
-const cardSelector=".eco-card,.content-card,.promo,.compat-card,.trust-card,.feature-card,.what-card,.audience-card,.why-card,.content-step";
+const cardSelector=".eco-card,.content-card,.promo,.compat-card,.trust-card,.feature-card,.what-card,.audience-card,.why-card,.content-step,.pair-step,.cap";
 const fallbackImages=[
  "site-release-identity-01-digital-earth-red-x.webp",
  "site-platform-tech-07-neural-ai-brain-network.webp",
