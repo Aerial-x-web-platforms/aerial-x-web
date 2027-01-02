@@ -34,7 +34,7 @@ Responsive browser acceptance at 390px and 1440px, full accessibility/performanc
 - The approved language registry contains exactly 20 locales: en, fr, es, pt-PT, pt-BR, de, it, ar, zh-CN, zh-TW, ja, ko, hi, bn, ur, ru, tr, sw, am and zu.
 - i18next 27.2.17 is loaded by the existing public-site loader. English is the explicit fallback; Arabic and Urdu use RTL document direction.
 - i18next-cli 1.100.1 is pinned in the translation-validation workflow for extraction, status reporting and lint.
-- Locale resources are organized under assets/translations/<locale>/common.json. Non-English files currently contain no reviewed translation strings and are reported as 0% complete, so they fall back to English.
+- Locale resources are organized under assets/translations/<locale>/common.json. The 19 non-English resources contain 12 first-pass machine-assisted navigation drafts each; they are marked machine_draft / not_reviewed. The completeness percentage counts non-empty values only and does not mean human approval. Review status remains not_reviewed, and the English fallback remains active for missing values.
 - Hosted Weblate setup and human-review workflow are documented in docs/I18N_WEBLATE_SETUP.md. Hosted Weblate is not yet connected to the owner's workspace; the owner must authorize the Hosted Weblate GitHub App and import the project.
 - The automated completeness report checks exact locale membership, English source keys, resource-file presence, fallback behavior and Arabic/Urdu RTL metadata. Browser visual/keyboard RTL acceptance and full-page localization remain open.
 
