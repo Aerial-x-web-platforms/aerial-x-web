@@ -17,7 +17,7 @@
 
 (() => {
 "use strict";
-if(!location.hash){if("scrollRestoration"in history)history.scrollRestoration="manual";window.scrollTo(0,0);}
+if("scrollRestoration"in history)history.scrollRestoration="auto";
 const siteScriptUrl=document.currentScript?.src||new URL("assets/site.js",document.baseURI).href;
 const config=window.AERIAL_X_WEB_CONFIG||{},apiBase=typeof config.apiBase==="string"?config.apiBase.trim().replace(/\/+$/,""):"",releaseUrl=typeof config.releaseCentreUrl==="string"?config.releaseCentreUrl.trim():"";
 const imageRoot="assets/images/generated/images/",fallback="assets/images/generated/images/site-release-identity-01-digital-earth-red-x.webp",status=document.getElementById("api-status"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,7 +25,32 @@ function statusSet(state,message){if(!status)return;status.dataset.state=state;s
 function safeHttps(v){try{const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash?u:null;}catch{return null;}}
 function revealReleaseLinks(){/* Release destinations stay behind the sign-in entry point until server-side authorization is available. */}
 async function inspectApi(){if(!apiBase){statusSet("pending","Protected account API is not configured. Account actions remain behind the existing identity gateway.");return;}const origin=safeHttps(apiBase);if(!origin){statusSet("offline","API configuration is invalid. Account access remains disabled.");return;}try{const r=await fetch(new URL("/health",origin),{mode:"cors",credentials:"omit",cache:"no-store",redirect:"error",headers:{Accept:"application/json"},signal:AbortSignal.timeout(6000)});const d=r.ok?await r.json():null;if(d&&d.status==="ok"&&d.service==="aerial-x-release")statusSet("online","Protected API health check passed. Account actions still require their own authorization.");else statusSet("offline","Protected API health check failed.");}catch{statusSet("offline","Protected API is unreachable. Account actions remain disabled.");}}
-function menu(){const b=document.getElementById("menu-toggle"),n=document.getElementById("main-nav");if(!b||!n)return;const close=focus=>{n.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open navigation");if(focus)b.focus();};b.addEventListener("click",()=>{const open=!n.classList.contains("open");n.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation":"Open navigation");});n.addEventListener("click",e=>{if(e.target.closest("a"))close(false);});document.addEventListener("keydown",e=>{if(e.key==="Escape")close(true);});window.addEventListener("resize",()=>{if(innerWidth>760)close(false);});}
+function menu(){
+ const b=document.getElementById("menu-toggle"),n=document.getElementById("main-nav"),host=document.querySelector(".nav-actions");
+ if(!b||!n||!host)return;
+ host.querySelectorAll(".signin-link").forEach(a=>a.remove());
+ host.appendChild(b);
+ b.replaceChildren();b.classList.add("ax-menu-button");b.title="Menu";
+ b.setAttribute("aria-controls","main-nav");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open menu");
+ const path=location.pathname.split("/").pop()||"index.html";
+ n.querySelectorAll("a").forEach(a=>{
+   const href=a.getAttribute("href")||"";
+   if(href==="identity/")return;
+   const target=href.split("#")[0].split("/").pop()||"index.html";
+   if(target===path||(path==="index.html"&&target===""))a.setAttribute("aria-current","page");
+   else if(a.getAttribute("aria-current")==="page")a.removeAttribute("aria-current");
+ });
+ if(!n.querySelector("[data-ax-menu-signin]")){
+   const sign=document.createElement("a");sign.href="identity/";sign.textContent="Sign In";sign.dataset.axMenuSignin="1";n.append(sign);
+   const create=document.createElement("a");create.href="identity/#register-details";create.textContent="Create Account";create.dataset.axMenuCreate="1";n.append(create);
+ }
+ const close=focus=>{n.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open menu");if(focus)b.focus();};
+ b.addEventListener("click",()=>{const open=!n.classList.contains("open");n.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close menu":"Open menu");});
+ n.addEventListener("click",e=>{if(e.target.closest("a"))close(false);});
+ document.addEventListener("pointerdown",e=>{if(!n.contains(e.target)&&!b.contains(e.target))close(false);},{passive:true});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close(true);});
+ window.addEventListener("resize",()=>{if(innerWidth>760)close(false);});
+}
 const rotators=[];
 function addRotator(holder,files){const stack=document.createElement("div");stack.className="rotation-stack";stack.setAttribute("aria-hidden","true");const layers=[];files.forEach((f,i)=>{const layer=document.createElement("div");layer.className="rotation-layer"+(i===0?" is-active":"");layer.dataset.asset=imageRoot+f;layer.dataset.fallback=fallback;if(i===0)layer.style.backgroundImage="url('"+layer.dataset.asset+"'),url('"+fallback+"')";stack.append(layer);layers.push(layer);});const loadIndex=i=>{const layer=layers[i];if(!layer.style.backgroundImage)layer.style.backgroundImage="url('"+layer.dataset.asset+"'),url('"+layer.dataset.fallback+"')";};const loadAll=()=>{if(reduce){loadIndex(0);return;}layers.forEach((_,i)=>loadIndex(i));};holder.prepend(stack);let index=0;const set=n=>{const target=(n+files.length)%files.length;if(target===index)return;const layer=layers[target];const reveal=()=>{index=target;layers.forEach((l,i)=>l.classList.toggle("is-active",i===index));};if(layer.dataset.loaded==="1"){reveal();return;}const probe=new Image();probe.onload=()=>{layer.style.backgroundImage="url('"+layer.dataset.asset+"'),url('"+layer.dataset.fallback+"')";layer.dataset.loaded="1";reveal();};probe.onerror=()=>{layer.style.backgroundImage="url('"+layer.dataset.fallback+"')";layer.dataset.loaded="1";reveal();};probe.src=layer.dataset.asset;};let x=0;holder.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")x=e.clientX;},{passive:true});holder.addEventListener("pointerup",e=>{if(e.pointerType==="touch"&&Math.abs(e.clientX-x)>35)set(index+(e.clientX<x?1:-1));},{passive:true});return{set,load:loadAll,get index(){return index;}};}
 function initImages(){const backdropLayers=[...document.querySelectorAll(".site-backdrop .backdrop-layer")];backdropLayers.forEach((layer,index)=>{layer.style.backgroundImage="url('"+imageRoot+layer.dataset.bg+"'),url('"+fallback+"')";layer.classList.toggle("is-active",index===0);});document.querySelectorAll("[data-rotate]").forEach(card=>{const files=(card.dataset.images||"").split("|").filter(Boolean);if(files.length!==3)return;if(card.matches(".hero-art,.welcome-card,.hero-visual,.hero-card,.compat-card")){rotators.push({card,api:addRotator(card,files),visible:false});return;}const first=files[0];card.style.setProperty("--ax-static-card-image","url('"+imageRoot+first+"')");card.classList.add("ax-static-image-card");});}
@@ -33,70 +58,42 @@ function observe(){const cards=rotators.map(item=>item.card);if(!("IntersectionO
 function start(){if(reduce)return;const formsVisible=()=>!!document.querySelector("dialog[open],.site-modal-backdrop:not([hidden]),.auth-card form:focus-within");const now=Date.now();rotators.forEach((r,i)=>r.nextAt=now+((i*850)%4000));setInterval(()=>{if(document.hidden||formsVisible())return;const tick=Date.now();rotators.forEach(r=>{if(r.card.classList.contains("ax-card-background-host")){r.nextAt=tick+4000;return;}if(!r.visible||r.card.matches(":hover")){r.nextAt=tick+1000;return;}if(tick>=r.nextAt){r.api.set(r.api.index+1);r.nextAt=tick+4000;}});},500);}
 function preferences(){
  const host=document.querySelector(".nav-actions");if(!host)return;
- let theme=localStorage.getItem("aerialx-theme")||((matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");
+ let theme="dark";try{theme=localStorage.getItem("aerialx-theme")||((matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");}catch{}
  document.documentElement.dataset.theme=theme;
- const t=document.createElement("button");t.type="button";t.className="theme-toggle";t.setAttribute("aria-label","Toggle light and dark mode");t.textContent=theme==="dark"?"🌙":"☀️";
- t.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("aerialx-theme",theme);t.textContent=theme==="dark"?"🌙":"☀️";});host.insertBefore(t,host.firstChild);
- const lang=document.createElement("select");lang.className="language-select";lang.setAttribute("aria-label","Select language");lang.title="20 languages are selectable; untranslated content falls back to English until reviewed.";
- const fallbackLanguages=[{"code":"en","name":"English","label":"EN","direction":"ltr","status":"supported","translationStatus":"source"},{"code":"fr","name":"French","label":"FR","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"es","name":"Spanish","label":"ES","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"pt-PT","name":"Portuguese (Portugal)","label":"PT","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"pt-BR","name":"Brazilian Portuguese","label":"PT-BR","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"de","name":"German","label":"DE","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"it","name":"Italian","label":"IT","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ar","name":"Arabic","label":"AR","direction":"rtl","status":"supported","translationStatus":"not_started"},{"code":"zh-CN","name":"Chinese (Simplified)","label":"ZH-CN","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"zh-TW","name":"Chinese (Traditional)","label":"ZH-TW","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ja","name":"Japanese","label":"JA","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ko","name":"Korean","label":"KO","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"hi","name":"Hindi","label":"HI","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"bn","name":"Bengali","label":"BN","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ur","name":"Urdu","label":"UR","direction":"rtl","status":"supported","translationStatus":"not_started"},{"code":"ru","name":"Russian","label":"RU","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"tr","name":"Turkish","label":"TR","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"sw","name":"Swahili","label":"SW","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"am","name":"Amharic","label":"AM","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"zu","name":"Zulu","label":"ZU","direction":"ltr","status":"supported","translationStatus":"not_started"}];
- let activeRegistry={defaultLanguage:"en",fallbackLanguage:"en",supportedLanguages:fallbackLanguages};
- const applyLocaleMetadata=selected=>{
-   const percent=Math.max(0,Math.min(100,Number(selected.completeness?.percent)||0));
-   lang.dataset.translationStatus=selected.translationStatus||"not_started";
-   lang.dataset.translationPercent=String(percent);
-   lang.title=selected.code==="en"
-     ?"English is the source language."
-     :selected.name+" translation is "+percent+"% complete. Untranslated text falls back to English until reviewed.";
- };
- const applyRegistry=registry=>{
-   const supported=Array.isArray(registry.supportedLanguages)
-     ?registry.supportedLanguages.filter(x=>x&&x.status==="supported"&&typeof x.code==="string")
-     :[];
-   const valid=supported.length?supported:activeRegistry.supportedLanguages;
-   activeRegistry={...registry,supportedLanguages:valid};
-   const saved=localStorage.getItem("aerialx-language");
-   const selected=valid.find(x=>x.code===saved)||valid.find(x=>x.code===registry.defaultLanguage)||valid[0];
-   lang.replaceChildren();
-   valid.forEach(item=>{
-     const option=document.createElement("option");
-     option.value=item.code;
-     option.textContent=item.label||item.code.toUpperCase();
-     option.setAttribute("lang",item.code);
-     lang.append(option);
-   });
-   lang.value=selected.code;
-   document.documentElement.lang=selected.code;
-   document.documentElement.dir=selected.direction==="rtl"?"rtl":"ltr";
-   localStorage.setItem("aerialx-language",selected.code);
-   applyLocaleMetadata(selected);
-   window.AERIALX_I18N?.setLanguage(selected.code);
- };
- applyRegistry(activeRegistry);
- fetch("assets/translations/registry.json",{cache:"no-cache",credentials:"same-origin"})
-   .then(r=>{if(!r.ok)throw new Error("Registry unavailable");return r.json();})
-   .then(applyRegistry)
-   .catch(()=>{});
- lang.addEventListener("change",()=>{
-   const selected=activeRegistry.supportedLanguages.find(x=>x.code===lang.value);
-   if(!selected){lang.value=localStorage.getItem("aerialx-language")||"en";return;}
-   document.documentElement.lang=selected.code;
-   document.documentElement.dir=selected.direction==="rtl"?"rtl":"ltr";
-   localStorage.setItem("aerialx-language",selected.code);
-   applyLocaleMetadata(selected);
-   window.AERIALX_I18N?.setLanguage(selected.code);
-   window.dispatchEvent(new CustomEvent("aerialx:languagechange",{detail:{code:selected.code}}));
- });
- host.insertBefore(lang,t.nextSibling);
-}
-function loadI18nRuntime(){const runtimeUrl=new URL("../assets/i18n-runtime.js",siteScriptUrl).href;const attachRuntime=()=>{const runtime=document.createElement("script");runtime.src=runtimeUrl;runtime.onload=()=>window.AERIALX_I18N?.setLanguage(localStorage.getItem("aerialx-language")||"en");document.head.append(runtime);};if(window.i18next){attachRuntime();return;}const library=document.createElement("script");library.src="https://cdn.jsdelivr.net/npm/i18next@27.2.17/dist/umd/i18next.min.js";library.onload=attachRuntime;library.onerror=()=>{document.documentElement.dataset.i18nFallback="english";};document.head.append(library);}
-function cookies(){const box=document.getElementById("cookie-banner");if(!box)return;box.classList.add("cookie-floating");if(!localStorage.getItem("aerialx-cookie-choice"))box.hidden=false;box.querySelectorAll("[data-cookie]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("aerialx-cookie-choice",b.dataset.cookie);box.hidden=true;}));const footer=document.querySelector(".footer");if(footer&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>box.classList.toggle("is-footer-visible",entries.some(entry=>entry.isIntersecting)),{threshold:0.05});io.observe(footer);}}
+ const search=host.querySelector(".nav-search");
+ const t=document.createElement("button");t.type="button";t.className="theme-toggle";t.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");t.title="Theme";t.textContent=theme==="dark"?"☾":"☀";
+ t.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;t.textContent=theme==="dark"?"☾":"☀";t.setAttribute("aria-label",theme==="dark"?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("aerialx-theme",theme);}catch{}});
+ const wrap=document.createElement("div");wrap.className="ax-language-wrap";
+ const lang=document.createElement("button");lang.type="button";lang.className="language-select";lang.textContent="EN";lang.title="Language";lang.setAttribute("aria-label","Language: English");lang.setAttribute("aria-haspopup","menu");lang.setAttribute("aria-expanded","false");
+ const menu=document.createElement("div");menu.className="ax-language-menu";menu.setAttribute("role","menu");menu.hidden=true;
+ const languages=[["en","English"],["fr","French"],["es","Spanish"],["pt-PT","Portuguese (Portugal)"],["pt-BR","Brazilian Portuguese"],["de","German"],["it","Italian"],["ar","Arabic"],["zh-CN","Chinese (Simplified)"],["zh-TW","Chinese (Traditional)"],["ja","Japanese"],["ko","Korean"],["hi","Hindi"],["bn","Bengali"],["ur","Urdu"],["ru","Russian"],["tr","Turkish"],["sw","Swahili"],["am","Amharic"],["zu","Zulu"]];
+ languages.forEach(([code,name])=>{const item=document.createElement("button");item.type="button";item.className="ax-language-option";item.setAttribute("role","menuitem");item.disabled=code!=="en";item.innerHTML="<span>"+name+"</span><small>"+(code==="en"?"✓ Selected":"Coming Soon")+"</small>";item.addEventListener("click",()=>{if(code!=="en")return;lang.textContent="EN";lang.setAttribute("aria-label","Language: English");menu.hidden=true;lang.setAttribute("aria-expanded","false");document.documentElement.lang="en";document.documentElement.dir="ltr";try{localStorage.setItem("aerialx-language","en");}catch{}window.AERIALX_I18N?.setLanguage("en");});menu.append(item);});
+ wrap.append(lang,menu);
+ lang.addEventListener("click",()=>{menu.hidden=!menu.hidden;lang.setAttribute("aria-expanded",String(!menu.hidden));});
+ document.addEventListener("pointerdown",e=>{if(!wrap.contains(e.target)){menu.hidden=true;lang.setAttribute("aria-expanded","false");}},{passive:true});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){menu.hidden=true;lang.setAttribute("aria-expanded","false");lang.focus();}});
+ try{localStorage.setItem("aerialx-language","en");}catch{}
+ document.documentElement.lang="en";document.documentElement.dir="ltr";window.AERIALX_I18N?.setLanguage("en");
+ if(search){host.insertBefore(t,search);host.insertBefore(wrap,search);}else{host.insertBefore(t,host.firstChild);host.insertBefore(wrap,t.nextSibling);}
+ const cta=host.querySelector(".nav-cta");if(cta)cta.href="identity/#register-details";
+}function loadI18nRuntime(){const runtimeUrl=new URL("../assets/i18n-runtime.js",siteScriptUrl).href;const attachRuntime=()=>{const runtime=document.createElement("script");runtime.src=runtimeUrl;runtime.onload=()=>window.AERIALX_I18N?.setLanguage(localStorage.getItem("aerialx-language")||"en");document.head.append(runtime);};if(window.i18next){attachRuntime();return;}const library=document.createElement("script");library.src="https://cdn.jsdelivr.net/npm/i18next@27.2.17/dist/umd/i18next.min.js";library.onload=attachRuntime;library.onerror=()=>{document.documentElement.dataset.i18nFallback="english";};document.head.append(library);}
+function cookies(){const box=document.getElementById("cookie-banner");if(!box)return;box.classList.remove("cookie-floating");box.classList.add("cookie-inline");let choice="";try{choice=localStorage.getItem("aerialx-cookie-choice")||"";}catch{}box.hidden=!!choice;box.querySelectorAll("[data-cookie]").forEach(b=>b.addEventListener("click",()=>{try{localStorage.setItem("aerialx-cookie-choice",b.dataset.cookie);}catch{}box.hidden=true;}));}
 function normalizeGetStartedLabels(){
  document.querySelectorAll("a.nav-cta").forEach(cta=>{
-  const arrow=document.createElement("span");
-  arrow.className="cta-arrow";
-  arrow.setAttribute("aria-hidden","true");
-  arrow.textContent="→";
-  cta.replaceChildren(document.createTextNode("Get Started "),arrow);
+  const signed=window.AERIAL_X_CANONICAL_SESSION===true||document.body.dataset.canonicalSession==="active";
+  cta.href=signed?"dashboard.html":"identity/#register-details";
+  cta.replaceChildren(document.createTextNode(signed?"Open AERIAL X":"Get Started"));
+  if(signed){
+    if(!document.querySelector(".ax-account-menu")){
+      const wrap=document.createElement("div");wrap.className="ax-account-wrap";
+      const avatar=document.createElement("button");avatar.type="button";avatar.className="ax-account-avatar";avatar.textContent="●";avatar.setAttribute("aria-label","Open account menu");avatar.setAttribute("aria-haspopup","menu");avatar.setAttribute("aria-expanded","false");
+      const menu=document.createElement("div");menu.className="ax-account-menu";menu.hidden=true;
+      [["Logout","identity/#logout"],["Settings","identity/#notification-preferences-form"],["Release Centre","release.html"]].forEach(([label,href])=>{const a=document.createElement("a");a.textContent=label;a.href=href;menu.append(a);});
+      avatar.addEventListener("click",()=>{menu.hidden=!menu.hidden;avatar.setAttribute("aria-expanded",String(!menu.hidden));});
+      document.addEventListener("pointerdown",e=>{if(!wrap.contains(e.target)){menu.hidden=true;avatar.setAttribute("aria-expanded","false");}},{passive:true});
+      wrap.append(avatar,menu);cta.after(wrap);
+    }
+  }
  });
 }
 revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences();loadI18nRuntime();cookies();initImages();observe();start();
@@ -152,26 +149,87 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
       }
     }
   }
-  // Search dropdown: preserve the existing full search page link as the fallback.
-  $$(".nav-search").forEach(trigger=>{if(!trigger.querySelector("[aria-hidden=\"true\"]")){const icon=document.createElement("span");icon.setAttribute("aria-hidden","true");icon.textContent="⌕";trigger.replaceChildren(icon);}trigger.dataset.axSearchIconReady="true";
+  // Accessible search overlay: public pages, card topics and Centre catalogue.
+  $$(".nav-search").forEach(trigger=>{
     const host=trigger.closest(".nav-actions");if(!host||$(".site-search-popover",host))return;
-    const pop=document.createElement("div");pop.className="site-search-popover";pop.hidden=true;
-    const input=document.createElement("input");input.type="search";input.placeholder="Search centres, docs, help, blog…";input.setAttribute("aria-label","Search AERIAL X");
-    const results=document.createElement("div");results.className="site-search-results";results.setAttribute("role","list");
-    pop.append(input,results);host.append(pop);
+    trigger.setAttribute("aria-label","Search AERIAL X");trigger.setAttribute("title","Search");trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");
+    const pop=document.createElement("div");pop.className="site-search-popover";pop.hidden=true;pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Search AERIAL X");
+    const input=document.createElement("input");input.type="search";input.placeholder="Search cards, pages and Centres…";input.setAttribute("aria-label","Search cards, pages and Centres");input.autocomplete="off";
+    const results=document.createElement("div");results.className="site-search-results";results.setAttribute("role","list");results.setAttribute("aria-live","polite");pop.append(input,results);host.append(pop);
+    const pageItems=[["Homepage","index.html","Main AERIAL X overview"],["Platform","platform.html","Platform capabilities and controls"],["Solutions","solutions.html","Connected Desktop and Android workflows"],["Centres","centres.html","Specialist AERIAL X Centres"],["Products","pricing.html","Plans and product information"],["Resources","docs.html","Documentation and guides"],["About","about.html","Company and ecosystem overview"],["Help Centre","help.html","Account, pairing and support guidance"],["AERIAL X LINK","release.html","Android companion and protected release information"],["Security","security.html","Identity and protected access"]];
+    const topicItems=[
+      ["Powered by AI","Specialist AI capabilities are organised around distinct tasks.","AI and Intelligence"],
+      ["5 Core Controls","The platform control model covers identity, devices, workflows, security and feedback.","Platform"],
+      ["Smarter Digital Future","The AERIAL X product vision for connected and useful digital experiences.","Platform"],
+      ["Android Compatibility","Published Android compatibility guidance for AERIAL X LINK.","Compatibility"],
+      ["Desktop Compatibility","Desktop product compatibility and requirements status.","Compatibility"],
+      ["Business Solutions","Connected workflows intended to support business operations.","Solutions"],
+      ["Autonomous Technology","A planned approach to governed automation and specialist AI workflows.","Platform"],
+      ["24/7 Support","Support information and service availability boundaries.","Resources"],
+      ["AERIAL X LINK","The Android companion product and its account-gated capabilities.","Products"],
+      ["Innovation Centre","The Centre for research, idea exploration and innovation workflows.","Centres"],
+      ["Coding Centre","The specialist software engineering and coding Centre.","Centres"],
+      ["AR/VR Centre","The planned augmented and virtual reality Centre.","Centres"],
+      ["Finance Centre","The specialist finance and financial-information Centre.","Centres"],
+      ["Business Operations","The Centre for organising business workflows and operations.","Centres"],
+      ["Secure & Reliable","Security principles and availability boundaries for AERIAL X.","Security"],
+      ["AI and Intelligence","Specialist AI capabilities and their role in the ecosystem.","Platform"],
+      ["Connected Controls","Account-aware controls across supported AERIAL X experiences.","Platform"],
+      ["Security and Identity","Canonical identity and protected service boundaries.","Security"],
+      ["Desktop and Android","The connected Desktop and Android product experiences.","Solutions"],
+      ["Collaboration","Account-aware collaboration and connected workflows.","Solutions"],
+      ["File Exchange","Protected file exchange and recipient-approved transfers.","Solutions"],
+      ["Identity and Security","Account identity, verification and protected access.","Security"],
+      ["Plans and Access","Plan information and the Desktop activation journey.","Products"],
+      ["Support & Help","Documentation, account guidance and support status.","Resources"],
+      ["Real-Time Collaboration","Collaboration workflows and their current availability.","Solutions"],
+      ["Global Access","Account access across supported AERIAL X experiences.","Platform"],
+      ["Lightning Fast","Performance goals and the limits of published performance claims.","Platform"],
+      ["Built for Everyone","The accessibility and usability goals of the AERIAL X website.","Platform"],
+      ["Advanced Security","Defensive security controls and account boundaries.","Security"],
+      ["Smart Integration","Integration availability and verified connection status.","Platform"],
+      ["Real-Time Weather","Weather integration status; live weather is not connected.","Resources"],
+      ["Release Centre","Release information and protected-download access status.","Products"],
+      ["Download AERIAL X LINK","The sign-in and entitlement journey for AERIAL X LINK downloads.","Products"],
+      ["Connect","How AERIAL X connects supported products and services.","Platform"],
+      ["Control","How account-aware controls fit into the AERIAL X ecosystem.","Platform"],
+      ["Create","How AERIAL X supports planned creative and specialist workflows.","Platform"],
+      ["Students","Ways the ecosystem is intended to support student workflows.","Solutions"],
+      ["Teachers","Ways the ecosystem is intended to support teaching workflows.","Solutions"],
+      ["Creators","Ways the ecosystem is intended to support creative work.","Solutions"],
+      ["Businesses","Ways the ecosystem is intended to support business teams.","Solutions"],
+      ["Families","Ways the ecosystem is intended to support shared digital tasks.","Solutions"],
+      ["One Account","The canonical account as the entry point to AERIAL X.","Security"],
+      ["Phone + Desktop Together","The connected Android and Windows Desktop experience.","Products"],
+      ["Works Locally Offline","Local-network and offline capability status.","Products"],
+      ["AI in Every Centre","The specialist Centre model and its planned capabilities.","Centres"],
+      ["Core coordinates","The role of core intelligence in coordinating specialist work.","Centres"],
+      ["Centres specialise","How specialist Centres focus on distinct areas.","Centres"],
+      ["Workspaces organise","How workspaces are intended to organise project context.","Platform"],
+      ["LINK connects","How the LINK companion connects supported devices.","Products"]
+    ];
+    const slug=value=>String(value||"topic").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"topic";
+    const detailHref=(title,desc,section)=>{const script=$('script[src*="assets/site.js"]');const base=script?new URL("../detail.html",new URL(script.getAttribute("src"),document.baseURI)):new URL("detail.html",document.baseURI);base.searchParams.set("topic",slug(title));base.searchParams.set("title",title);base.searchParams.set("desc",desc||"Explore this AERIAL X topic and its published availability.");base.searchParams.set("section",section||"AERIAL X");base.searchParams.set("from",location.pathname+location.search+location.hash);base.searchParams.set("scroll",String(window.scrollY));return base.href;};
     const draw=()=>{
-      const q=input.value.trim().toLowerCase();
-      const matches=pages.filter(p=>!q||(p.join(" ").toLowerCase().includes(q)));
-      results.replaceChildren();
-      matches.slice(0,8).forEach(p=>{
-        const a=document.createElement("a");a.href=p[1];const b=document.createElement("b"),s=document.createElement("small");b.textContent=p[0];s.textContent=p[2];a.append(b,s);results.append(a);
+      const q=input.value.trim().toLowerCase();const dynamic=[];
+      document.querySelectorAll(".eco-card,.content-card,.promo,.compat-card,.trust-card,.feature-card,.what-card,.audience-card,.why-card").forEach(card=>{
+        const title=card.querySelector("h2,h3,h4,b")?.textContent?.trim();if(!title)return;
+        const desc=card.querySelector("p")?.textContent?.trim()||"AERIAL X topic information and availability.";
+        dynamic.push({title,desc,section:"Cards",href:detailHref(title,desc,"Cards")});
       });
-      if(!matches.length){const p=document.createElement("p");p.textContent="No matching pages. Try a different search.";results.append(p);}
+      const items=[
+        ...pageItems.map(x=>({title:x[0],desc:x[2],section:"Pages",href:x[1]})),
+        ...topicItems.map(x=>({title:x[0],desc:x[1],section:x[2],href:detailHref(x[0],x[1],x[2])})),
+        ...dynamic.map(x=>({...x}))
+      ];
+      const seen=new Set();const matches=items.filter(x=>{const k=x.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return !q||(x.title+" "+x.desc+" "+x.section).toLowerCase().includes(q);}).slice(0,10);
+      results.replaceChildren();
+      if(!matches.length){const empty=document.createElement("p");empty.className="site-search-empty";empty.textContent="No results found. Try another card, page or Centre name.";results.append(empty);return;}
+      matches.forEach(item=>{const a=document.createElement("a");a.className="site-search-result";a.href=item.href;a.setAttribute("role","listitem");const b=document.createElement("b"),small=document.createElement("small");b.textContent=item.title;small.textContent=item.section+" · "+item.desc;a.append(b,small);results.append(a);});
     };
-    draw();input.addEventListener("input",draw);
-    trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");
-    trigger.addEventListener("click",e=>{e.preventDefault();pop.hidden=!pop.hidden;trigger.setAttribute("aria-expanded",String(!pop.hidden));if(!pop.hidden)input.focus();});
-    document.addEventListener("pointerdown",e=>{if(!host.contains(e.target)){pop.hidden=true;trigger.setAttribute("aria-expanded","false");}});
+    input.addEventListener("input",draw);draw();
+    trigger.addEventListener("click",e=>{e.preventDefault();pop.hidden=!pop.hidden;trigger.setAttribute("aria-expanded",String(!pop.hidden));if(!pop.hidden){draw();input.focus();}});
+    document.addEventListener("pointerdown",e=>{if(!host.contains(e.target)){pop.hidden=true;trigger.setAttribute("aria-expanded","false");}},{passive:true});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){pop.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();}});
   });
   // Cookie banner actions: retain existing accept/reject handlers, add Settings and session dismiss.
@@ -417,3 +475,8 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
 })();
 
 
+
+/* Shared navigation refinements: remove unconfigured footer social placeholders and floating CTAs. */
+(()=>{document.querySelectorAll(".mobile-release-bar,.signin-link").forEach(n=>n.remove());document.querySelectorAll(".footer-connect").forEach(n=>{if(!n.querySelector('a[href^="https://"]'))n.remove();});const footer=document.querySelector(".footer");const top=document.querySelector(".site-back-top");if(footer&&top&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>top.classList.toggle("is-footer-near",entries.some(e=>e.isIntersecting)),{threshold:.02});io.observe(footer);}const pending=(()=>{try{return sessionStorage.getItem("ax-return-scroll");}catch{return null;}})();if(pending!==null){requestAnimationFrame(()=>{window.scrollTo(0,Number(pending)||0);try{sessionStorage.removeItem("ax-return-scroll");}catch{}});}})();
+/* Load the card-detail router on every public page without changing the page's original scripts. */
+(()=>{const current=document.currentScript;const src=current?.src||new URL("assets/site.js",document.baseURI).href;const layer=document.createElement("script");layer.src=new URL("detail-pages.js",new URL(".",src)).href;layer.defer=true;document.head.append(layer);})();
