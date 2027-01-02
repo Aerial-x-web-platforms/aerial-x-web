@@ -52,7 +52,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
    if(header.floating!==0)fail("Floating release bar remains at "+width+"px");
    if(header.gap<12)fail("Get Started/menu gap below 12px at "+width+"px: "+header.gap);
    if(header.menuWidth<44||header.menuHeight<44)fail("Menu tap target below 44px at "+width+"px");
-   if(header.ctaRight>width||header.menuRight>width||header.ctaLeft<0)fail("Header CTA/menu clipped at "+width+"px");
+   if(header.ctaRight>width||header.menuRight>width||header.ctaLeft<0)fail("Header CTA/menu clipped at "+width+"px: "+JSON.stringify(header));
    if(header.ctaJustify!=="center"||header.ctaAlignItems!=="center"||header.ctaAlign!=="center")fail("Get Started text not centred at "+width+"px");
    if(header.icon!=='"☰"')fail("Closed hamburger icon missing at "+width+"px: "+header.icon);
    await noOverflow(mobile,"homepage "+width+"px");
