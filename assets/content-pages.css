@@ -15,3 +15,31 @@
 @media(max-width:1000px){.content-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.secondary-page{padding-top:26px}.secondary-page .section-heading{text-align:left;margin-bottom:21px}.secondary-page .section-heading h1{font-size:clamp(2.2rem,9vw,3.4rem)}.secondary-page .section-heading p{margin:0}.content-card-grid,.content-steps{grid-template-columns:1fr}.content-card{min-height:154px}.content-step{min-height:128px}.docs-layout{grid-template-columns:1fr}.docs-sidebar{position:static;display:flex;overflow-x:auto;gap:5px}.docs-sidebar a{white-space:nowrap}.search-result{align-items:flex-start;flex-direction:column}.search-result small{text-align:left}.plan-grid .content-card{min-height:185px}}
 @media(prefers-reduced-motion:reduce){.content-card{transition:none!important}.rotation-layer{transition:none!important}}
+
+
+/* Keep wide comparison tables scrollable inside their panels on narrow screens. */
+.secondary-page,
+.secondary-page .content-main,
+.secondary-page .content-main > *,
+.secondary-page .content-panel,
+.secondary-page .glass-panel,
+.secondary-page .billing-control,
+.secondary-page .table-scroll {
+  min-width: 0;
+  max-width: 100%;
+}
+.secondary-page .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.secondary-page .glass-table {
+  width: 100%;
+  min-width: 640px;
+}
+@media (max-width: 760px) {
+  .secondary-page .content-panel,
+  .secondary-page .glass-panel {
+    padding-inline: 16px;
+  }
+}
