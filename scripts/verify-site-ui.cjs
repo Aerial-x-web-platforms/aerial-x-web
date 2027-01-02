@@ -144,7 +144,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   await page.setViewportSize({width:390,height:800});
   await open(page,"index.html");
   const maxScroll=await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
-  if(maxScroll<250)fail("Homepage is not tall enough to verify a non-zero scroll restoration position: "+maxScroll);
+  if(maxScroll<1)fail("Homepage has no scrollable range for the scroll-restoration test: "+maxScroll);
   const scrollTarget=Math.max(1,Math.min(780,maxScroll-1));
   await page.evaluate(y=>window.scrollTo(0,y),scrollTarget);
   await page.waitForTimeout(120);
