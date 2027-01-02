@@ -37,3 +37,10 @@ Responsive browser acceptance at 390px and 1440px, full accessibility/performanc
 - Locale resources are organized under assets/translations/<locale>/common.json. Non-English files currently contain no reviewed translation strings and are reported as 0% complete, so they fall back to English.
 - Hosted Weblate setup and human-review workflow are documented in docs/I18N_WEBLATE_SETUP.md. Hosted Weblate is not yet connected to the owner's workspace; the owner must authorize the Hosted Weblate GitHub App and import the project.
 - The automated completeness report checks exact locale membership, English source keys, resource-file presence, fallback behavior and Arabic/Urdu RTL metadata. Browser visual/keyboard RTL acceptance and full-page localization remain open.
+
+
+## Translation draft status — 2 January 2027
+
+- The 19 non-English common UI resources contain first-pass machine-assisted navigation labels (12 keys each).
+- All target locales remain explicitly marked `machine_draft` / `not_reviewed` in `assets/translations/registry.json`.
+- This is not qualified linguistic review, full-page localization, Hosted Weblate connection, or permission to publish translations.

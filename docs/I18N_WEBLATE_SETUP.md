@@ -15,7 +15,7 @@ Arabic (ar) and Urdu (ur) are right-to-left. Every other approved locale is left
 - Text is written with textContent. Translatable accessibility attributes use a strict allow-list: aria-label, aria-description, title, placeholder and alt.
 - The language selector reads assets/translations/registry.json, which exposes translation status and measured non-empty-key completeness.
 - assets/translations/en.json is retained for compatibility. i18next resources live under assets/translations/<locale>/common.json.
-- The committed non-English namespace files are intentionally empty until qualified translations are supplied. They are not machine-translated or represented as complete.
+- The initial non-English common namespace contains first-pass machine-assisted navigation labels. Each target locale is marked `machine_draft` and `not_reviewed`; this is coverage information, not approval or publication readiness.
 
 ## Extraction and validation
 
@@ -49,8 +49,9 @@ Create the project and import this repository through Hosted Weblate's GitHub Ap
 Recommended translation review process:
 1. Allow machine-assisted suggestions only as drafts.
 2. Require a qualified human linguist to review meaning, locale conventions, placeholders, UI fit, and legal/product terminology.
-3. Keep untranslated strings empty so runtime English fallback is visible rather than presenting an unreviewed machine output as approved.
-4. Merge only after translation completeness and placeholder checks pass and reviewers accept the language.
+3. Machine-assisted draft suggestions may be stored with `translationStatus=machine_draft` and `reviewStatus=not_reviewed`; never label them approved or publication-ready.
+4. Qualified reviewers must verify meaning, locale conventions, product/legal terminology and UI fit. Keep uncertain or legal wording on English fallback until reviewed.
+5. Merge only after translation completeness and placeholder checks pass and reviewers accept the language.
 5. Do not machine-translate legal copy without qualified legal review.
 
 Hosted Weblate is not yet connected to the owner's workspace by this code change. The owner must authorize its GitHub App and create/import the project. Until then, translation files remain repository-managed and the CI completeness report is authoritative.

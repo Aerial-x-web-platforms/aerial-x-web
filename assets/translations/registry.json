@@ -24,11 +24,11 @@
       "label": "FR",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -38,11 +38,11 @@
       "label": "ES",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -52,11 +52,11 @@
       "label": "PT",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -66,11 +66,11 @@
       "label": "PT-BR",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -80,11 +80,11 @@
       "label": "DE",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -94,11 +94,11 @@
       "label": "IT",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -108,11 +108,11 @@
       "label": "AR",
       "direction": "rtl",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -122,11 +122,11 @@
       "label": "ZH-CN",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -136,11 +136,11 @@
       "label": "ZH-TW",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -150,11 +150,11 @@
       "label": "JA",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -164,11 +164,11 @@
       "label": "KO",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -178,11 +178,11 @@
       "label": "HI",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -192,11 +192,11 @@
       "label": "BN",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -206,11 +206,11 @@
       "label": "UR",
       "direction": "rtl",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -220,11 +220,11 @@
       "label": "RU",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -234,11 +234,11 @@
       "label": "TR",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -248,11 +248,11 @@
       "label": "SW",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -262,11 +262,11 @@
       "label": "AM",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     },
@@ -276,15 +276,15 @@
       "label": "ZU",
       "direction": "ltr",
       "status": "supported",
-      "translationStatus": "not_started",
+      "translationStatus": "machine_draft",
       "completeness": {
-        "translatedKeys": 0,
+        "translatedKeys": 12,
         "totalKeys": 12,
-        "percent": 0
+        "percent": 100
       },
       "reviewStatus": "not_reviewed"
     }
   ],
-  "machineTranslationPolicy": "Machine-assisted drafts require qualified human review before publication.",
-  "publicationPolicy": "Only reviewed translations may be marked complete; untranslated entries use English fallback."
+  "machineTranslationPolicy": "Machine-assisted draft translations require qualified human review before publication. machine_draft does not indicate approval.",
+  "publicationPolicy": "Only reviewed translations may be published or marked complete. Machine drafts remain unreviewed; missing strings use the English fallback."
 }

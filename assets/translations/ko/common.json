@@ -1,1 +1,14 @@
-{}
+{
+  "about": "소개",
+  "centres": "센터",
+  "getStarted": "시작하기",
+  "home": "홈",
+  "learnMore": "자세히 보기",
+  "platform": "플랫폼",
+  "privacy": "개인정보 처리방침",
+  "products": "제품",
+  "resources": "리소스",
+  "signIn": "로그인",
+  "solutions": "솔루션",
+  "terms": "서비스 약관"
+}
