@@ -1087,3 +1087,33 @@ html,body{max-width:100%;overflow-x:clip;background-color:#030817}
 @media(prefers-reduced-motion:reduce){.ax-ripple{display:none!important;animation:none!important}.topbar>.nav{transition:none!important}.ax-detail-card:active{transform:none!important}}
 
 
+
+
+/* Final header sizing, readable saved light theme and pronounced touch response. */
+.topbar .signin-link{display:none!important}
+.topbar .nav-actions{min-width:0}
+.topbar .theme-toggle,.topbar .language-select{min-width:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid rgba(130,190,255,.32);background:rgba(18,55,105,.48);color:#fff;cursor:pointer}
+.topbar .theme-toggle{font-size:20px}
+.topbar .language-select{font-size:11px;font-weight:900}
+.ax-ripple{width:24px!important;height:24px!important;border-width:2px!important;box-shadow:0 0 0 5px rgba(255,82,130,.52),0 0 28px rgba(83,216,255,1),0 0 48px rgba(255,72,126,.9),inset 0 0 15px rgba(255,255,255,1)!important;animation:ax-touch-ripple 1.05s cubic-bezier(.12,.72,.2,1) forwards!important}
+@keyframes ax-touch-ripple{0%{opacity:1;transform:translate(-50%,-50%) scale(.08)}38%{opacity:1}72%{opacity:.66}100%{opacity:0;transform:translate(-50%,-50%) scale(22)}}
+.ax-touch-card{position:relative;overflow:hidden;isolation:isolate}
+@media(hover:none) and (pointer:coarse){
+ .ax-detail-card:active,.ax-touch-card:active{transform:translateY(-5px) scale(1.012)!important;border-color:#ff7396!important;box-shadow:0 20px 48px rgba(0,0,0,.48),0 0 30px rgba(255,75,130,.38),0 0 12px rgba(75,196,255,.25)!important;transition:transform .12s ease,box-shadow .12s ease}
+}
+html[data-theme="light"]{color-scheme:light;--navy:#edf3fb;--glass:rgba(255,255,255,.88);--glass-border:rgba(35,80,130,.22);--blue:#075fa8;--red:#c81d44;--white:#13233a;--muted:#40556d;--shadow:0 8px 32px rgba(20,45,80,.12);background:#edf3fb}
+html[data-theme="light"] body{background:#edf3fb!important;color:#13233a!important}
+html[data-theme="light"] .topbar,html[data-theme="light"] .footer,html[data-theme="light"] .glass,html[data-theme="light"] .glass-panel,html[data-theme="light"] .content-card,html[data-theme="light"] .eco-card,html[data-theme="light"] .promo{background:rgba(255,255,255,.9)!important;color:#13233a!important;border-color:rgba(35,80,130,.2)!important}
+html[data-theme="light"] .topbar .brand-word,html[data-theme="light"] .nav a,html[data-theme="light"] .footer a,html[data-theme="light"] .footer small,html[data-theme="light"] .section-heading h1,html[data-theme="light"] .section-heading h2,html[data-theme="light"] .content-card h3,html[data-theme="light"] .eco-card h2,html[data-theme="light"] .promo h2{color:#13233a!important}
+html[data-theme="light"] .content-card p,html[data-theme="light"] .eco-card p,html[data-theme="light"] .promo p,html[data-theme="light"] .section-heading p{color:#40556d!important}
+html[data-theme="light"] .topbar .theme-toggle,html[data-theme="light"] .topbar .language-select{background:#e6eef8;color:#13233a;border-color:#a9bfd8}
+html[data-theme="light"] .cookie-banner.cookie-inline{background:#fff!important;color:#13233a!important;border:1px solid #c5d3e3}
+html[data-theme="light"] .cookie-banner.cookie-inline p{color:#263c56}
+html[data-theme="light"] .detail-page .detail-section,html[data-theme="light"] .detail-page .detail-status-card,html[data-theme="light"] .detail-page .detail-feature-card,html[data-theme="light"] .detail-page .detail-step,html[data-theme="light"] .detail-page .detail-faq{background:rgba(255,255,255,.94)!important;color:#13233a!important;border-color:rgba(35,80,130,.2)!important}
+html[data-theme="light"] .detail-page .detail-section h2,html[data-theme="light"] .detail-page .detail-section h3,html[data-theme="light"] .detail-page .detail-section p,html[data-theme="light"] .detail-page .detail-faq summary{color:#263c56!important}
+@media(max-width:760px){
+ .topbar .nav-cta{margin-right:9px!important}
+ .topbar .menu-toggle.ax-menu-button{margin-left:0!important}
+ .cookie-banner.cookie-inline>div{display:flex;flex-wrap:wrap}
+ .cookie-banner.cookie-inline .cookie-dismiss{flex:0 0 40px}
+}
