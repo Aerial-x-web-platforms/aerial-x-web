@@ -92,13 +92,11 @@ function loadI18nRuntime(){const runtimeUrl=new URL("../assets/i18n-runtime.js",
 function cookies(){const box=document.getElementById("cookie-banner");if(!box)return;box.classList.add("cookie-floating");if(!localStorage.getItem("aerialx-cookie-choice"))box.hidden=false;box.querySelectorAll("[data-cookie]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("aerialx-cookie-choice",b.dataset.cookie);box.hidden=true;}));const footer=document.querySelector(".footer");if(footer&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>box.classList.toggle("is-footer-visible",entries.some(entry=>entry.isIntersecting)),{threshold:0.05});io.observe(footer);}}
 function normalizeGetStartedLabels(){
  document.querySelectorAll("a.nav-cta").forEach(cta=>{
-  const current=String(cta.textContent||"").replace(/(?:a\s*\.?\s*>|â†’|→)\s*$/iu,"").trim();
-  const label=current||"Get Started";
   const arrow=document.createElement("span");
   arrow.className="cta-arrow";
   arrow.setAttribute("aria-hidden","true");
   arrow.textContent="→";
-  cta.replaceChildren(document.createTextNode(label+" "),arrow);
+  cta.replaceChildren(document.createTextNode("Get Started "),arrow);
  });
 }
 revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences();loadI18nRuntime();cookies();initImages();observe();start();
