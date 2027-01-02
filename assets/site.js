@@ -35,7 +35,7 @@ function menu(){
  const path=location.pathname.split("/").pop()||"index.html";
  n.querySelectorAll("a").forEach(a=>{
    const href=a.getAttribute("href")||"";
-   if(href==="identity/")return;
+   if(href==="identity/"||href.startsWith("#"))return;
    const target=href.split("#")[0].split("/").pop()||"index.html";
    if(target===path||(path==="index.html"&&target===""))a.setAttribute("aria-current","page");
    else if(a.getAttribute("aria-current")==="page")a.removeAttribute("aria-current");
@@ -391,7 +391,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
   if (window.__aerialXFinalTouchesBound) return;
   window.__aerialXFinalTouchesBound = true;
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cards = ".eco-card,.ax-static-image-card,.static-image-card,.promo,.trust-card,.feature-card,.pair-step,.cap";
+  const cards = ".eco-card,.content-card,.compat-card,.ax-static-image-card,.static-image-card,.promo,.trust-card,.feature-card,.what-card,.audience-card,.why-card,.content-step,.pair-step,.cap";
   const rippleTargets = cards + ",button,.button,.button-red,.btn-primary,.primary-cta";
   if (!reduced && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
@@ -452,7 +452,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
       ripple.style.top = (event.clientY - rect.top) + "px";
       target.classList.add("ax-ripple-host");
       target.appendChild(ripple);
-      window.setTimeout(() => ripple.remove(), 720);
+      window.setTimeout(() => ripple.remove(), 980);
     }, { passive: true });
   }
 })();
