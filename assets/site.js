@@ -1,3 +1,20 @@
+/* Bootstrap card imagery before optional page enhancements. */
+(() => {
+  const loadCardImageLayer = () => {
+    if (document.querySelector('script[data-ax-card-backgrounds]')) return;
+    const loader = document.createElement("script");
+    loader.src = new URL("card-backgrounds.js", new URL("assets/", document.baseURI)).href;
+    loader.dataset.axCardBackgrounds = "1";
+    loader.async = false;
+    document.head.appendChild(loader);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadCardImageLayer, { once: true });
+  } else {
+    loadCardImageLayer();
+  }
+})();
+
 (() => {
 "use strict";
 if(!location.hash){if("scrollRestoration"in history)history.scrollRestoration="manual";window.scrollTo(0,0);}
@@ -73,7 +90,16 @@ function preferences(){
 }
 function loadI18nRuntime(){const runtimeUrl=new URL("../assets/i18n-runtime.js",siteScriptUrl).href;const attachRuntime=()=>{const runtime=document.createElement("script");runtime.src=runtimeUrl;runtime.onload=()=>window.AERIALX_I18N?.setLanguage(localStorage.getItem("aerialx-language")||"en");document.head.append(runtime);};if(window.i18next){attachRuntime();return;}const library=document.createElement("script");library.src="https://cdn.jsdelivr.net/npm/i18next@27.2.17/dist/umd/i18next.min.js";library.onload=attachRuntime;library.onerror=()=>{document.documentElement.dataset.i18nFallback="english";};document.head.append(library);}
 function cookies(){const box=document.getElementById("cookie-banner");if(!box)return;box.classList.add("cookie-floating");if(!localStorage.getItem("aerialx-cookie-choice"))box.hidden=false;box.querySelectorAll("[data-cookie]").forEach(b=>b.addEventListener("click",()=>{localStorage.setItem("aerialx-cookie-choice",b.dataset.cookie);box.hidden=true;}));const footer=document.querySelector(".footer");if(footer&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>box.classList.toggle("is-footer-visible",entries.some(entry=>entry.isIntersecting)),{threshold:0.05});io.observe(footer);}}
-revealReleaseLinks();inspectApi();menu();preferences();loadI18nRuntime();cookies();initImages();observe();start();
+function normalizeGetStartedLabels(){
+ document.querySelectorAll("a.nav-cta").forEach(cta=>{
+  const arrow=document.createElement("span");
+  arrow.className="cta-arrow";
+  arrow.setAttribute("aria-hidden","true");
+  arrow.textContent="→";
+  cta.replaceChildren(document.createTextNode("Get Started "),arrow);
+ });
+}
+revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences();loadI18nRuntime();cookies();initImages();observe();start();
 })();
 
 /* AERIAL X 60-adjustment shared interactions — additive layer, 29 Dec 2026 */
@@ -390,11 +416,4 @@ revealReleaseLinks();inspectApi();menu();preferences();loadI18nRuntime();cookies
   });
 })();
 
-/* Load the shared three-image card backgrounds after page-specific setup. */
-document.addEventListener("DOMContentLoaded", () => {
-  if (document.querySelector('script[data-ax-card-backgrounds]')) return;
-  const script = document.createElement("script");
-  script.src = new URL("card-backgrounds.js", new URL("assets/", window.location.href)).href;
-  script.dataset.axCardBackgrounds = "1";
-  document.head.appendChild(script);
-}, { once: true });
+

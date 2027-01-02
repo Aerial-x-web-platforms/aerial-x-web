@@ -206,3 +206,38 @@ html[dir="rtl"] .auth-pane :where(input:not([type="checkbox"]):not([type="radio"
   direction: rtl;
   text-align: start;
 }
+
+
+/* Account-page image layers use the same card-photo treatment as the public site. */
+.ax-card-image-host {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ax-card-image-host > img.ax-card-image {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  opacity: .90;
+  filter: saturate(1.10) contrast(1.04);
+  pointer-events: none;
+}
+.ax-card-image-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(4,10,22,.44), rgba(4,12,25,.22) 58%, rgba(4,8,18,.08));
+}
+.ax-card-image-host > :not(.ax-card-image) {
+  position: relative;
+  z-index: 2;
+}
