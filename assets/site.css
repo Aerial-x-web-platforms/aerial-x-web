@@ -1136,3 +1136,14 @@ html[data-theme="light"] .detail-page .detail-section h2,html[data-theme="light"
     background: rgba(255, 255, 255, .10) !important;
   }
 }
+
+
+/* Override the light-theme navigation palette inside the dark mobile menu. */
+@media (max-width: 760px) {
+  :root[data-theme="light"] .topbar > .nav a,
+  :root[data-theme="light"] .topbar > .nav a:visited,
+  html[data-theme="light"] .topbar > .nav a,
+  html[data-theme="light"] .topbar > .nav a:visited {
+    color: #f2f8ff !important;
+  }
+}
