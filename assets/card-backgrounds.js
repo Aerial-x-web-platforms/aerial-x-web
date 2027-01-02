@@ -33,26 +33,36 @@
     card.dataset.axCardImageEnhanced = "1";
   }
 
-  function enhanceStaticCards() {
-    document.querySelectorAll("[data-ax-card-image]").forEach((card) => {
-      attachImage(card, card.dataset.axCardImage);
-    });
-  }
+  function enhanceNode(node) {
+    if (!(node instanceof Element)) return;
+    const attachStatic = (card) => attachImage(card, card.dataset.axCardImage);
+    if (node.matches("[data-ax-card-image]")) attachStatic(node);
+    node.querySelectorAll("[data-ax-card-image]").forEach(attachStatic);
 
-  function enhanceAuthenticationCards() {
-    document.querySelectorAll(".auth-pane[data-mode]").forEach((card) => {
-      const filename = authImageByMode[String(card.dataset.mode || "")];
-      if (filename) attachImage(card, filename);
-    });
+    const attachAuth = (pane) => {
+      const filename = authImageByMode[String(pane.dataset.mode || "")];
+      if (filename) attachImage(pane, filename);
+    };
+    if (node.matches(".auth-pane[data-mode]")) attachAuth(node);
+    node.querySelectorAll(".auth-pane[data-mode]").forEach(attachAuth);
   }
 
   function initialize() {
-    enhanceStaticCards();
-    enhanceAuthenticationCards();
+    enhanceNode(document.documentElement);
   }
 
-  initialize();
-  if (document.readyState !== "complete") {
-    window.addEventListener("load", initialize, { once: true });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+
+  if ("MutationObserver" in window && document.documentElement) {
+    const observer = new MutationObserver((records) => {
+      records.forEach((record) => {
+        record.addedNodes.forEach(enhanceNode);
+      });
+    });
+    observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
