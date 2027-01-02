@@ -1147,3 +1147,10 @@ html[data-theme="light"] .detail-page .detail-section h2,html[data-theme="light"
     color: #f2f8ff !important;
   }
 }
+
+
+/* Prevent late-loading card imagery from shifting a restored reading position. */
+html,
+body {
+  overflow-anchor: none;
+}
