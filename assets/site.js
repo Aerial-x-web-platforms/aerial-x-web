@@ -210,6 +210,10 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
     ];
     const slug=value=>String(value||"topic").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"topic";
     const detailHref=(title,desc,section)=>{const script=$('script[src*="assets/site.js"]');const base=script?new URL("../detail.html",new URL(script.getAttribute("src"),document.baseURI)):new URL("detail.html",document.baseURI);base.searchParams.set("topic",slug(title));base.searchParams.set("title",title);base.searchParams.set("desc",desc||"Explore this AERIAL X topic and its published availability.");base.searchParams.set("section",section||"AERIAL X");base.searchParams.set("from",location.pathname+location.search+location.hash);base.searchParams.set("scroll",String(window.scrollY));return base.href;};
+    let centreItems=[];
+    const siteScript=$('script[src*="assets/site.js"]');
+    if(siteScript){const centreUrl=new URL("../data/centres.json",new URL(siteScript.getAttribute("src"),document.baseURI));fetch(centreUrl.href,{credentials:"same-origin",cache:"no-cache"}).then(r=>r.ok?r.json():null).then(data=>{centreItems=(data?.centres||[]).filter(x=>x&&x.public&&x.name).map(x=>({title:x.name,desc:x.promise||x.outcome||"Explore this specialist AERIAL X Centre.",section:"Centres"}));draw();}).catch(()=>{});}
+
     const draw=()=>{
       const q=input.value.trim().toLowerCase();const dynamic=[];
       document.querySelectorAll(".eco-card,.content-card,.promo,.compat-card,.trust-card,.feature-card,.what-card,.audience-card,.why-card").forEach(card=>{
@@ -220,6 +224,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
       const items=[
         ...pageItems.map(x=>({title:x[0],desc:x[2],section:"Pages",href:detailHref(x[0],x[2],"Pages")})),
         ...topicItems.map(x=>({title:x[0],desc:x[1],section:x[2],href:detailHref(x[0],x[1],x[2])})),
+        ...centreItems.map(x=>({...x,href:detailHref(x.title,x.desc,x.section)})),
         ...dynamic.map(x=>({...x}))
       ];
       const seen=new Set();const matches=items.filter(x=>{const k=x.title.toLowerCase();if(seen.has(k))return false;seen.add(k);return !q||(x.title+" "+x.desc+" "+x.section).toLowerCase().includes(q);}).slice(0,10);
