@@ -642,3 +642,15 @@ footer,.site-footer,.footer{min-height:0!important;padding-block:12px!important}
 .welcome-card:hover::before,.compat-card:hover::before{opacity:1}
 .welcome-card:active::before,.compat-card:active::before{opacity:1;animation:ax-card-ripple .55s ease-out}
 @media(prefers-reduced-motion:reduce){.welcome-card::before,.compat-card::before{transition:none!important;animation:none!important}}
+
+/* Three unique, rotating image layers on every selected content card. */
+.ax-card-background-host{position:relative!important;isolation:isolate;overflow:hidden;background-color:#07172b;transform-style:preserve-3d;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.ax-card-background-stack{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;border-radius:inherit;pointer-events:none}
+.ax-card-background-layer{position:absolute;inset:0;display:block;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transform:scale(1);transition:opacity .82s ease,transform 5s ease}
+.ax-card-background-layer.is-active{opacity:.56;transform:scale(1.045)}
+.ax-card-background-shade{position:absolute;inset:0;z-index:1;display:block;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,rgba(2,9,20,.82),rgba(3,11,24,.68) 56%,rgba(2,8,18,.48))}
+.ax-card-background-host>:not(.ax-card-background-stack):not(.ax-card-background-shade){position:relative;z-index:2}
+.ax-card-background-host>.ax-card-glow{position:absolute;inset:0;z-index:4}
+.ax-card-background-host>.ax-ripple{z-index:8}
+@media(hover:hover) and (pointer:fine){.ax-tilt-active:hover{transform:perspective(1000px) rotateX(var(--ax-tilt-x,0deg)) rotateY(var(--ax-tilt-y,0deg)) translateY(-3px);box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 20px rgba(72,207,255,.12)}}
+@media(prefers-reduced-motion:reduce){.ax-card-background-layer{transition:none!important;transform:none!important}.ax-card-background-layer.is-active{opacity:.56}.ax-card-background-host{transition:none!important;transform:none!important}}
