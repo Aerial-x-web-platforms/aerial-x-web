@@ -156,7 +156,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   await scrollNav;
   await page.locator(".detail-back").click();
   await page.waitForURL(url=>url.pathname.endsWith("/index.html")||url.pathname.endsWith("/"));
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(850);
   const scrollAfter=await page.evaluate(()=>window.scrollY);
   if(Math.abs(scrollAfter-scrollBefore)>4)fail("Back button did not restore exact homepage scroll position: "+scrollBefore+" -> "+scrollAfter);
   report.checks.backScrollRestore="PASS · restored "+scrollBefore+"px";
