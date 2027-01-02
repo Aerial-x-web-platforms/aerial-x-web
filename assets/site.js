@@ -485,3 +485,32 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
 (()=>{document.querySelectorAll(".mobile-release-bar,.signin-link").forEach(n=>n.remove());document.querySelectorAll(".footer-connect").forEach(n=>{if(!n.querySelector('a[href^="https://"]'))n.remove();});const footer=document.querySelector(".footer");const top=document.querySelector(".site-back-top");if(footer&&top&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>top.classList.toggle("is-footer-near",entries.some(e=>e.isIntersecting)),{threshold:.02});io.observe(footer);}window.addEventListener("pageshow",()=>{if(document.body.dataset.page==="detail")return;let pending=null;try{pending=sessionStorage.getItem("ax-return-scroll");}catch{}if(pending!==null){requestAnimationFrame(()=>{window.scrollTo(0,Number(pending)||0);try{sessionStorage.removeItem("ax-return-scroll");}catch{}});}});})();
 /* Load the card-detail router on every public page without changing the page's original scripts. */
 (()=>{const current=document.currentScript;const src=current?.src||new URL("assets/site.js",document.baseURI).href;const layer=document.createElement("script");layer.src=new URL("detail-pages.js",new URL(".",src)).href;layer.defer=true;document.head.append(layer);})();
+
+
+/* Final requested refinements: visible touch feedback, dismissible cookie notice,
+   and hide every back-to-top control while the footer is in view. */
+(()=> {
+ const init=()=>{
+  const cookie=document.getElementById("cookie-banner");
+  if(cookie&&!cookie.querySelector('[data-ax-cookie-close]')){
+   const close=document.createElement("button");close.type="button";close.className="cookie-dismiss";close.dataset.axCookieClose="1";close.setAttribute("aria-label","Close cookie banner");close.title="Close";close.textContent="×";
+   const actions=cookie.querySelector("div")||cookie;actions.append(close);
+   close.addEventListener("click",()=>{cookie.hidden=true;try{localStorage.setItem("aerialx-cookie-choice","dismissed");}catch{}});
+  }
+  document.querySelectorAll(".footer-connect,.footer-social,.social-links").forEach(section=>{
+   const real=[...section.querySelectorAll("a[href]")].some(a=>/^https?:\/\//i.test(a.href));
+   if(!real)section.remove();
+  });
+  document.querySelectorAll("footer *").forEach(node=>{
+   if(node.children.length===0&&/official social links will appear when supplied/i.test(node.textContent||""))node.remove();
+  });
+  const footer=document.querySelector("footer");
+  const top=document.querySelectorAll(".site-back-top,.back-to-top,#back-to-top");
+  if(footer&&top.length&&"IntersectionObserver"in window){
+   const observer=new IntersectionObserver(entries=>{const near=entries.some(e=>e.isIntersecting);top.forEach(el=>{el.classList.toggle("is-footer-near",near);el.setAttribute("aria-hidden",String(near));});},{threshold:.02});
+   observer.observe(footer);
+  }
+  document.querySelectorAll(".detail-feature-card,.detail-related-card,.detail-step,.detail-status-card").forEach(card=>card.classList.add("ax-touch-card"));
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
