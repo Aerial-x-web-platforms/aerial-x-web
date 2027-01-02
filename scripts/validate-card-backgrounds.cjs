@@ -110,6 +110,10 @@ for (const name of visualAuthNames) {
   assert.ok(assetByName.has(name), "authentication artwork missing from manifest: " + name);
   assigned.push({ page: "identity/index.html", file: name, kind: "auth" });
 }
+const imageCounts = new Map();
+for (const entry of assigned) imageCounts.set(entry.file, (imageCounts.get(entry.file) || 0) + 1);
+const duplicateImages = [...imageCounts.entries()].filter(([, count]) => count > 1);
+if (duplicateImages.length) console.error("Duplicate image assignments:", JSON.stringify(duplicateImages));
 assert.equal(new Set(assigned.map((entry) => entry.file)).size, assigned.length,
   "every card, the homepage hero and all four authentication modes must use globally unique images");
 
@@ -134,8 +138,8 @@ for (const token of [
 assert.ok(siteCss.includes(".ax-card-image-host.content-card::after") &&
   siteCss.includes("rgba(2,10,25,.46)") && siteCss.includes(".ax-card-image-host.content-step::after"),
   "later page overlays must not conceal the card artwork");
-assert.ok(siteJs.includes('document.createTextNode("Get Started ")') && siteJs.includes('arrow.textContent="→"'),
-  "every navigation CTA must render clean Get Started text followed by a standard arrow");
+assert.ok(siteJs.includes("normalizeGetStartedLabels") && siteJs.includes('cta.replaceChildren(document.createTextNode(signed?"Open AERIAL X":"Get Started"));'),
+  "the shared navigation CTA must show Get Started for logged-out visitors and Open AERIAL X only for a verified session");
 assert.ok(read("index.html").includes('href="android-compatibility.html"'),
   "Android Compatibility card must route to its dedicated guide, not the Release Centre");
 assert.ok(compatibilityGuide.includes("Android 10 or later (API level 29+)") &&
