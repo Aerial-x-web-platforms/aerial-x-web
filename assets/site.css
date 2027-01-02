@@ -911,3 +911,37 @@ html[dir="rtl"] .footer-links {
     background: linear-gradient(90deg, rgba(3,10,27,.32), rgba(3,10,27,.12)) !important;
   }
 }
+
+
+/* AERIAL X explainer section: image-backed cards with readable touch-first copy. */
+.what-is-section{width:min(var(--max),calc(100% - 36px));margin:26px auto 34px;padding:30px 0 8px}
+.what-is-section .section-heading{max-width:850px}
+.what-is-section .section-heading>p{font-size:.9rem;line-height:1.75}
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.what-card{min-height:210px;padding:20px;display:flex;align-items:flex-end}
+.what-card .card-copy,.audience-card,.why-card{position:relative;z-index:2}
+.what-card h3{font-size:1.35rem;margin:5px 0 8px;color:#fff;font-weight:900}
+.what-card p,.audience-card p,.why-card p{color:#fff;font-weight:750;line-height:1.65;text-shadow:0 2px 12px #000}
+.step-label{font-size:.68rem;letter-spacing:.15em;font-weight:900;color:#fff}
+.audience-block,.why-block{margin-top:30px}
+.audience-heading h3,.why-block>h3{font-size:1.35rem;margin:5px 0 14px;color:#fff}
+.audience-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.audience-card,.why-card{min-height:145px;padding:16px}
+.audience-card h4,.why-card h4{font-size:1rem;margin:0 0 8px;color:#fff;font-weight:900}
+.audience-card p,.why-card p{font-size:.78rem;margin:0}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.release-create-link{display:inline-flex;margin:12px 0 0 12px;color:#fff;font-weight:850;text-decoration:underline;text-underline-offset:4px}
+.mobile-release-bar{display:none}
+@media(max-width:760px){
+ .what-is-section{width:calc(100% - 24px);padding-top:20px}
+ .how-grid{grid-template-columns:1fr}
+ .what-card{min-height:175px}
+ .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .audience-card:last-child{grid-column:1/-1}
+ .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-release-bar{position:fixed;z-index:90;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 12px;border:1px solid #ffffff35;border-radius:18px;background:rgba(5,13,30,.94);backdrop-filter:blur(16px);box-shadow:0 10px 35px #0009}
+ .mobile-release-bar .button{min-height:40px;padding:8px 14px}
+ .mobile-release-bar>a:last-child{color:#fff;font-size:.76rem;font-weight:850}
+ body{padding-bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){.what-is-section *{scroll-behavior:auto!important;transition:none!important}}
