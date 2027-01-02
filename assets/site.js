@@ -41,8 +41,8 @@ function menu(){
    else if(a.getAttribute("aria-current")==="page")a.removeAttribute("aria-current");
  });
  if(!n.querySelector("[data-ax-menu-signin]")){
-   const sign=document.createElement("a");sign.href="identity/";sign.textContent="Sign In";sign.dataset.axMenuSignin="1";n.append(sign);
-   const create=document.createElement("a");create.href="identity/#register-details";create.textContent="Create Account";create.dataset.axMenuCreate="1";n.append(create);
+   const sign=document.createElement("a");sign.href="identity/";sign.textContent="Sign In";sign.dataset.axMenuSignin="1";sign.className="ax-menu-only-link";n.append(sign);
+   const create=document.createElement("a");create.href="identity/#register-details";create.textContent="Create Account";create.dataset.axMenuCreate="1";create.className="ax-menu-only-link";n.append(create);
  }
  const close=focus=>{n.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Open menu");if(focus)b.focus();};
  b.addEventListener("click",()=>{const open=!n.classList.contains("open");n.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close menu":"Open menu");});
