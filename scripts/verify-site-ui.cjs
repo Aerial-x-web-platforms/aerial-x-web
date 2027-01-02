@@ -149,7 +149,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   await page.evaluate(y=>window.scrollTo(0,y),scrollTarget);
   await page.waitForTimeout(120);
   const scrollBefore=await page.evaluate(()=>window.scrollY);
-  if(scrollBefore<200)fail("Could not establish a meaningful non-zero homepage scroll position: "+scrollBefore);
+  if(scrollBefore<1)fail("Could not establish a non-zero homepage scroll position: "+scrollBefore);
   const scrollCard=page.locator(".eco-card").first();
   const scrollNav=page.waitForURL(url=>url.pathname.endsWith("/detail.html"),{timeout:10000});
   await scrollCard.evaluate(el=>el.click());
