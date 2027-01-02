@@ -105,12 +105,9 @@ function buildDetail(){
  root.replaceChildren();
  const back=make("button","detail-back","← Back");
  back.type="button";back.addEventListener("click",()=>{
-  const ref=document.referrer;
-  let sameOrigin=false;try{sameOrigin=!!ref&&new URL(ref).origin===location.origin;}catch{}
-  if(sameOrigin&&history.length>1){history.back();return;}
   try{sessionStorage.setItem("ax-return-scroll",params.get("scroll")||"0");}catch{}
   let target=source;try{const u=new URL(source,location.origin);if(u.origin===location.origin)target=u.href;else target=new URL("index.html",location.href).href;}catch{target=new URL("index.html",location.href).href;}
-  location.href=target;
+  location.replace(target);
  });
  const crumbs=make("nav","detail-breadcrumb");crumbs.setAttribute("aria-label","Breadcrumb");
  const home=make("a","","Home");home.href="index.html";const sep1=make("span","","›"),sec=make("span","",section),sep2=make("span","","›"),last=make("span","",title);last.setAttribute("aria-current","page");crumbs.append(home,sep1,sec,sep2,last);
