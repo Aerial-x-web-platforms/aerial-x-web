@@ -84,7 +84,8 @@ assert.ok(identityImageCss.includes("Account-page image layers") &&
   identityImageCss.includes("ax-card-image-host::after"),
   "account page must position and layer its card images");
 
-const compatibilityCards = [...compatibilityGuide.matchAll(/class=["'][^"']*\\bcontent-card\\b[^"']*["'][^>]*data-ax-card-image=["']([^"']+)["']/g)];
+const compatibilityGuide = read("android-compatibility.html");
+const compatibilityCards = [...compatibilityGuide.matchAll(/class=["'][^"']*\bcontent-card\b[^"']*["'][^>]*data-ax-card-image=["']([^"']+)["']/g)];
 assert.equal(compatibilityCards.length, 3, "Android compatibility guide must have three topic-specific image cards");
 for (const match of compatibilityCards) {
   assert.ok(assetByName.has(match[1]), "Android compatibility card image must exist in the asset manifest: " + match[1]);
