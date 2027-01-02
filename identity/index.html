@@ -16,7 +16,7 @@
   <script src="https://aerial-x-web-platforms.github.io/aerial-x-web/config.js" defer></script>
   <script src="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/app.js" defer></script> <script src="https://aerial-x-web-platforms.github.io/aerial-x-web/identity/glass-view.js" defer></script>
   <script src="compact-account.js" defer></script>
-  <script src="../assets/card-backgrounds.js" defer></script>
+  <script src="../assets/card-backgrounds.js" data-ax-card-backgrounds defer></script>
 </head>
 <body>
   <a class="skip" href="#access">Skip to account access</a>
@@ -37,27 +37,40 @@
     </div>
 
     <section id="access" class="layout">
-      <article class="glass panel">
+      <article class="glass panel" data-ax-card-image="site-platform-tech-25-earth-horizon-deep-space.webp">
         <div class="panel-title"><span class="step">01</span><div><div class="eyebrow">EXISTING AERIAL X ACCOUNT</div><h2>Sign in</h2></div></div>
         <form id="login-form">
           <label>Email or account ID
             <input name="identifier" type="text" autocomplete="username" maxlength="254" required disabled>
           </label>
           <label>Password
-            <input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required disabled>
+            <span class="identity-password-control"><input name="password" type="password" autocomplete="current-password" minlength="8" maxlength="256" required disabled><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show sign-in password" aria-pressed="false">Show</button></span>
           </label>
           <button class="primary" id="login-submit" type="submit" disabled>Continue securely <span aria-hidden="true">→</span></button>
           <p class="small">Your password is sent only to the verified AERIAL X account authority over HTTPS. This public page does not store a second password database.</p>
         </form>
       </article>
 
-      <article class="glass panel" id="verify-panel" hidden>
+      <article class="glass panel" id="verify-panel" hidden data-ax-card-image="release-global-security-01-earth-at-night-from-space.webp">
         <div class="panel-title"><span class="step">02</span><div><div class="eyebrow">PROVE ACCOUNT OWNERSHIP</div><h2>Verify sign-in</h2></div></div>
         <form id="verify-form">
-          <label>Six-digit verification code
-            <input name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+          <label>Ten-digit verification code
+            <input type="hidden" name="code" id="verify-code">
+            <span class="otp-inputs" data-otp-group="verify-code" role="group" aria-label="Ten-digit verification code">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="one-time-code" required aria-label="Digit 1 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 2 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 3 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 4 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 5 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 6 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 7 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 8 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 9 of 10">
+              <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 10 of 10">
+            </span>
           </label>
           <button class="primary" type="submit">Verify and link account</button>
+          <button class="secondary" id="resend-code" type="button">Resend code</button>
         </form>
         <p class="small">The code is sent using the existing account verification channel. A matching email address by itself never grants access.</p>
       </article>
@@ -73,13 +86,50 @@
           <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40" required disabled></label>
           <label>Country<input name="country" autocomplete="country-name" maxlength="80" placeholder="Country" required disabled></label>
           <label>Country code<input name="country_code" maxlength="8" placeholder="+260" required disabled></label>
-          <label class="wide">Password<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required disabled></label>
+          <label class="wide">Password<span class="identity-password-control"><input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required disabled><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show registration password" aria-pressed="false">Show</button></span></label>
         </div>
         <label class="terms"><input type="checkbox" name="terms_accepted" required disabled><span>I accept the AERIAL X terms.</span></label>
         <button class="primary" type="submit" disabled>Create account and verify</button>
         <p class="small">Registration is sent to the existing desktop identity authority. No separate web password store is created.</p>
       </form>
     </details>
+
+    <article class="glass panel recovery-panel" id="recovery-panel" data-ax-card-image="release-global-security-02-futuristic-blue-city.webp">
+      <div class="panel-title"><span class="step">04</span><div><div class="eyebrow">ACCOUNT RECOVERY</div><h2>Recover your account</h2></div></div>
+      <form id="recovery-start-form">
+        <label>Registered email address or phone number
+          <input name="destination" type="text" autocomplete="username" maxlength="254" required>
+        </label>
+        <button class="primary" type="submit">Send recovery code</button>
+        <p class="small">If the account is eligible for recovery, AERIAL X will send a code to its registered verification channel.</p>
+      </form>
+      <form id="recovery-verify-form" hidden>
+        <input type="hidden" name="challenge_id" id="recovery-challenge">
+        <label>Ten-digit recovery code
+          <input type="hidden" name="code" id="recovery-code">
+          <span class="otp-inputs" data-otp-group="recovery-code" role="group" aria-label="Ten-digit recovery code">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="one-time-code" required aria-label="Digit 1 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 2 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 3 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 4 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 5 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 6 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 7 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 8 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 9 of 10">
+            <input type="text" data-otp-digit inputmode="numeric" pattern="[0-9]" maxlength="1" required aria-label="Digit 10 of 10">
+          </span>
+        </label>
+        <button class="primary" type="submit">Verify recovery code</button>
+        <button class="secondary" id="recovery-resend" type="button">Resend recovery code</button>
+      </form>
+      <form id="recovery-set-form" hidden>
+        <input type="hidden" name="challenge_id" id="recovery-set-challenge">
+        <label>New password<span class="identity-password-control"><input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show new password" aria-pressed="false">Show</button></span></label>
+        <label>Confirm new password<span class="identity-password-control"><input type="password" name="confirm_password" autocomplete="new-password" minlength="8" maxlength="128" required><button type="button" class="identity-password-toggle" data-password-toggle aria-label="Show password confirmation" aria-pressed="false">Show</button></span></label>
+        <button class="primary" type="submit">Set new password</button>
+      </form>
+    </article>
 
     <section class="glass panel account-panel" id="account-panel" hidden aria-live="polite">
       <div class="panel-title"><span class="step">03</span><div><div class="eyebrow">VERIFIED ACCOUNT BINDING</div><h2>Connected account</h2></div></div>
@@ -99,13 +149,13 @@
         <p>This area appears only after the canonical AERIAL X account session and immutable account binding have been verified. Preview information does not grant device, desktop, download or payment permissions.</p>
       </div>
       <div class="preview-grid">
-        <article class="preview-card"><span>01 · INTELLIGENCE</span><h3>AI Centres</h3><p>Explore the specialist Centre catalogue and the documented ways Centres can collaborate on a task.</p></article>
-        <article class="preview-card"><span>02 · WORK</span><h3>Workspaces</h3><p>See how research, projects and focused work can keep their own context and outputs organised.</p></article>
-        <article class="preview-card"><span>03 · CONNECTIVITY</span><h3>AERIAL X LINK</h3><p>Review owner-approved phone pairing, device boundaries and the protected release process.</p><a class="button release-center-cta" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/?install=link" target="_blank" rel="noopener noreferrer">Open Release Centre</a></article>
-        <article class="preview-card"><span>04 · ACCOUNT</span><h3>Identity & security</h3><p>Review the verified account binding, session status and account-scoped updates available to this session.</p></article>
+        <article class="preview-card" data-ax-card-image="release-global-security-03-red-crystal-x-orbit.webp"><span>01 · INTELLIGENCE</span><h3>AI Centres</h3><p>Explore the specialist Centre catalogue and the documented ways Centres can collaborate on a task.</p></article>
+        <article class="preview-card" data-ax-card-image="release-global-security-04-digital-network-globe.webp"><span>02 · WORK</span><h3>Workspaces</h3><p>See how research, projects and focused work can keep their own context and outputs organised.</p></article>
+        <article class="preview-card" data-ax-card-image="release-global-security-05-server-rack-corridor.webp"><span>03 · CONNECTIVITY</span><h3>AERIAL X LINK</h3><p>Review owner-approved phone pairing, device boundaries and the protected release process.</p><a class="button release-center-cta" href="https://aerial-x-web-platforms.github.io/aerial-x-link-download/?install=link" target="_blank" rel="noopener noreferrer">Open Release Centre</a></article>
+        <article class="preview-card" data-ax-card-image="release-global-security-06-holographic-ai-brain.webp"><span>04 · ACCOUNT</span><h3>Identity & security</h3><p>Review the verified account binding, session status and account-scoped updates available to this session.</p></article>
       </div>
       
-      <section class="desktop-download-card" aria-labelledby="desktop-download-heading">
+      <section class="desktop-download-card" aria-labelledby="desktop-download-heading" data-ax-card-image="release-global-security-07-red-blue-speed-light-trail.webp">
         <div class="desktop-download-copy">
           <p class="eyebrow">AFTER SIGN-IN · DESKTOP COMPANION</p>
           <h2 id="desktop-download-heading">Download AERIAL X V1 Desktop App</h2>

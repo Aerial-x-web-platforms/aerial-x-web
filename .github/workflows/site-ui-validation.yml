@@ -1,0 +1,66 @@
+name: AERIAL X responsive UI and card-detail verification
+
+on:
+  pull_request:
+    paths:
+      - "**.html"
+      - "assets/site.js"
+      - "assets/site.css"
+      - "assets/detail-pages.js"
+      - "assets/detail-pages.css"
+      - "scripts/verify-site-ui.cjs"
+      - ".github/workflows/site-ui-validation.yml"
+  push:
+    branches:
+      - "preview/what-is-aerialx-release-gate-20270102"
+    paths:
+      - "**.html"
+      - "assets/site.js"
+      - "assets/site.css"
+      - "assets/detail-pages.js"
+      - "assets/detail-pages.css"
+      - "scripts/verify-site-ui.cjs"
+      - ".github/workflows/site-ui-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  responsive-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/site.js
+          node --check assets/detail-pages.js
+          node --check assets/content-pages.js
+      - name: Start static preview server
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/aerialx-preview-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/index.html > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/aerialx-preview-server.log
+          exit 1
+      - name: Verify navigation, touch effects, every card route and mobile widths
+        run: node scripts/verify-site-ui.cjs
+      - name: Upload screenshots and full test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aerial-x-responsive-ui-report
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14

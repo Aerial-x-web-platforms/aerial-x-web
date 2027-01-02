@@ -119,3 +119,125 @@
 @media (prefers-reduced-motion: reduce) {
   .auth-switches button { transition: none; }
 }
+
+/* Canonical ten-digit verification and recovery fields. */
+.auth-pane .otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin: 9px 0 13px;
+}
+.auth-pane .otp-inputs input[data-otp-digit] {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 2px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.auth-pane .recovery-panel form[hidden] { display: none !important; }
+.auth-pane #recovery-panel form + form { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(103,203,255,.22); }
+.auth-pane #recovery-panel .small { margin-top: 9px; }
+@media (max-width: 390px) {
+  .auth-pane .otp-inputs { gap: 4px; }
+  .auth-pane .otp-inputs input[data-otp-digit] { min-height: 44px; padding: 4px 1px; }
+}
+
+/* Recovery form inputs use the same canonical ten-digit identity styling. */
+
+
+/* Accessible password reveal controls shared by sign-in, registration and recovery. */
+.identity-password-control{display:flex;align-items:stretch;gap:8px;width:100%;min-width:0}
+.identity-password-control input{flex:1 1 auto;min-width:0}
+.identity-password-toggle{flex:0 0 auto;min-width:56px;min-height:48px;padding:7px 12px;border:1px solid rgba(115,200,255,.42);border-radius:12px;background:rgba(7,22,43,.82);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.identity-password-toggle:focus-visible{outline:3px solid #ff9aaa;outline-offset:3px}
+@media(max-width:380px){.identity-password-control{gap:5px}.identity-password-toggle{min-width:50px;padding:5px 8px}}
+
+
+/* Account cards: dedicated image sets, translucent readability layer and tactile focus. */
+.auth-pane.ax-card-background-host{background:rgba(5,16,31,.48)!important}
+.auth-pane>.ax-card-background-stack{border-radius:inherit}
+.auth-pane>.ax-card-background-shade{background:linear-gradient(120deg,rgba(4,13,27,.82),rgba(5,17,34,.72) 60%,rgba(5,13,27,.62))}
+.auth-pane>.ax-card-background-stack~:not(.ax-card-background-shade){position:relative;z-index:2}
+.auth-pane>.panel,.auth-pane>details,.auth-pane .panel{position:relative;z-index:2}
+.auth-switches button.ax-card-background-host>.ax-card-background-shade{background:linear-gradient(120deg,rgba(4,14,29,.84),rgba(6,22,42,.72))}
+.auth-switches button.ax-card-background-host>:not(.ax-card-background-stack):not(.ax-card-background-shade){position:relative;z-index:2}
+.auth-pane .ax-card-background-layer.is-active{opacity:.44}
+.auth-pane.ax-tilt-active:hover{transform:perspective(1000px) rotateX(var(--ax-tilt-x,0deg)) rotateY(var(--ax-tilt-y,0deg)) translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.auth-pane.ax-tilt-active:hover{transform:none!important}}
+
+/* Account-access cards also receive the same ripple and pointer-glow treatment. */
+.auth-pane.ax-card-background-host{position:relative;isolation:isolate;overflow:hidden}
+.auth-pane>.ax-card-background-stack{position:absolute;inset:0;z-index:0;display:block;overflow:hidden;border-radius:inherit;pointer-events:none}
+.auth-pane>.ax-card-background-stack .ax-card-background-layer{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity .82s ease,transform 5s ease}
+.auth-pane>.ax-card-background-stack .ax-card-background-layer.is-active{opacity:.44;transform:scale(1.04)}
+.auth-pane>.ax-card-background-shade{position:absolute;inset:0;z-index:1;display:block;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(4,13,27,.82),rgba(5,17,34,.72) 60%,rgba(5,13,27,.62))}
+.auth-pane>.panel,.auth-pane>details,.auth-pane .panel{position:relative;z-index:2}
+.auth-pane>.ax-card-glow{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(250px circle at var(--ax-pointer-x,50%) var(--ax-pointer-y,50%),rgba(72,207,255,.18),rgba(244,126,175,.07) 42%,transparent 74%);transition:opacity .16s ease}
+.auth-pane.ax-pointer-active>.ax-card-glow{opacity:1}
+.auth-pane.ax-tilt-active:hover{transform:perspective(1000px) rotateX(var(--ax-tilt-x,0deg)) rotateY(var(--ax-tilt-y,0deg)) translateY(-2px)}
+.auth-switches button.ax-card-background-host{position:relative;isolation:isolate;overflow:hidden}
+.auth-switches button>.ax-card-background-stack{position:absolute;inset:0;z-index:0;pointer-events:none}
+.auth-switches button>.ax-card-background-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,rgba(4,14,29,.84),rgba(6,22,42,.72))}
+.auth-switches button>:not(.ax-card-background-stack):not(.ax-card-background-shade){position:relative;z-index:2}
+.auth-switches button>.ax-card-glow{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(180px circle at var(--ax-pointer-x,50%) var(--ax-pointer-y,50%),rgba(72,207,255,.2),transparent 72%);transition:opacity .16s ease}
+.auth-switches button.ax-pointer-active>.ax-card-glow{opacity:1}
+.auth-pane.ax-ripple-host,.auth-switches button.ax-ripple-host{position:relative!important;overflow:hidden!important;isolation:isolate}
+.auth-pane .ax-ripple,.auth-switches .ax-ripple{position:absolute;z-index:8;pointer-events:none;width:12px;height:12px;border-radius:50%;border:2px solid rgba(83,216,255,.88);box-shadow:0 0 14px rgba(83,216,255,.22),inset 0 0 10px rgba(244,126,175,.18);transform:translate(-50%,-50%) scale(.15);animation:ax-auth-ripple .68s ease-out forwards;mix-blend-mode:screen}
+@keyframes ax-auth-ripple{0%{opacity:.82;transform:translate(-50%,-50%) scale(.15)}72%{opacity:.42}100%{opacity:0;transform:translate(-50%,-50%) scale(15)}}
+@media(prefers-reduced-motion:reduce){.auth-pane>.ax-card-background-stack .ax-card-background-layer,.auth-pane>.ax-card-glow,.auth-switches button>.ax-card-glow{transition:none!important}.auth-pane.ax-tilt-active:hover{transform:none!important}.auth-pane .ax-ripple,.auth-switches .ax-ripple{display:none!important}}
+
+
+/* Account forms follow the selected RTL locale (Arabic and Urdu). */
+html[dir="rtl"] .auth-workspace,
+html[dir="rtl"] .auth-card,
+html[dir="rtl"] .auth-stage,
+html[dir="rtl"] .auth-pane,
+html[dir="rtl"] .auth-switches {
+  direction: rtl;
+}
+html[dir="rtl"] .auth-pane :where(label, p, h1, h2, h3, .field-hint) {
+  text-align: start;
+}
+html[dir="rtl"] .auth-pane :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  direction: rtl;
+  text-align: start;
+}
+
+
+/* Account-page image layers use the same card-photo treatment as the public site. */
+.ax-card-image-host {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ax-card-image-host > img.ax-card-image {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  opacity: .90;
+  filter: saturate(1.10) contrast(1.04);
+  pointer-events: none;
+}
+.ax-card-image-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(4,10,22,.44), rgba(4,12,25,.22) 58%, rgba(4,8,18,.08));
+}
+.ax-card-image-host > :not(.ax-card-image) {
+  position: relative;
+  z-index: 2;
+}
