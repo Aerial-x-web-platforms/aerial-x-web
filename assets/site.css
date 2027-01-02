@@ -806,3 +806,52 @@ html[dir="rtl"] .footer-links {
     transform: none !important;
   }
 }
+
+
+/* Card image visibility: one readable scrim, not multiple opaque overlays. */
+.ax-card-image-host {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #07172b;
+}
+.ax-card-image-host > img.ax-card-image {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: center;
+  opacity: .92 !important;
+  filter: saturate(1.12) contrast(1.04) brightness(.98) !important;
+  pointer-events: none;
+}
+.ax-card-image-host::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(2,9,21,.46), rgba(3,12,27,.24) 58%, rgba(2,8,20,.08)) !important;
+}
+.ax-card-image-host::after {
+  content: none !important;
+  display: none !important;
+}
+.ax-card-image-host > :not(.ax-card-image) {
+  position: relative;
+  z-index: 2;
+}
+.trust-strip > div.ax-card-image-host {
+  min-height: 62px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(3,13,31,.72);
+}
+.trust-strip > div.ax-card-image-host::before {
+  background: linear-gradient(110deg, rgba(2,9,21,.40), rgba(3,12,27,.18)) !important;
+}
