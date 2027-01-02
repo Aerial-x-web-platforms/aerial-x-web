@@ -17,7 +17,7 @@
 
 (() => {
 "use strict";
-if("scrollRestoration"in history)history.scrollRestoration="auto";
+if("scrollRestoration"in history)history.scrollRestoration="manual";
 const siteScriptUrl=document.currentScript?.src||new URL("assets/site.js",document.baseURI).href;
 const config=window.AERIAL_X_WEB_CONFIG||{},apiBase=typeof config.apiBase==="string"?config.apiBase.trim().replace(/\/+$/,""):"",releaseUrl=typeof config.releaseCentreUrl==="string"?config.releaseCentreUrl.trim():"";
 const imageRoot="assets/images/generated/images/",fallback="assets/images/generated/images/site-release-identity-01-digital-earth-red-x.webp",status=document.getElementById("api-status"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -482,7 +482,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
 
 
 /* Shared navigation refinements: remove unconfigured footer social placeholders and floating CTAs. */
-(()=>{document.querySelectorAll(".mobile-release-bar,.signin-link").forEach(n=>n.remove());document.querySelectorAll(".footer-connect").forEach(n=>{if(!n.querySelector('a[href^="https://"]'))n.remove();});const footer=document.querySelector(".footer");const top=document.querySelector(".site-back-top");if(footer&&top&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>top.classList.toggle("is-footer-near",entries.some(e=>e.isIntersecting)),{threshold:.02});io.observe(footer);}window.addEventListener("pageshow",()=>{if(document.body.dataset.page==="detail")return;let pending=null;try{pending=sessionStorage.getItem("ax-return-scroll");}catch{}if(pending!==null){requestAnimationFrame(()=>{window.scrollTo(0,Number(pending)||0);try{sessionStorage.removeItem("ax-return-scroll");}catch{}});}});})();
+(()=>{document.querySelectorAll(".mobile-release-bar,.signin-link").forEach(n=>n.remove());document.querySelectorAll(".footer-connect").forEach(n=>{if(!n.querySelector('a[href^="https://"]'))n.remove();});const footer=document.querySelector(".footer");const top=document.querySelector(".site-back-top");if(footer&&top&&"IntersectionObserver"in window){const io=new IntersectionObserver(entries=>top.classList.toggle("is-footer-near",entries.some(e=>e.isIntersecting)),{threshold:.02});io.observe(footer);}window.addEventListener("pageshow",()=>{if(document.body.dataset.page==="detail")return;let pending=null;try{pending=sessionStorage.getItem("ax-return-scroll");}catch{}if(pending!==null){const y=Math.max(0,Number(pending)||0);requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,y);window.setTimeout(()=>{if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);try{sessionStorage.removeItem("ax-return-scroll");}catch{}},80);}));}});})();
 /* Load the card-detail router on every public page without changing the page's original scripts. */
 (()=>{const current=document.currentScript;const src=current?.src||new URL("assets/site.js",document.baseURI).href;const layer=document.createElement("script");layer.src=new URL("detail-pages.js",new URL(".",src)).href;layer.defer=true;document.head.append(layer);})();
 
