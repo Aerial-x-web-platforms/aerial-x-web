@@ -27,7 +27,7 @@ const getSection=card=>{
  return heading?.textContent?.trim()||section?.querySelector(".eyebrow")?.textContent?.trim()||"AERIAL X";
 };
 const detailUrl=(data)=>{
- const url=new URL("detail.html",location.href);
+ const url=new URL("detail.html",new URL("../",script.src));
  url.searchParams.set("topic",slugify(data.title));
  url.searchParams.set("title",data.title);
  url.searchParams.set("desc",data.desc||"Explore this AERIAL X topic and its published status.");
