@@ -1,0 +1,41 @@
+name: AERIAL X card background validation
+
+on:
+  pull_request:
+    paths:
+      - "assets/card-backgrounds.js"
+      - "assets/site.css"
+      - "assets/images/generated/asset-manifest.json"
+      - "identity/**"
+      - "scripts/validate-card-backgrounds.cjs"
+      - ".github/workflows/card-background-validation.yml"
+  push:
+    branches:
+      - "feat/site-card-image-rotation-auth-20270102"
+    paths:
+      - "assets/card-backgrounds.js"
+      - "assets/site.css"
+      - "identity/**"
+      - "scripts/validate-card-backgrounds.cjs"
+      - ".github/workflows/card-background-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  card-backgrounds:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Parse shared browser scripts
+        run: |
+          node --check assets/card-backgrounds.js
+          node --check assets/site.js
+          node --check identity/compact-account.js
+      - name: Validate card image and interaction contracts
+        run: node scripts/validate-card-backgrounds.cjs
