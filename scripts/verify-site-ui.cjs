@@ -67,7 +67,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
     if(opened.label!=="Close menu"||opened.expanded!=="true"||opened.icon!=='"×"')fail("Open menu X state failed: "+JSON.stringify(opened));
     for(const name of ["Home","Platform","Solutions","Centres","Products","Resources","About","Sign In","Create Account"])if(!opened.links.includes(name))fail("Menu missing "+name);
     const menuShot=path.join(shots,"android-menu-open-390.png");
-    await mobile.locator(".topbar").screenshot({path:menuShot});
+    await mobile.screenshot({path:menuShot,fullPage:false});
     report.screenshots.push(path.relative(process.cwd(),menuShot));
     await mobile.locator("#main-content").click({position:{x:4,y:4}});
     if(await mobile.locator(".menu-toggle").getAttribute("aria-expanded")!=="false")fail("Menu did not close on outside tap");
@@ -116,7 +116,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
    const cardCount=await page.locator(cardSelector).count();
    for(let i=0;i<cardCount;i++){
     const card=page.locator(cardSelector).nth(i);
-    const title=await card.evaluate(el=>(el.querySelector("h1,h2,h3,h4,b")?.textContent||"AERIAL X topic").replace(/\s+/g," ").trim());
+    const title=await card.evaluate(el=>((el.querySelector("h1,h2,h3,h4")||el.querySelector("b"))?.textContent||"AERIAL X topic").replace(/\s+/g," ").trim());
     const action=card.locator("a").filter({hasText:/learn more|explore|discover more|read more|view details|view requirements|pairing guide|download rules|draft details|more information/i}).first();
     const navigate=page.waitForURL(url=>url.pathname.endsWith("/detail.html"),{timeout:10000});
     if(await action.count())await action.evaluate(el=>el.click());else await card.evaluate(el=>el.click());
