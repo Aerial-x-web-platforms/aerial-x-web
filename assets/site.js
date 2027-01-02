@@ -86,7 +86,7 @@ function normalizeGetStartedLabels(){
   if(signed){
     if(!document.querySelector(".ax-account-menu")){
       const wrap=document.createElement("div");wrap.className="ax-account-wrap";
-      const avatar=document.createElement("button");avatar.type="button";avatar.className="ax-account-avatar";avatar.textContent="●";avatar.setAttribute("aria-label","Open account menu");avatar.setAttribute("aria-haspopup","menu");avatar.setAttribute("aria-expanded","false");
+      const avatar=document.createElement("button");avatar.type="button";avatar.className="ax-account-avatar";avatar.textContent="AX";avatar.setAttribute("aria-label","Open account menu");avatar.setAttribute("aria-haspopup","menu");avatar.setAttribute("aria-expanded","false");
       const menu=document.createElement("div");menu.className="ax-account-menu";menu.hidden=true;
       [["Logout","identity/#logout"],["Settings","identity/#notification-preferences-form"],["Release Centre","release.html"]].forEach(([label,href])=>{const a=document.createElement("a");a.textContent=label;a.href=href;menu.append(a);});
       avatar.addEventListener("click",()=>{menu.hidden=!menu.hidden;avatar.setAttribute("aria-expanded",String(!menu.hidden));});
@@ -218,7 +218,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
         dynamic.push({title,desc,section:"Cards",href:detailHref(title,desc,"Cards")});
       });
       const items=[
-        ...pageItems.map(x=>({title:x[0],desc:x[2],section:"Pages",href:x[1]})),
+        ...pageItems.map(x=>({title:x[0],desc:x[2],section:"Pages",href:detailHref(x[0],x[2],"Pages")})),
         ...topicItems.map(x=>({title:x[0],desc:x[1],section:x[2],href:detailHref(x[0],x[1],x[2])})),
         ...dynamic.map(x=>({...x}))
       ];
