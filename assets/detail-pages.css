@@ -136,3 +136,6 @@ html,body{max-width:100%;overflow-x:clip;background-color:#030817}
 @media(max-width:900px){.detail-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-faq-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.detail-page{width:calc(100% - 20px);gap:14px;margin-top:8px}.detail-hero{min-height:330px;border-radius:18px}.detail-hero-copy{padding:23px 18px}.detail-hero h1{font-size:clamp(2.3rem,10vw,3.5rem)}.detail-section{padding:18px 15px;border-radius:16px}.detail-feature-grid,.detail-steps,.detail-faq-grid,.detail-related-grid{grid-template-columns:1fr}.detail-feature-card{min-height:165px}.detail-step{min-height:0}.detail-related-card{min-height:130px}.detail-cta{align-items:stretch;flex-direction:column}.detail-cta-actions{display:grid;grid-template-columns:1fr 1fr}.detail-cta-actions .button{padding:9px 10px;font-size:.76rem}}
 @media(prefers-reduced-motion:reduce){.detail-hero-layer,.detail-related-card{transition:none!important}.detail-related-card:hover{transform:none}}
+
+.ax-menu-only-link{display:none!important}
+@media(max-width:760px){.topbar>.nav .ax-menu-only-link{display:flex!important}}
