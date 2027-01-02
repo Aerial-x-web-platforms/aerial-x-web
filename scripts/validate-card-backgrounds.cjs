@@ -16,15 +16,17 @@ assert.ok(Array.isArray(manifest.assets) && manifest.assets.length >= 9,
   "the background manifest must contain enough real image assets");
 const available = new Set(manifest.assets.map((item) => path.basename(item.file)));
 
-const authMatch = visual.match(/const authImageSets = \{([\s\S]*?)\n  \};/);
-assert.ok(authMatch, "dedicated authentication image sets are required");
-const authSetsText = authMatch[1];
+const setStart = visual.indexOf("const authImageSets = {");
+const setEnd = visual.indexOf("\\n  };", setStart);
+assert.ok(setStart >= 0 && setEnd > setStart, "dedicated authentication image sets are required");
+const authSetsText = visual.slice(setStart, setEnd);
 const modes = ["login", "register", "forgot", "verify"];
 const authNames = [];
 for (const mode of modes) {
-  const match = authSetsText.match(new RegExp(mode + ": \\[([\\s\\S]*?)\\]"));
-  assert.ok(match, "missing image set for " + mode);
-  const names = [...match[1].matchAll(/"([^"]+\\.webp)"/g)].map((item) => item[1]);
+  const modeStart = authSetsText.indexOf(mode + ": [");
+  const modeEnd = authSetsText.indexOf("]", modeStart);
+  assert.ok(modeStart >= 0 && modeEnd > modeStart, "missing image set for " + mode);
+  const names = authSetsText.slice(modeStart, modeEnd).split('"').filter((value) => value.endsWith(".webp"));
   assert.equal(names.length, 3, mode + " must have exactly three images");
   assert.equal(new Set(names).size, 3, mode + " images must be distinct");
   for (const name of names) {
