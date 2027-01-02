@@ -91,6 +91,7 @@ assert.equal(trustOpenings.length, 4, "homepage must retain four distinct trust 
 for (const opening of trustOpenings) {
   const found = opening[0].match(attribute);
   assert.ok(found && assetByName.has(found[1]), "each homepage trust tile needs a unique manifest image");
+  assigned.push({ page: "index.html", file: found[1], kind: "trust" });
 }
 assert.ok(index.includes("assets/site.js"), "homepage must preserve its existing site behavior and navigation");
 assert.ok((index.match(/<a\b/gi) || []).length >= 20, "homepage navigation and working links must be preserved");
@@ -114,7 +115,7 @@ assert.ok(authCss.includes(".auth-pane") && compact.includes('makePane("login"')
 console.log(JSON.stringify({
   status: "PASS",
   htmlPages: htmlFiles.length,
-  staticCardImages: assigned.filter((entry) => ["article", "feature"].includes(entry.kind)).length,
+  staticCardImages: assigned.filter((entry) => ["article", "feature", "trust"].includes(entry.kind)).length,
   heroImages: 1,
   authenticationImages: 4,
   totalUniqueAssignments: assigned.length,
