@@ -138,7 +138,6 @@ assert.ok(siteJs.includes('document.createTextNode("Get Started ")') && siteJs.i
   "every navigation CTA must render clean Get Started text followed by a standard arrow");
 assert.ok(read("index.html").includes('href="android-compatibility.html"'),
   "Android Compatibility card must route to its dedicated guide, not the Release Centre");
-const compatibilityGuide = read("android-compatibility.html");
 assert.ok(compatibilityGuide.includes("Android 10 or later (API level 29+)") &&
   compatibilityGuide.includes("AERIAL X LINK") &&
   compatibilityGuide.includes('href="assets/site.css"') && compatibilityGuide.includes('src="assets/site.js"'),
