@@ -120,10 +120,10 @@
   .auth-switches button { transition: none; }
 }
 
-/* Canonical six-digit verification and recovery fields. */
+/* Canonical ten-digit verification and recovery fields. */
 .auth-pane .otp-inputs {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 7px;
   width: 100%;
   margin: 9px 0 13px;
@@ -146,7 +146,7 @@
   .auth-pane .otp-inputs input[data-otp-digit] { min-height: 44px; padding: 4px 1px; }
 }
 
-/* Recovery form inputs use the same canonical six-digit identity styling. */
+/* Recovery form inputs use the same canonical ten-digit identity styling. */
 
 
 /* Accessible password reveal controls shared by sign-in, registration and recovery. */

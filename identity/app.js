@@ -44,19 +44,20 @@
     document.querySelectorAll(".otp-inputs[data-otp-group]").forEach(group => {
       const hidden = document.getElementById(group.dataset.otpGroup);
       const slots = Array.from(group.querySelectorAll("[data-otp-digit]"));
-      if (!hidden || slots.length !== 6) return;
+      if (!hidden || slots.length !== 10) return;
+      const digitCount = slots.length;
       const sync = () => {
         const values = slots.map(slot => slot.value);
         hidden.value = values.join("");
         const filled = values.filter(value => value.length === 1).length;
-        group.classList.toggle("is-complete", filled === 6);
-        group.setAttribute("aria-valuetext", filled + " of 6 digits entered");
+        group.classList.toggle("is-complete", filled === digitCount);
+        group.setAttribute("aria-valuetext", filled + " of " + digitCount + " digits entered");
       };
       const fillFrom = (start, raw) => {
-        const digits = String(raw || "").replace(/[^0-9]/g, "").slice(0, 6 - start);
-        for (let i = start; i < 6; i += 1) slots[i].value = digits[i - start] || "";
+        const digits = String(raw || "").replace(/[^0-9]/g, "").slice(0, digitCount - start);
+        for (let i = start; i < digitCount; i += 1) slots[i].value = digits[i - start] || "";
         sync();
-        slots[Math.min(start + Math.max(digits.length, 1), 5)].focus();
+        slots[Math.min(start + Math.max(digits.length, 1), digitCount - 1)].focus();
       };
       group.addEventListener("input", event => {
         const slot = event.target.closest("[data-otp-digit]");
@@ -376,7 +377,7 @@
     setNotice("Verifying account ownership…");
     try{
       const data=Object.fromEntries(new FormData(verifyForm).entries());
-      if(!/^[0-9]{6}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
+      if(!/^[0-9]{10}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
       const result=await api("/v1/web/verify",{method:"POST",body:{challenge_id:challengeId,code:data.code,purpose:challengePurpose}});
       await completeSession(result);
       verifyForm.reset();
@@ -438,7 +439,7 @@
     setNotice("Verifying the recovery code…");
     try{
       const data=Object.fromEntries(new FormData(recoveryVerifyForm).entries());
-      if(!/^[0-9]{6}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
+      if(!/^[0-9]{10}$/.test(data.code||""))throw new Error("OTP_FORMAT_INVALID");
       const result=await api("/v1/web/password-recovery/verify",{method:"POST",body:{challenge_id:recoveryChallengeId,code:data.code}});
       const recoveryVerified =
         result.success === true &&
