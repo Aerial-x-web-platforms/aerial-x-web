@@ -189,3 +189,20 @@
 .auth-pane .ax-ripple,.auth-switches .ax-ripple{position:absolute;z-index:8;pointer-events:none;width:12px;height:12px;border-radius:50%;border:2px solid rgba(83,216,255,.88);box-shadow:0 0 14px rgba(83,216,255,.22),inset 0 0 10px rgba(244,126,175,.18);transform:translate(-50%,-50%) scale(.15);animation:ax-auth-ripple .68s ease-out forwards;mix-blend-mode:screen}
 @keyframes ax-auth-ripple{0%{opacity:.82;transform:translate(-50%,-50%) scale(.15)}72%{opacity:.42}100%{opacity:0;transform:translate(-50%,-50%) scale(15)}}
 @media(prefers-reduced-motion:reduce){.auth-pane>.ax-card-background-stack .ax-card-background-layer,.auth-pane>.ax-card-glow,.auth-switches button>.ax-card-glow{transition:none!important}.auth-pane.ax-tilt-active:hover{transform:none!important}.auth-pane .ax-ripple,.auth-switches .ax-ripple{display:none!important}}
+
+
+/* Account forms follow the selected RTL locale (Arabic and Urdu). */
+html[dir="rtl"] .auth-workspace,
+html[dir="rtl"] .auth-card,
+html[dir="rtl"] .auth-stage,
+html[dir="rtl"] .auth-pane,
+html[dir="rtl"] .auth-switches {
+  direction: rtl;
+}
+html[dir="rtl"] .auth-pane :where(label, p, h1, h2, h3, .field-hint) {
+  text-align: start;
+}
+html[dir="rtl"] .auth-pane :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  direction: rtl;
+  text-align: start;
+}

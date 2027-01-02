@@ -21,23 +21,54 @@ function preferences(){
  const t=document.createElement("button");t.type="button";t.className="theme-toggle";t.setAttribute("aria-label","Toggle light and dark mode");t.textContent=theme==="dark"?"🌙":"☀️";
  t.addEventListener("click",()=>{theme=theme==="dark"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("aerialx-theme",theme);t.textContent=theme==="dark"?"🌙":"☀️";});host.insertBefore(t,host.firstChild);
  const lang=document.createElement("select");lang.className="language-select";lang.setAttribute("aria-label","Select language");lang.title="20 languages are selectable; untranslated content falls back to English until reviewed.";
- let activeRegistry={defaultLanguage:"en",supportedLanguages:[{code:"en",name:"English",label:"EN",direction:"ltr",status:"supported"},{code:"fr",name:"French",label:"FR",direction:"ltr",status:"supported"},{code:"es",name:"Spanish",label:"ES",direction:"ltr",status:"supported"},{code:"pt-PT",name:"Portuguese",label:"PT",direction:"ltr",status:"supported"},{code:"pt-BR",name:"Brazilian Portuguese",label:"PT-BR",direction:"ltr",status:"supported"},{code:"de",name:"German",label:"DE",direction:"ltr",status:"supported"},{code:"it",name:"Italian",label:"IT",direction:"ltr",status:"supported"},{code:"ar",name:"Arabic",label:"AR",direction:"rtl",status:"supported"},{code:"zh-CN",name:"Chinese (Simplified)",label:"ZH-CN",direction:"ltr",status:"supported"},{code:"zh-TW",name:"Chinese (Traditional)",label:"ZH-TW",direction:"ltr",status:"supported"},{code:"ja",name:"Japanese",label:"JA",direction:"ltr",status:"supported"},{code:"ko",name:"Korean",label:"KO",direction:"ltr",status:"supported"},{code:"hi",name:"Hindi",label:"HI",direction:"ltr",status:"supported"},{code:"bn",name:"Bengali",label:"BN",direction:"ltr",status:"supported"},{code:"ru",name:"Russian",label:"RU",direction:"ltr",status:"supported"},{code:"tr",name:"Turkish",label:"TR",direction:"ltr",status:"supported"},{code:"id",name:"Indonesian",label:"ID",direction:"ltr",status:"supported"},{code:"vi",name:"Vietnamese",label:"VI",direction:"ltr",status:"supported"},{code:"th",name:"Thai",label:"TH",direction:"ltr",status:"supported"},{code:"sw",name:"Swahili",label:"SW",direction:"ltr",status:"supported"}]};
+ const fallbackLanguages=[{"code":"en","name":"English","label":"EN","direction":"ltr","status":"supported","translationStatus":"source"},{"code":"fr","name":"French","label":"FR","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"es","name":"Spanish","label":"ES","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"pt-PT","name":"Portuguese (Portugal)","label":"PT","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"pt-BR","name":"Brazilian Portuguese","label":"PT-BR","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"de","name":"German","label":"DE","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"it","name":"Italian","label":"IT","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ar","name":"Arabic","label":"AR","direction":"rtl","status":"supported","translationStatus":"not_started"},{"code":"zh-CN","name":"Chinese (Simplified)","label":"ZH-CN","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"zh-TW","name":"Chinese (Traditional)","label":"ZH-TW","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ja","name":"Japanese","label":"JA","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ko","name":"Korean","label":"KO","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"hi","name":"Hindi","label":"HI","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"bn","name":"Bengali","label":"BN","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"ur","name":"Urdu","label":"UR","direction":"rtl","status":"supported","translationStatus":"not_started"},{"code":"ru","name":"Russian","label":"RU","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"tr","name":"Turkish","label":"TR","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"sw","name":"Swahili","label":"SW","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"am","name":"Amharic","label":"AM","direction":"ltr","status":"supported","translationStatus":"not_started"},{"code":"zu","name":"Zulu","label":"ZU","direction":"ltr","status":"supported","translationStatus":"not_started"}];
+ let activeRegistry={defaultLanguage:"en",fallbackLanguage:"en",supportedLanguages:fallbackLanguages};
+ const applyLocaleMetadata=selected=>{
+   const percent=Math.max(0,Math.min(100,Number(selected.completeness?.percent)||0));
+   lang.dataset.translationStatus=selected.translationStatus||"not_started";
+   lang.dataset.translationPercent=String(percent);
+   lang.title=selected.code==="en"
+     ?"English is the source language."
+     :selected.name+" translation is "+percent+"% complete. Untranslated text falls back to English until reviewed.";
+ };
  const applyRegistry=registry=>{
-   const supported=Array.isArray(registry.supportedLanguages)?registry.supportedLanguages.filter(x=>x&&x.status==="supported"&&typeof x.code==="string"):[];
+   const supported=Array.isArray(registry.supportedLanguages)
+     ?registry.supportedLanguages.filter(x=>x&&x.status==="supported"&&typeof x.code==="string")
+     :[];
    const valid=supported.length?supported:activeRegistry.supportedLanguages;
    activeRegistry={...registry,supportedLanguages:valid};
    const saved=localStorage.getItem("aerialx-language");
    const selected=valid.find(x=>x.code===saved)||valid.find(x=>x.code===registry.defaultLanguage)||valid[0];
    lang.replaceChildren();
-   valid.forEach(item=>{const option=document.createElement("option");option.value=item.code;option.textContent=item.label||item.code.toUpperCase();option.setAttribute("lang",item.code);lang.append(option);});
-   lang.value=selected.code;document.documentElement.lang=selected.code;document.documentElement.dir=selected.direction==="rtl"?"rtl":"ltr";
+   valid.forEach(item=>{
+     const option=document.createElement("option");
+     option.value=item.code;
+     option.textContent=item.label||item.code.toUpperCase();
+     option.setAttribute("lang",item.code);
+     lang.append(option);
+   });
+   lang.value=selected.code;
+   document.documentElement.lang=selected.code;
+   document.documentElement.dir=selected.direction==="rtl"?"rtl":"ltr";
    localStorage.setItem("aerialx-language",selected.code);
-   lang.dataset.translationStatus=selected.translationStatus||"partial";
+   applyLocaleMetadata(selected);
    window.AERIALX_I18N?.setLanguage(selected.code);
  };
  applyRegistry(activeRegistry);
- fetch("assets/translations/registry.json",{cache:"force-cache",credentials:"same-origin"}).then(r=>{if(!r.ok)throw new Error("Registry unavailable");return r.json();}).then(applyRegistry).catch(()=>{});
- lang.addEventListener("change",()=>{const selected=activeRegistry.supportedLanguages.find(x=>x.code===lang.value);if(!selected){lang.value=localStorage.getItem("aerialx-language")||"en";return;}document.documentElement.lang=selected.code;document.documentElement.dir=selected.direction==="rtl"?"rtl":"ltr";localStorage.setItem("aerialx-language",selected.code);window.AERIALX_I18N?.setLanguage(selected.code);window.dispatchEvent(new CustomEvent("aerialx:languagechange",{detail:{code:selected.code}}));});
+ fetch("assets/translations/registry.json",{cache:"no-cache",credentials:"same-origin"})
+   .then(r=>{if(!r.ok)throw new Error("Registry unavailable");return r.json();})
+   .then(applyRegistry)
+   .catch(()=>{});
+ lang.addEventListener("change",()=>{
+   const selected=activeRegistry.supportedLanguages.find(x=>x.code===lang.value);
+   if(!selected){lang.value=localStorage.getItem("aerialx-language")||"en";return;}
+   document.documentElement.lang=selected.code;
+   document.documentElement.dir=selected.direction==="rtl"?"rtl":"ltr";
+   localStorage.setItem("aerialx-language",selected.code);
+   applyLocaleMetadata(selected);
+   window.AERIALX_I18N?.setLanguage(selected.code);
+   window.dispatchEvent(new CustomEvent("aerialx:languagechange",{detail:{code:selected.code}}));
+ });
  host.insertBefore(lang,t.nextSibling);
 }
 function loadI18nRuntime(){const runtimeUrl=new URL("../assets/i18n-runtime.js",siteScriptUrl).href;const attachRuntime=()=>{const runtime=document.createElement("script");runtime.src=runtimeUrl;runtime.onload=()=>window.AERIALX_I18N?.setLanguage(localStorage.getItem("aerialx-language")||"en");document.head.append(runtime);};if(window.i18next){attachRuntime();return;}const library=document.createElement("script");library.src="https://cdn.jsdelivr.net/npm/i18next@27.2.17/dist/umd/i18next.min.js";library.onload=attachRuntime;library.onerror=()=>{document.documentElement.dataset.i18nFallback="english";};document.head.append(library);}
