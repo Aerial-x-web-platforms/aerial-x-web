@@ -5,6 +5,7 @@ on:
     paths:
       - "**.html"
       - "assets/card-backgrounds.js"
+      - "assets/site.js"
       - "assets/site.css"
       - "assets/images/generated/asset-manifest.json"
       - "identity/**"
@@ -16,6 +17,7 @@ on:
     paths:
       - "**.html"
       - "assets/card-backgrounds.js"
+      - "assets/site.js"
       - "assets/site.css"
       - "identity/**"
       - "scripts/validate-card-backgrounds.cjs"
