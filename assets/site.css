@@ -1117,3 +1117,22 @@ html[data-theme="light"] .detail-page .detail-section h2,html[data-theme="light"
  .cookie-banner.cookie-inline>div{display:flex;flex-wrap:wrap}
  .cookie-banner.cookie-inline .cookie-dismiss{flex:0 0 40px}
 }
+
+
+/* Keep the mobile navigation readable in both saved themes. */
+@media (max-width: 760px) {
+  .topbar > .nav {
+    background: rgba(3, 13, 32, .985) !important;
+    border-color: rgba(112, 204, 255, .58) !important;
+  }
+  .topbar > .nav a,
+  .topbar > .nav a:visited {
+    color: #f2f8ff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .72) !important;
+  }
+  .topbar > .nav a:hover,
+  .topbar > .nav a:focus-visible {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, .10) !important;
+  }
+}
