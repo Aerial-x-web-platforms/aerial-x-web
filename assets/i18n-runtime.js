@@ -13,7 +13,7 @@
 
   const ROOT = new URL("translations/", new URL("assets/", document.baseURI)).href;
   const DEFAULT_LANGUAGE = "en";
-  const RTL_LANGUAGES = new Set(["ar"]);
+  const RTL_LANGUAGES = new Set(["ar", "ur"]);
   const SUPPORTED = new Set([
     "en", "fr", "es", "pt-PT", "pt-BR", "de", "it", "ar", "zh-CN",
     "zh-TW", "ja", "ko", "hi", "bn", "ur", "ru", "tr", "sw", "am", "zu"
