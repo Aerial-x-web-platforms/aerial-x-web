@@ -75,10 +75,6 @@ if("MutationObserver"in window){
  const observer=new MutationObserver(()=>enhanceCards());
  observer.observe(document.body,{childList:true,subtree:true});
 }
-const pending=(()=>{try{return sessionStorage.getItem("ax-return-scroll");}catch{return null;}})();
-if(pending!==null&&!document.body.dataset.page?.includes("detail")){
- requestAnimationFrame(()=>{window.scrollTo(0,Number(pending)||0);try{sessionStorage.removeItem("ax-return-scroll");}catch{}});
-}
 function make(tag,className,text){
  const node=document.createElement(tag);
  if(className)node.className=className;
