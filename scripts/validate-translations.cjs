@@ -84,6 +84,12 @@ assert.equal(urdu.direction, "rtl");
 const runtime = fs.readFileSync(path.join(root, "assets/i18n-runtime.js"), "utf8");
 assert.match(runtime, /fallbackLng:\s*DEFAULT_LANGUAGE/,
   "Runtime must explicitly fall back to English");
+assert.match(runtime, /RTL_LANGUAGES = new Set\(\["ar", "ur"\]\)/,
+  "Runtime must treat Arabic and Urdu as right-to-left");
+const siteCss = fs.readFileSync(path.join(root, "assets/site.css"), "utf8");
+const accountCss = fs.readFileSync(path.join(root, "identity/compact-account.css"), "utf8");
+assert.match(siteCss, /html\[dir="rtl"\]/, "Shared website CSS must provide an RTL baseline");
+assert.match(accountCss, /html\[dir="rtl"\]/, "Account form CSS must provide an RTL baseline");
 assert.match(runtime, /returnEmptyString:\s*false/,
   "Empty translated values must fall back instead of erasing source text");
 assert.match(runtime, /node\.textContent\s*=\s*i18next\.t/,
