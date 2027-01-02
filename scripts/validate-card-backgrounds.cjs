@@ -84,6 +84,11 @@ assert.ok(identityImageCss.includes("Account-page image layers") &&
   identityImageCss.includes("ax-card-image-host::after"),
   "account page must position and layer its card images");
 
+const compatibilityCards = [...compatibilityGuide.matchAll(/class=["'][^"']*\\bcontent-card\\b[^"']*["'][^>]*data-ax-card-image=["']([^"']+)["']/g)];
+assert.equal(compatibilityCards.length, 3, "Android compatibility guide must have three topic-specific image cards");
+for (const match of compatibilityCards) {
+  assert.ok(assetByName.has(match[1]), "Android compatibility card image must exist in the asset manifest: " + match[1]);
+}
 const index = read("index.html");
 const heroMatch = index.match(/<img\b[^>]*class=["']hero-panel-image["'][^>]*>/i);
 assert.ok(heroMatch, "homepage hero must contain a dedicated right-panel image");
@@ -135,7 +140,7 @@ assert.ok(read("index.html").includes('href="android-compatibility.html"'),
 const compatibilityGuide = read("android-compatibility.html");
 assert.ok(compatibilityGuide.includes("Android 10 or later (API level 29+)") &&
   compatibilityGuide.includes("AERIAL X LINK") &&
-  compatibilityGuide.includes("assets/card-backgrounds.js") === false,
+  compatibilityGuide.includes('href="assets/site.css"') && compatibilityGuide.includes('src="assets/site.js"'),
   "dedicated Android compatibility guide must explain the supported OS baseline and use the shared site loader");
 assert.ok(siteCss.includes("Final card-photo treatment: remove stacked black surfaces") &&
   siteCss.includes("ax-card-image-host.eco-card::after") &&
