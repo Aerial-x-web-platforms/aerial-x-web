@@ -1,3 +1,20 @@
+/* Bootstrap card imagery before optional page enhancements. */
+(() => {
+  const loadCardImageLayer = () => {
+    if (document.querySelector('script[data-ax-card-backgrounds]')) return;
+    const loader = document.createElement("script");
+    loader.src = new URL("card-backgrounds.js", new URL("assets/", document.baseURI)).href;
+    loader.dataset.axCardBackgrounds = "1";
+    loader.async = false;
+    document.head.appendChild(loader);
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadCardImageLayer, { once: true });
+  } else {
+    loadCardImageLayer();
+  }
+})();
+
 (() => {
 "use strict";
 if(!location.hash){if("scrollRestoration"in history)history.scrollRestoration="manual";window.scrollTo(0,0);}
@@ -390,11 +407,4 @@ revealReleaseLinks();inspectApi();menu();preferences();loadI18nRuntime();cookies
   });
 })();
 
-/* Load the shared three-image card backgrounds after page-specific setup. */
-document.addEventListener("DOMContentLoaded", () => {
-  if (document.querySelector('script[data-ax-card-backgrounds]')) return;
-  const script = document.createElement("script");
-  script.src = new URL("card-backgrounds.js", new URL("assets/", window.location.href)).href;
-  script.dataset.axCardBackgrounds = "1";
-  document.head.appendChild(script);
-}, { once: true });
+
