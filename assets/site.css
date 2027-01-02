@@ -874,3 +874,40 @@ html[dir="rtl"] .footer-links {
 .ax-card-image-host.compat-card::after {
   background: linear-gradient(100deg, rgba(2,10,25,.46), rgba(2,10,25,.24) 54%, rgba(2,10,25,.08)) !important;
 }
+
+
+/* Final card-photo treatment: remove stacked black surfaces above each image. */
+.ax-card-image-host::before {
+  content: none !important;
+  display: none !important;
+}
+.ax-card-image-host.eco-card::after,
+.ax-card-image-host.promo::after,
+.ax-card-image-host.content-card::after,
+.ax-card-image-host.content-step::after,
+.ax-card-image-host.compat-card::after,
+.ax-card-image-host.glass-panel::after,
+.ax-card-image-host.content-panel::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 1 !important;
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(2,9,21,.30), rgba(3,12,27,.16) 58%, rgba(2,8,20,.06)) !important;
+}
+.ax-card-image-host > img.ax-card-image {
+  opacity: .96 !important;
+  filter: saturate(1.16) contrast(1.06) brightness(1.02) !important;
+}
+.hero.welcome-card::after {
+  background: linear-gradient(90deg, rgba(3,10,27,.34) 0%, rgba(3,10,27,.16) 48%, rgba(3,10,27,.04) 100%) !important;
+}
+.compat-card::after {
+  background: linear-gradient(100deg, rgba(2,10,25,.30), rgba(2,10,25,.16) 54%, rgba(2,10,25,.05)) !important;
+}
+@media (max-width: 760px) {
+  .welcome-card::after {
+    background: linear-gradient(90deg, rgba(3,10,27,.32), rgba(3,10,27,.12)) !important;
+  }
+}
