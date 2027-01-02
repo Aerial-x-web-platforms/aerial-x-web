@@ -855,3 +855,22 @@ html[dir="rtl"] .footer-links {
 .trust-strip > div.ax-card-image-host::before {
   background: linear-gradient(110deg, rgba(2,9,21,.40), rgba(3,12,27,.18)) !important;
 }
+
+
+/* Keep card artwork visible beneath the card copy on every public page. */
+.ax-card-image-host.content-card::after,
+.ax-card-image-host.content-step::after,
+.ax-card-image-host.compat-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(112deg, rgba(2,9,21,.46), rgba(3,12,27,.25) 58%, rgba(2,8,20,.10)) !important;
+}
+.ax-card-image-host.content-step::after {
+  background: linear-gradient(180deg, rgba(2,9,21,.18), rgba(3,12,27,.48)) !important;
+}
+.ax-card-image-host.compat-card::after {
+  background: linear-gradient(100deg, rgba(2,10,25,.46), rgba(2,10,25,.24) 54%, rgba(2,10,25,.08)) !important;
+}

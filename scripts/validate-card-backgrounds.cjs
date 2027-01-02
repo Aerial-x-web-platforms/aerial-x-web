@@ -125,6 +125,12 @@ for (const token of [
   'image.fetchPriority = "low"',
   'authImageByMode'
 ]) assert.ok(imageLayer.includes(token), "optimized card-image loading contract missing " + token);
+assert.ok(siteCss.includes(".ax-card-image-host.content-card::after") &&
+  siteCss.includes("rgba(2,10,25,.46)") && siteCss.includes(".ax-card-image-host.content-step::after"),
+  "later page overlays must not conceal the card artwork");
+assert.ok(siteJs.includes("normalizeGetStartedLabels") && siteJs.includes("cta.replaceChildren("),
+  "shared navigation script must sanitize visible Get Started CTA labels");
+
 assert.ok(siteCss.includes(".ax-card-image-host > img.ax-card-image") &&
   siteCss.includes("object-fit: cover") &&
   siteCss.includes(".hero.welcome-card .hero-panel-image"),
