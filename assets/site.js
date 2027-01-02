@@ -241,7 +241,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
   const cookie=$("#cookie-banner");
   if(cookie&&!$(".cookie-dismiss",cookie)){
     const actions=$("div",cookie);
-    const dismiss=document.createElement("button");dismiss.type="button";dismiss.className="cookie-dismiss";dismiss.textContent="Close";dismiss.setAttribute("aria-label","Close cookie preferences");
+    const dismiss=document.createElement("button");dismiss.type="button";dismiss.className="cookie-dismiss";dismiss.dataset.cookie="close";dismiss.textContent="Close";dismiss.setAttribute("aria-label","Close cookie preferences");
     dismiss.addEventListener("click",()=>{cookie.hidden=true;});
     cookie.append(dismiss);
     const settings=$('a[href="cookies.html"]',cookie);
@@ -491,12 +491,6 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
    and hide every back-to-top control while the footer is in view. */
 (()=> {
  const init=()=>{
-  const cookie=document.getElementById("cookie-banner");
-  if(cookie&&!cookie.querySelector('[data-ax-cookie-close]')){
-   const close=document.createElement("button");close.type="button";close.className="cookie-dismiss";close.dataset.axCookieClose="1";close.setAttribute("aria-label","Close cookie banner");close.title="Close";close.textContent="Close";
-   const actions=cookie.querySelector("div")||cookie;actions.append(close);
-   close.addEventListener("click",()=>{cookie.hidden=true;try{localStorage.setItem("aerialx-cookie-choice","dismissed");}catch{}});
-  }
   document.querySelectorAll(".footer-connect,.footer-social,.social-links").forEach(section=>{
    const real=[...section.querySelectorAll("a[href]")].some(a=>/^https?:\/\//i.test(a.href));
    if(!real)section.remove();
