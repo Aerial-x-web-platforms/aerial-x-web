@@ -17,7 +17,7 @@ assert.ok(Array.isArray(manifest.assets) && manifest.assets.length >= 9,
 const available = new Set(manifest.assets.map((item) => path.basename(item.file)));
 
 const setStart = visual.indexOf("const authImageSets = {");
-const setEnd = visual.indexOf("\\n  };", setStart);
+const setEnd = visual.indexOf("  };", setStart);
 assert.ok(setStart >= 0 && setEnd > setStart, "dedicated authentication image sets are required");
 const authSetsText = visual.slice(setStart, setEnd);
 const modes = ["login", "register", "forgot", "verify"];
