@@ -11,6 +11,8 @@ const imageLayer = read("assets/card-backgrounds.js");
 const siteCss = read("assets/site.css");
 const authCss = read("identity/compact-account.css");
 const compact = read("identity/compact-account.js");
+const siteJs = read("assets/site.js");
+const identityImageCss = read("identity/compact-account.css");
 
 assert.ok(Array.isArray(manifest.assets) && manifest.assets.length >= 100,
   "the site needs a substantial set of original generated WebP assets");
@@ -59,8 +61,28 @@ for (const page of htmlFiles) {
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&(?:amp|gt|lt|quot|#39|nbsp);/gi, " ");
-  assert.ok(!/(?:^|\s)a>/i.test(textOnly), page + " contains stray visible a> text");
+  assert.ok(!/(?:^|\s)a\s*\.?\s*>/i.test(textOnly),
+    page + " contains stray visible a> or a.> text");
+  const ctaLabels = [...html.matchAll(/<a\b[^>]*class=["'][^"']*\bnav-cta\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi)];
+  for (const cta of ctaLabels) {
+    assert.ok(!/a\s*\.?\s*>/i.test(cta[1].replace(/<[^>]*>/g, " ")),
+      page + " contains stray text inside its Get Started CTA");
+  }
 }
+
+
+assert.ok(siteJs.indexOf("card-backgrounds.js") >= 0 &&
+  siteJs.indexOf("card-backgrounds.js") < siteJs.indexOf("const siteScriptUrl"),
+  "card image helper must bootstrap before page-specific enhancements");
+assert.ok(read("admin/index.html").includes("../assets/card-backgrounds.js"),
+  "standalone admin page must load the card image helper");
+assert.ok(siteCss.includes("Card image visibility: one readable scrim") &&
+  siteCss.includes("rgba(2,9,21,.46)") && siteCss.includes("content: none !important"),
+  "public card images must not be obscured by stacked dark overlays");
+assert.ok(identityImageCss.includes("Account-page image layers") &&
+  identityImageCss.includes("object-fit: cover") &&
+  identityImageCss.includes("ax-card-image-host::after"),
+  "account page must position and layer its card images");
 
 const index = read("index.html");
 const heroMatch = index.match(/<img\b[^>]*class=["']hero-panel-image["'][^>]*>/i);
