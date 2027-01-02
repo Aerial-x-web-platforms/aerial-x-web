@@ -493,7 +493,7 @@ revealReleaseLinks();inspectApi();menu();normalizeGetStartedLabels();preferences
  const init=()=>{
   const cookie=document.getElementById("cookie-banner");
   if(cookie&&!cookie.querySelector('[data-ax-cookie-close]')){
-   const close=document.createElement("button");close.type="button";close.className="cookie-dismiss";close.dataset.axCookieClose="1";close.setAttribute("aria-label","Close cookie banner");close.title="Close";close.textContent="×";
+   const close=document.createElement("button");close.type="button";close.className="cookie-dismiss";close.dataset.axCookieClose="1";close.setAttribute("aria-label","Close cookie banner");close.title="Close";close.textContent="Close";
    const actions=cookie.querySelector("div")||cookie;actions.append(close);
    close.addEventListener("click",()=>{cookie.hidden=true;try{localStorage.setItem("aerialx-cookie-choice","dismissed");}catch{}});
   }
