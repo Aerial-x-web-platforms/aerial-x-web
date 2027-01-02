@@ -654,3 +654,23 @@ footer,.site-footer,.footer{min-height:0!important;padding-block:12px!important}
 .ax-card-background-host>.ax-ripple{z-index:8}
 @media(hover:hover) and (pointer:fine){.ax-tilt-active:hover{transform:perspective(1000px) rotateX(var(--ax-tilt-x,0deg)) rotateY(var(--ax-tilt-y,0deg)) translateY(-3px);box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 20px rgba(72,207,255,.12)}}
 @media(prefers-reduced-motion:reduce){.ax-card-background-layer{transition:none!important;transform:none!important}.ax-card-background-layer.is-active{opacity:.56}.ax-card-background-host{transition:none!important;transform:none!important}}
+
+
+/* Right-to-left language baseline; full visual acceptance remains a release gate. */
+html[dir="rtl"] {
+  direction: rtl;
+}
+html[dir="rtl"] body {
+  direction: rtl;
+}
+html[dir="rtl"] :where(p, h1, h2, h3, h4, li, dt, dd, figcaption, label) {
+  text-align: start;
+}
+html[dir="rtl"] :where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  direction: rtl;
+  text-align: start;
+}
+html[dir="rtl"] .nav-actions,
+html[dir="rtl"] .footer-links {
+  direction: rtl;
+}
