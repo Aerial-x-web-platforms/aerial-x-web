@@ -11,7 +11,7 @@ const routes=[
  "android-compatibility.html","blog.html","centres.html","cookies.html","dashboard.html","desktop.html",
  "docs.html","forgot-password.html","help.html","integrations.html","maintenance.html","news.html",
  "platform.html","pricing.html","privacy.html","refunds.html","release.html","search.html","security.html",
- "signup.html","solutions.html","terms.html","weather.html"
+ "signup.html","solutions.html","terms.html","weather.html","detail.html?topic=smoke&title=Smoke%20Test&desc=Detail%20route&section=Test"
 ];
 const cardSelector=".eco-card,.content-card,.promo,.compat-card,.trust-card,.feature-card,.what-card,.audience-card,.why-card,.content-step";
 const report={generatedAt:new Date().toISOString(),viewportChecks:[],cards:[],screenshots:[],checks:{},blocked:[]};
@@ -37,6 +37,8 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   if(report.checks.desktopHeader.signInButtons!==0)fail("Header Sign In remains visible on desktop");
   await noOverflow(page,"desktop homepage");
   report.checks.desktopNoHorizontalScroll=true;
+  if(!/identity\/#register-details/.test(await page.locator(".nav-cta").getAttribute("href")))fail("Get Started does not open the Create Account card");
+  report.checks.getStartedCreateAccount="PASS";
 
   const mobile=await browser.newPage({viewport:{width:360,height:800},deviceScaleFactor:2,isMobile:true,hasTouch:true,userAgent:"Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"});
   for(const width of [360,390,412]){
@@ -54,6 +56,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
    if(header.menuWidth<44||header.menuHeight<44)fail("Menu tap target below 44px at "+width+"px");
    if(header.ctaRight>width||header.menuRight>width||header.ctaLeft<0)fail("Header CTA/menu clipped at "+width+"px: "+JSON.stringify(header));
    if(header.ctaJustify!=="center"||header.ctaAlignItems!=="center"||header.ctaAlign!=="center")fail("Get Started text not centred at "+width+"px");
+   if(header.ctaText!=="Get Started")fail("Get Started CTA label incorrect at "+width+"px: "+header.ctaText);
    if(header.icon!=='"☰"')fail("Closed hamburger icon missing at "+width+"px: "+header.icon);
    await noOverflow(mobile,"homepage "+width+"px");
    report.viewportChecks.push({width,...header,horizontalScroll:"PASS"});
@@ -75,9 +78,36 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
     await mobile.keyboard.press("Escape");
     if(await mobile.locator(".menu-toggle").getAttribute("aria-expanded")!=="false")fail("Menu did not close on Escape");
     report.checks.menuOpenClose="PASS";
+    await mobile.locator(".menu-toggle").click();
+    if(await mobile.locator(".menu-toggle").getAttribute("aria-expanded")!=="false")fail("Menu did not close on X tap");
    }
   }
 
+  await open(mobile,"index.html");
+  await mobile.locator(".language-select").click();
+  const languageOptions=mobile.locator(".ax-language-option");
+  if(await languageOptions.count()!==20)fail("Language menu must list all 20 approved locales");
+  if(await languageOptions.nth(0).isDisabled())fail("English must remain selectable");
+  for(let i=1;i<20;i++){if(!(await languageOptions.nth(i).isDisabled()))fail("Unreviewed language must be labelled Coming Soon and disabled: "+i);}
+  if(!(await languageOptions.nth(1).textContent()).includes("Coming Soon"))fail("Language menu does not label unfinished translations");
+  await languageOptions.nth(0).click();
+  const themeBefore=await mobile.locator("html").getAttribute("data-theme");
+  await mobile.locator(".theme-toggle").click();
+  const themeAfter=await mobile.locator("html").getAttribute("data-theme");
+  if(themeBefore===themeAfter)fail("Theme toggle did not change the theme");
+  if(await mobile.evaluate(()=>localStorage.getItem("aerialx-theme"))!==themeAfter)fail("Theme choice was not saved");
+  report.checks.languageMenu="PASS · 20 locales; non-English translations honestly marked Coming Soon";
+  report.checks.themeToggle="PASS · theme toggles and persists";
+  const cookie=mobile.locator("#cookie-banner");
+  for(const label of ["Accept","Reject","Settings","Close"]){if(!(await cookie.getByText(label,{exact:true}).count()))fail("Cookie banner missing "+label);}
+  if(await cookie.evaluate(el=>getComputedStyle(el).position)!=="relative")fail("Cookie banner is still floating over page content");
+  await cookie.locator(".cookie-dismiss").click();
+  if(await cookie.isVisible())fail("Cookie Close control did not dismiss the banner");
+  report.checks.cookieControls="PASS · Accept, Reject, Settings and Close; inline layout";
+  await mobile.locator(".nav-search").click();
+  await mobile.locator(".site-search-popover input").fill("NoSuchAerialXTopic987");
+  if(!(await mobile.locator(".site-search-empty").count()))fail("Search no-results message is missing");
+  report.checks.searchNoResults="PASS";
   await open(mobile,"index.html");
   const firstCard=mobile.locator(".eco-card").first();
   if(await firstCard.count()){
@@ -110,6 +140,20 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   report.checks.loggedOutDetailCTA="PASS";
   report.blocked.push("Logged-in CTA cannot be verified: the canonical HTTPS identity API is not configured and the existing authentication source exposes no cross-page verified-session signal. No fake logged-in state was introduced.");
 
+  await open(page,"index.html");
+  await page.evaluate(()=>window.scrollTo(0,780));
+  await page.waitForTimeout(80);
+  const scrollBefore=await page.evaluate(()=>window.scrollY);
+  const scrollCard=page.locator(".eco-card").first();
+  const scrollNav=page.waitForURL(url=>url.pathname.endsWith("/detail.html"),{timeout:10000});
+  await scrollCard.evaluate(el=>el.click());
+  await scrollNav;
+  await page.locator(".detail-back").click();
+  await page.waitForURL(url=>url.pathname.endsWith("/index.html")||url.pathname.endsWith("/"));
+  await page.waitForTimeout(100);
+  const scrollAfter=await page.evaluate(()=>window.scrollY);
+  if(Math.abs(scrollAfter-scrollBefore)>4)fail("Back button did not restore exact homepage scroll position: "+scrollBefore+" -> "+scrollAfter);
+  report.checks.backScrollRestore="PASS · restored "+scrollBefore+"px";
   const topicPages=routes;
   for(const route of topicPages){
    await open(page,route);
@@ -149,7 +193,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   report.checks.noHorizontalScroll="PASS · all public routes at 360, 390, 412 and 1440 CSS pixels";
   report.checks.floatingBarRemoval="PASS · all public routes";
   report.checks.headerSignInRemoval="PASS · all public routes";
-  report.checks.noWhiteBackgroundFlash="PASS · initial document canvas is dark by default; saved theme applies from shared theme control";
+  report.checks.noWhiteBackgroundFlash="PASS · initial document canvas has a dark base color";
   report.checks.loggedInCTA="BLOCKED · canonical session signal/API not configured";
   fs.writeFileSync(path.join(out,"site-ui-report.json"),JSON.stringify(report,null,2));
   const md=[
