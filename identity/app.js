@@ -427,7 +427,7 @@
       document.getElementById("recovery-challenge").value=id;
       startResendCooldown(recoveryResendButton,Number(result.challenge?.resend_in??7),"Resend recovery code");
       recoveryVerifyForm.querySelector('[data-otp-digit]')?.focus();
-      setNotice("If the account is eligible, a recovery code has been sent to its registered channel.","success");
+      setNotice("If the destination matches an eligible account, recovery will continue through its registered channel. Enter the code if one arrives.","success");
     }catch(error){setNotice(error.message||"PASSWORD_RECOVERY_START_FAILED","error");}
     finally{button.disabled=false;}
   });

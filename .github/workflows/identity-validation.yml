@@ -74,6 +74,8 @@ jobs:
             "recovery verification must require a successful canonical response");
           assert.ok(app.includes("if(result.success !== true)"),
             "recovery-start failure must not be reported as a successful send");
+          assert.ok(app.includes("If the destination matches an eligible account"),
+            "recovery messaging must not confirm whether an account exists");
           assert.ok(app.includes("length>128"),
             "new-password client validation must match the canonical 128-character limit");
           assert.match(html, /id="recovery-set-form"[\s\S]*?maxlength="128"/,
