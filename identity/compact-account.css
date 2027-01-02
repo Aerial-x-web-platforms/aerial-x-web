@@ -155,3 +155,16 @@
 .identity-password-toggle{flex:0 0 auto;min-width:56px;min-height:48px;padding:7px 12px;border:1px solid rgba(115,200,255,.42);border-radius:12px;background:rgba(7,22,43,.82);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .identity-password-toggle:focus-visible{outline:3px solid #ff9aaa;outline-offset:3px}
 @media(max-width:380px){.identity-password-control{gap:5px}.identity-password-toggle{min-width:50px;padding:5px 8px}}
+
+
+/* Account cards: dedicated image sets, translucent readability layer and tactile focus. */
+.auth-pane.ax-card-background-host{background:rgba(5,16,31,.48)!important}
+.auth-pane>.ax-card-background-stack{border-radius:inherit}
+.auth-pane>.ax-card-background-shade{background:linear-gradient(120deg,rgba(4,13,27,.82),rgba(5,17,34,.72) 60%,rgba(5,13,27,.62))}
+.auth-pane>.ax-card-background-stack~:not(.ax-card-background-shade){position:relative;z-index:2}
+.auth-pane>.panel,.auth-pane>details,.auth-pane .panel{position:relative;z-index:2}
+.auth-switches button.ax-card-background-host>.ax-card-background-shade{background:linear-gradient(120deg,rgba(4,14,29,.84),rgba(6,22,42,.72))}
+.auth-switches button.ax-card-background-host>:not(.ax-card-background-stack):not(.ax-card-background-shade){position:relative;z-index:2}
+.auth-pane .ax-card-background-layer.is-active{opacity:.44}
+.auth-pane.ax-tilt-active:hover{transform:perspective(1000px) rotateX(var(--ax-tilt-x,0deg)) rotateY(var(--ax-tilt-y,0deg)) translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.auth-pane.ax-tilt-active:hover{transform:none!important}}
