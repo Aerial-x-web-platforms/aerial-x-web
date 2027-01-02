@@ -79,6 +79,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
     if(await mobile.locator(".menu-toggle").getAttribute("aria-expanded")!=="false")fail("Menu did not close on Escape");
     report.checks.menuOpenClose="PASS";
     await mobile.locator(".menu-toggle").click();
+    await mobile.locator(".menu-toggle").click();
     if(await mobile.locator(".menu-toggle").getAttribute("aria-expanded")!=="false")fail("Menu did not close on X tap");
    }
   }
