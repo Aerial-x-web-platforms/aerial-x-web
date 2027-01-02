@@ -10,7 +10,7 @@ const fallbackImages=[
 ];
 const safeImage=name=>/^[a-z0-9][a-z0-9-]*\.webp$/i.test(name||"")?name:"";
 const slugify=value=>String(value||"topic").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70)||"topic";
-const getTitle=card=>(card.querySelector("h1,h2,h3,h4,b")?.textContent||"AERIAL X topic").replace(/\s+/g," ").trim();
+const getTitle=card=>((card.querySelector("h1,h2,h3,h4")||card.querySelector("b"))?.textContent||"AERIAL X topic").replace(/\s+/g," ").trim();
 const getDescription=card=>(card.querySelector("p")?.textContent||"Explore this AERIAL X topic, its intended role and its published availability.").replace(/\s+/g," ").trim();
 const getImages=card=>{
  const listed=(card.dataset.images||"").split("|").map(safeImage).filter(Boolean);
