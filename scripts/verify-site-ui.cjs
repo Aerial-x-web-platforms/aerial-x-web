@@ -65,7 +65,7 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
    report.screenshots.push(path.relative(process.cwd(),shot));
    if(width===390){
     await mobile.locator(".menu-toggle").click();
-    await mobile.waitForTimeout(120);
+    await mobile.waitForTimeout(260);
     const opened=await mobile.evaluate(()=>({label:document.querySelector(".menu-toggle").getAttribute("aria-label"),expanded:document.querySelector(".menu-toggle").getAttribute("aria-expanded"),icon:getComputedStyle(document.querySelector(".menu-toggle"),"::before").content,links:[...document.querySelectorAll("#main-nav a")].map(a=>a.textContent.trim())}));
     if(opened.label!=="Close menu"||opened.expanded!=="true"||opened.icon!=='"×"')fail("Open menu X state failed: "+JSON.stringify(opened));
     for(const name of ["Home","Platform","Solutions","Centres","Products","Resources","About","Sign In","Create Account"])if(!opened.links.includes(name))fail("Menu missing "+name);
@@ -141,10 +141,15 @@ async function open(page,url){await page.goto(base+url,{waitUntil:"domcontentloa
   report.checks.loggedOutDetailCTA="PASS";
   report.blocked.push("Logged-in CTA cannot be verified: the canonical HTTPS identity API is not configured and the existing authentication source exposes no cross-page verified-session signal. No fake logged-in state was introduced.");
 
+  await page.setViewportSize({width:390,height:800});
   await open(page,"index.html");
-  await page.evaluate(()=>window.scrollTo(0,780));
-  await page.waitForTimeout(80);
+  const maxScroll=await page.evaluate(()=>document.documentElement.scrollHeight-innerHeight);
+  if(maxScroll<250)fail("Homepage is not tall enough to verify a non-zero scroll restoration position: "+maxScroll);
+  const scrollTarget=Math.min(780,maxScroll-40);
+  await page.evaluate(y=>window.scrollTo(0,y),scrollTarget);
+  await page.waitForTimeout(120);
   const scrollBefore=await page.evaluate(()=>window.scrollY);
+  if(scrollBefore<200)fail("Could not establish a meaningful non-zero homepage scroll position: "+scrollBefore);
   const scrollCard=page.locator(".eco-card").first();
   const scrollNav=page.waitForURL(url=>url.pathname.endsWith("/detail.html"),{timeout:10000});
   await scrollCard.evaluate(el=>el.click());
