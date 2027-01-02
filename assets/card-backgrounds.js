@@ -9,12 +9,13 @@
     ".lower-links", "main article", "main .glass-panel", "main .billing-control",
     "main .docs-sidebar", ".hero:not(.welcome-card)", ".auth-pane",
     ".auth-switches button", ".session-panel", ".desktop-download-card",
-    ".identity-session-nav", ".account-panel", ".service-preview",
+    ".identity-session-nav", ".account-panel", ".service-preview", ".preview-card",
     "main .content-card", "main .content-panel", "main .content-step", "main .search-result",
     ".api-status", "main .table-scroll", ".site-search-popover",
     ".pricing-card", ".plan-card", ".faq-card", ".resource-card", ".news-card", ".blog-card",
     ".policy-card", ".download-card", ".feature-card", ".trust-card", ".support-card",
-    ".guide-card", ".integration-card", ".solution-card", ".platform-card", ".centre-card"
+    ".guide-card", ".integration-card", ".solution-card", ".platform-card", ".centre-card",
+    ".register-panel", ".recovery-panel", ".auth-card", ".card", ".glass-card"
   ].join(",");
 
   const reservedHeroFiles = new Set([
@@ -22,6 +23,29 @@
     "site-release-identity-02-futuristic-city-night.webp",
     "site-release-identity-03-earth-horizon-red-x.webp"
   ]);
+
+  const authImageSets = {
+    login: [
+      "accounts-admin-help-05-customer-profile-avatar.webp",
+      "accounts-admin-help-13-account-profile-panel.webp",
+      "accounts-admin-help-17-connected-people-network.webp"
+    ],
+    register: [
+      "accounts-admin-help-01-holographic-circular-platform.webp",
+      "accounts-admin-help-02-glowing-tiered-plan-cylinders.webp",
+      "accounts-admin-help-03-premium-payment-card-symbol.webp"
+    ],
+    forgot: [
+      "accounts-admin-help-07-secure-padlock.webp",
+      "accounts-admin-help-08-six-otp-code-panels.webp",
+      "accounts-admin-help-15-security-shield-network.webp"
+    ],
+    verify: [
+      "accounts-admin-help-06-email-envelope-icon.webp",
+      "accounts-admin-help-12-desktop-phone-pairing.webp",
+      "pairing-security-space-04-x-microchip-on-circuit-board.webp"
+    ]
+  };
 
   const offsets = {
     "/": 0, "/identity/": 60, "/404.html": 90, "/about.html": 97,
@@ -121,27 +145,73 @@
   }
 
   function mount(assets, manifestUrl) {
-    document.querySelectorAll(".welcome-card").forEach((card) => {
-      const files = (card.querySelector(".hero-art")?.dataset.images || "").split("|").filter(Boolean);
-      card.dataset.axCardBackgrounds = files.map((file) => "hero:" + file.split("/").pop()).join("|");
-      card.dataset.axCardBackgroundsReady = files.length === 3 ? "1" : "0";
+    const key = pageKey();
+    const offset = offsets[key] ?? (8000 + (hash(key) % 500) * 300);
+    const assetByName = new Map();
+    assets.forEach((asset) => {
+      if (!asset || !asset.file) return;
+      const filename = String(asset.file).split("/").pop();
+      if (filename && !reservedHeroFiles.has(filename)) assetByName.set(filename, asset);
+    });
+    const availableNames = [...assetByName.keys()];
+    const usedFiles = new Set(reservedHeroFiles);
+
+    // Preserve the existing three-image rotators and reserve their files so a
+    // second card cannot silently reuse one of those images on the same page.
+    document.querySelectorAll(".welcome-card,.compat-card,[data-content-rotate]").forEach((card) => {
+      const imageNode = card.matches(".welcome-card") ? card.querySelector(".hero-art") : card;
+      const files = (imageNode?.getAttribute("data-images") || "")
+        .split("|").map((value) => String(value).trim().split("/").pop()).filter(Boolean);
+      files.forEach((filename) => usedFiles.add(filename));
+      if (files.length === 3 && new Set(files).size === 3) {
+        card.dataset.axCardBackgrounds = files.map((file) => "webp:" + file).join("|");
+        card.dataset.axCardBackgroundsReady = "1";
+        card.dataset.axCardBackgroundStatus = "existing-three-image-rotator";
+      }
       ripple(card);
     });
 
-    const key = pageKey();
-    const offset = offsets[key] ?? (8000 + (hash(key) % 500) * 300);
+    let assetCursor = availableNames.length ? offset % availableNames.length : 0;
+    function reserveThree(preferred) {
+      const requested = Array.isArray(preferred)
+        ? preferred.map((value) => String(value).trim().split("/").pop()).filter(Boolean)
+        : [];
+      const requestedValid = requested.length === 3 &&
+        new Set(requested).size === 3 &&
+        requested.every((filename) => assetByName.has(filename) && !usedFiles.has(filename));
+      const chosen = requestedValid ? requested.slice() : [];
+      let attempts = 0;
+      while (chosen.length < 3 && attempts < Math.max(availableNames.length * 2, 3)) {
+        if (!availableNames.length) break;
+        const filename = availableNames[assetCursor % availableNames.length];
+        assetCursor = (assetCursor + 1) % availableNames.length;
+        attempts += 1;
+        if (!usedFiles.has(filename) && !chosen.includes(filename)) chosen.push(filename);
+      }
+      chosen.forEach((filename) => usedFiles.add(filename));
+      return chosen;
+    }
+
     const cards = [...document.querySelectorAll(selector)].filter((card) => {
-      if (card.matches(".welcome-card,.hero-art,.footer,.site-footer,.cookie-banner,#cookie-banner")) return false;
+      if (card.matches(".welcome-card,.hero-art,.compat-card,.footer,.site-footer,.cookie-banner,#cookie-banner,[data-content-rotate]")) return false;
       if (card.closest(".footer,.site-footer,.cookie-banner,#cookie-banner")) return false;
-      if (card.matches("article") && card.closest(".auth-pane")) return false;
+      if (card.closest(".auth-pane") && !card.matches(".auth-pane")) return false;
       return true;
     });
+    // Allocate the dedicated authentication artwork before general-purpose
+    // cards, so those three critical account cards retain their own distinct sets.
+    cards.sort((a, b) => Number(b.matches(".auth-pane")) - Number(a.matches(".auth-pane")));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = matchMedia("(hover:hover) and (pointer:fine)").matches;
     const states = [];
 
     cards.forEach((card, index) => {
       if (card.dataset.axCardBackgroundsReady === "1") return;
       const globalCard = offset + index;
+      const mode = card.matches(".auth-pane") ? String(card.dataset.mode || "") : "";
+      const preferred = authImageSets[mode] || (card.getAttribute("data-images") || "")
+        .split("|").map((value) => value.trim().split("/").pop()).filter(Boolean);
+      const chosenFiles = reserveThree(preferred);
       const stack = document.createElement("span");
       stack.className = "ax-card-background-stack";
       stack.setAttribute("aria-hidden", "true");
@@ -152,9 +222,10 @@
 
       for (let slot = 0; slot < 3; slot++) {
         const globalSlot = globalCard * 3 + slot;
-        const asset = globalSlot < assets.length ? assets[globalSlot] : null;
-        const filename = asset && asset.file ? String(asset.file).split("/").pop() : "";
-        const src = filename ? new URL("images/" + filename, manifestUrl).href : svgData(card.innerText || card.textContent || card.getAttribute("aria-label") || "", globalSlot);
+        const filename = chosenFiles[slot] || "";
+        const src = filename
+          ? new URL("images/" + filename, manifestUrl).href
+          : svgData(card.innerText || card.textContent || card.getAttribute("aria-label") || "", globalSlot);
         const layer = document.createElement("span");
         layer.className = "ax-card-background-layer" + (slot === 0 ? " is-active" : "");
         layer.dataset.axBackgroundKey = filename ? "webp:" + filename : "svg:main:" + globalSlot;
@@ -164,19 +235,47 @@
         layers.push(layer);
       }
 
-      card.querySelectorAll(":scope > .rotation-stack,:scope > .ax-rotator-images,:scope > .ax-card-background-stack,:scope > .ax-card-background-shade").forEach((node) => node.remove());
+      // Only remove this component's own nodes; leave all page-specific rotators intact.
+      card.querySelectorAll(":scope > .ax-card-background-stack,:scope > .ax-card-background-shade")
+        .forEach((node) => node.remove());
       card.prepend(shade);
       card.prepend(stack);
       card.classList.add("ax-card-background-host");
       card.dataset.axCardBackgrounds = layers.map((layer) => layer.dataset.axBackgroundKey).join("|");
+      card.dataset.axCardImageSource = mode ? "authentication-" + mode : (preferred.length === 3 ? "declared-or-unique" : "unique-manifest");
       card.dataset.axCardBackgroundsReady = "1";
+      card.dataset.axCardBackgroundStatus = "assigned-three-unique";
       ripple(card);
 
+      if (finePointer && !card.querySelector(":scope > .ax-card-glow")) {
+        const glow = document.createElement("span");
+        glow.className = "ax-card-glow";
+        glow.setAttribute("aria-hidden", "true");
+        card.appendChild(glow);
+      }
       const state = {card,layers,index:0,visible:false,hover:false};
       card.addEventListener("mouseenter",()=>state.hover=true,{passive:true});
       card.addEventListener("mouseleave",()=>state.hover=false,{passive:true});
       card.addEventListener("focusin",()=>state.hover=true);
       card.addEventListener("focusout",()=>state.hover=false);
+      if (finePointer && !reduced) {
+        card.addEventListener("pointermove",(event) => {
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const x = Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+          const y = Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+          card.style.setProperty("--ax-pointer-x",(x*100).toFixed(1)+"%");
+          card.style.setProperty("--ax-pointer-y",(y*100).toFixed(1)+"%");
+          card.style.setProperty("--ax-tilt-x",((0.5-y)*4).toFixed(2)+"deg");
+          card.style.setProperty("--ax-tilt-y",((x-0.5)*4).toFixed(2)+"deg");
+          card.classList.add("ax-pointer-active","ax-tilt-active");
+        },{passive:true});
+        card.addEventListener("pointerleave",() => {
+          card.classList.remove("ax-pointer-active","ax-tilt-active");
+          card.style.setProperty("--ax-tilt-x","0deg");
+          card.style.setProperty("--ax-tilt-y","0deg");
+        },{passive:true});
+      }
       states.push(state);
     });
 
@@ -206,6 +305,7 @@
     document.documentElement.dataset.axCardBackgroundPage = key;
     document.documentElement.dataset.axCardBackgroundCards = String(cards.length);
     document.documentElement.dataset.axCardBackgroundsPerCard = "3";
+    document.documentElement.dataset.axCardBackgroundUniqueness = "per-page";
     document.documentElement.dataset.axCardBackgroundStatus = "assigned";
   }
 
