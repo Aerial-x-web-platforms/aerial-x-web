@@ -1,14 +1,14 @@
 {
-  "home": "Home",
-  "platform": "Platform",
-  "solutions": "Solutions",
+  "about": "About",
   "centres": "Centres",
+  "getStarted": "Get Started",
+  "home": "Home",
+  "learnMore": "Learn More",
+  "platform": "Platform",
+  "privacy": "Privacy Policy",
   "products": "Products",
   "resources": "Resources",
-  "about": "About",
   "signIn": "Sign In",
-  "getStarted": "Get Started",
-  "learnMore": "Learn More",
-  "privacy": "Privacy Policy",
+  "solutions": "Solutions",
   "terms": "Terms of Service"
 }
